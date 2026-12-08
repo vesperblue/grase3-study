@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff8f0">
-<title>초3 학습 놀이터</title>
+<title>조아요 학습 놀이터</title>
 <style>
 :root{
   --bg:#fff8f0; --card:#ffffff; --ink:#27304a; --muted:#7d87a0; --line:#ebe5f3;
@@ -170,6 +170,87 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
 .segbtn{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:11px;font-family:inherit;
   font-weight:800;font-size:14px;color:var(--muted);cursor:pointer}
 .segbtn.on{background:var(--card);color:var(--brand);box-shadow:0 2px 9px rgba(88,73,160,.14)}
+/* 긴 문제 퀴즈 (사고력·과학) */
+.qbox.quiz{font-size:21px;line-height:1.5;letter-spacing:-.2px;font-family:'Pretendard',sans-serif;font-weight:800;
+  text-align:left;padding:16px 4px 4px;word-break:keep-all}
+.qbox.quiz .qtag{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:0;color:var(--brand);
+  background:rgba(122,92,255,.12);border-radius:999px;padding:4px 10px;margin-bottom:10px;font-family:'Pretendard',sans-serif}
+.qbox.quiz .qtext{white-space:pre-line;display:block}
+.opts.long{grid-template-columns:1fr}
+.opt.txt{font-size:17px;line-height:1.4;font-family:'Pretendard',sans-serif;font-weight:800;min-height:58px;padding:10px 9px;word-break:keep-all}
+.opts.long .opt.txt{font-size:15px;min-height:0;text-align:left;padding:12px 13px}
+/* 과목별 색 */
+.panel[data-panel="think"] .pill{color:#0d8f9e;background:rgba(13,143,158,.12)}
+.panel[data-panel="science"] .pill{color:#0f9d68;background:rgba(15,157,104,.12)}
+.panel[data-panel="coding"] .pill{color:#4756d6;background:rgba(71,86,214,.12)}
+/* 코딩 퍼즐 */
+.codeboard{position:relative;width:100%;max-width:460px;margin:12px auto 0;border-radius:18px;overflow:hidden;
+  border:2px solid var(--line);background:linear-gradient(160deg,#eef2ff,#e6fbfa);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+@media (prefers-color-scheme: dark){.codeboard{background:linear-gradient(160deg,#1d2333,#16292c)}}
+.codeboard .cellgrid{position:absolute;inset:0;display:grid}
+.ccell{border-right:1px dashed rgba(122,92,255,.14);border-bottom:1px dashed rgba(122,92,255,.14)}
+.cwall{position:absolute;border:3px solid transparent;border-radius:9px;background:linear-gradient(160deg,#a294bd,#6f6390);
+  background-clip:padding-box;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.cstar{position:absolute;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(20px,7.4vw,34px);transition:opacity .25s,transform .25s}
+.cstar.gone{opacity:0;transform:scale(.3)}
+.cchar{position:absolute;display:flex;align-items:center;justify-content:center;z-index:3;
+  transition:left .26s ease,top .26s ease}
+.cchar .body{width:78%;height:78%;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(13px,4.2vw,24px);background:linear-gradient(160deg,#fff6db,#ffd27a);
+  box-shadow:0 3px 9px rgba(140,90,0,.28)}
+.cchar .head{position:absolute;inset:0;transition:transform .22s ease}
+.cchar .head::after{content:'';position:absolute;right:0;top:50%;width:0;height:0;transform:translateY(-50%);
+  border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #7a5cff}
+.cchar.bump{animation:bump .32s}
+@keyframes bump{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-5deg)}75%{transform:translateX(4px) rotate(5deg)}}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.blk{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 13px;font-weight:900;
+  font-size:14px;color:var(--ink);cursor:pointer;line-height:1.1}
+.blk.f{border-color:rgba(58,165,255,.55);background:rgba(58,165,255,.12)}
+.blk.t{border-color:rgba(255,111,156,.55);background:rgba(255,111,156,.12)}
+.blk.n{border-color:rgba(255,176,32,.65);background:rgba(255,201,60,.18)}
+.blk:active{transform:scale(.95)}
+.prog{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;min-height:54px;padding:10px;border-radius:16px;
+  border:2px dashed var(--line);background:rgba(122,92,255,.04);align-content:flex-start}
+.prog .empty{font-size:13px;font-weight:800;color:var(--muted)}
+.pstep{border:0;border-radius:11px;padding:8px 10px;font-weight:900;font-size:13px;cursor:pointer;
+  background:rgba(122,92,255,.14);color:var(--ink);line-height:1.15}
+.pstep.loop{background:rgba(255,201,60,.32);box-shadow:inset 0 0 0 1.5px rgba(255,176,32,.75)}
+.pstep .x{color:var(--muted);font-size:11px}
+.codefoot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.codefoot .big-btn{margin-top:0;flex:1 1 130px}
+.codefoot .ghost-btn{flex:0 1 auto}
+/* 용돈 보드 */
+.moneybox{margin-top:16px;border-radius:18px;border:1.5px dashed rgba(255,176,32,.65);padding:13px;
+  background:linear-gradient(160deg,rgba(255,201,60,.16),rgba(255,201,60,.04))}
+.moneybox h3{font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.moneybox h3 span{font-size:12.5px;font-weight:900;color:#c47c00}
+@media (prefers-color-scheme: dark){.moneybox h3 span{color:#ffc93c}}
+.mrow{display:flex;align-items:center;gap:9px;margin-top:9px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:9px 11px}
+.mrow .mnum{font-weight:900;font-size:14px;white-space:nowrap}
+.mrow .mnum b{color:#e89400;font-size:15px}
+.mrow .mstate{flex:1;font-size:12px;font-weight:800;color:var(--muted);text-align:right;line-height:1.3}
+.mrow .mtog{border:1.5px solid rgba(255,176,32,.75);background:rgba(255,201,60,.18);color:#8a5a00;
+  font-weight:900;font-size:12px;border-radius:11px;padding:8px 10px;cursor:pointer;white-space:nowrap}
+@media (prefers-color-scheme: dark){.mrow .mtog{color:#ffd76a}}
+.mrow .mtog.on{background:var(--green);border-color:var(--green);color:#fff}
+.mrow.locked{opacity:.55}
+.mrow.locked .mtog{border-style:dashed;background:transparent;color:var(--muted);cursor:default}
+/* 축하 모달 */
+.celebrate{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:22px}
+.celebrate .cback{position:absolute;inset:0;background:rgba(18,14,36,.58)}
+.cecard{position:relative;width:100%;max-width:360px;background:var(--card);border-radius:26px;
+  padding:22px 20px calc(18px + env(safe-area-inset-bottom));text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .32s cubic-bezier(.2,1.4,.5,1);overflow:hidden}
+@keyframes pop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.cecard .big{font-size:62px;line-height:1}
+.cecard h2{font-size:23px;margin-top:6px}
+.cecard .won{font-family:'Jua',sans-serif;font-size:29px;color:#e89400;margin-top:8px}
+.cecard p{font-size:14px;color:var(--muted);line-height:1.6;margin-top:8px;font-weight:700}
+.celburst{position:absolute;left:0;right:0;top:-6px;font-size:15px;letter-spacing:12px;opacity:.75;pointer-events:none}
 /* tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:2px;
   background:var(--card);border-top:1px solid var(--line);
@@ -192,6 +273,7 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
 .starnums{display:flex;gap:10px;margin-top:14px}
 .starnum{flex:1;text-align:center;background:rgba(255,201,60,.14);border-radius:16px;padding:11px 6px}
 .starnum b{display:block;font-size:23px;font-family:'Jua',sans-serif;color:#e89400}
+.starnum.money b{font-size:19px;white-space:nowrap;letter-spacing:-.5px;padding-top:3px}
 .starnum span{font-size:11.5px;font-weight:800;color:var(--muted)}
 .stickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
 .sticker{text-align:center;border-radius:16px;border:1.5px solid var(--line);padding:10px 4px;background:var(--bg)}
@@ -226,12 +308,18 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
   .sheet{align-items:center;border-radius:26px;margin-bottom:6vh}
   .sheetwrap{align-items:center}
 }
+@media (max-width:430px){
+  .tab{font-size:10px;padding:6px 1px 5px}
+  .tab span{font-size:19px}
+}
 @media (max-width:359px){
   .brand p{display:none}
   .qbox{font-size:34px}
+  .qbox.quiz{font-size:18px}
   .opt{font-size:21px;min-height:60px}
-  .tab{font-size:10px}
-  .tab span{font-size:19px}
+  .opt.txt{font-size:15px}
+  .tab{font-size:9.5px;padding:6px 0 5px}
+  .tab span{font-size:17px}
 }
 </style>
 </head>
@@ -241,7 +329,7 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
     <div class="brand">
       <span class="logo" aria-hidden="true">🎒</span>
       <div>
-        <h1>초3 학습 놀이터</h1>
+        <h1>조아요 학습 놀이터</h1>
         <p>하루 한 칸, 즐겁게 자라요</p>
       </div>
     </div>
@@ -407,6 +495,129 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
       </div>
     </section>
 
+    <!-- ============ 사고력 수학 ============ -->
+    <section class="panel" id="panel-think" data-panel="think" aria-label="사고력 수학">
+      <div class="card solo" id="tkStart">
+        <div class="cardhead"><h2>🧠 사고력 수학</h2><span class="pill">10문제</span></div>
+        <p class="lead">규칙 찾기, 수 퍼즐, 도형, 논리, 경우의 수… 정답을 고르면 왜 그런지도 알려 줘요.</p>
+        <div class="taglist">
+          <span class="tag">규칙 찾기</span>
+          <span class="tag">수 퍼즐</span>
+          <span class="tag">도형</span>
+          <span class="tag">논리</span>
+          <span class="tag">경우의 수</span>
+          <span class="tag">측정</span>
+        </div>
+        <button type="button" class="big-btn" id="tkStartBtn">10문제 풀기</button>
+        <p class="muted small" style="margin-top:10px">지난 최고 기록: <b id="tkBest">아직 없어요</b></p>
+      </div>
+
+      <div class="card wide game" id="tkGame" hidden>
+        <div class="ggtop">
+          <span class="stat" id="tkNum">1 / 10</span>
+          <span class="stat">✅ <b id="tkScore">0</b></span>
+        </div>
+        <div class="bar plain"><i id="tkBar" style="width:10%"></i></div>
+        <div class="qbox quiz"><span class="qtag" id="tkTag">규칙</span><span class="qtext" id="tkQ">문제</span></div>
+        <div class="opts" id="tkOpts"></div>
+        <div class="feedback" id="tkFeed" hidden></div>
+        <button type="button" class="big-btn" id="tkNext" hidden>다음 문제</button>
+      </div>
+
+      <div class="card center wide" id="tkDone" hidden>
+        <div class="bigemoji" id="tkDoneEmoji">🎉</div>
+        <h2 id="tkDoneTitle">사고력 퀴즈 끝!</h2>
+        <p class="lead" id="tkDoneText"></p>
+        <p class="starline" id="tkDoneStars"></p>
+        <div class="rowbtns">
+          <button type="button" class="big-btn" id="tkAgain">한 번 더</button>
+          <button type="button" class="ghost-btn" id="tkBack">그만하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 과학 ============ -->
+    <section class="panel" id="panel-science" data-panel="science" aria-label="과학 퀴즈">
+      <div class="card solo" id="scStart">
+        <div class="cardhead"><h2>🔬 과학 퀴즈</h2><span class="pill">10문제</span></div>
+        <p class="lead">자석, 물질의 상태, 동식물의 한살이, 소리와 빛, 지구와 달까지 골고루 나와요.</p>
+        <div class="taglist">
+          <span class="tag">자석</span>
+          <span class="tag">물질</span>
+          <span class="tag">동식물</span>
+          <span class="tag">소리·빛</span>
+          <span class="tag">지구·달</span>
+          <span class="tag">생활 과학</span>
+        </div>
+        <button type="button" class="big-btn" id="scStartBtn">10문제 풀기</button>
+        <p class="muted small" style="margin-top:10px">지난 최고 기록: <b id="scBest">아직 없어요</b></p>
+      </div>
+
+      <div class="card wide game" id="scGame" hidden>
+        <div class="ggtop">
+          <span class="stat" id="scNum">1 / 10</span>
+          <span class="stat">✅ <b id="scScore">0</b></span>
+        </div>
+        <div class="bar plain"><i id="scBar" style="width:10%"></i></div>
+        <div class="qbox quiz"><span class="qtag" id="scTag">자석</span><span class="qtext" id="scQ">문제</span></div>
+        <div class="opts" id="scOpts"></div>
+        <div class="feedback" id="scFeed" hidden></div>
+        <button type="button" class="big-btn" id="scNext" hidden>다음 문제</button>
+      </div>
+
+      <div class="card center wide" id="scDone" hidden>
+        <div class="bigemoji" id="scDoneEmoji">🎉</div>
+        <h2 id="scDoneTitle">과학 퀴즈 끝!</h2>
+        <p class="lead" id="scDoneText"></p>
+        <p class="starline" id="scDoneStars"></p>
+        <div class="rowbtns">
+          <button type="button" class="big-btn" id="scAgain">한 번 더</button>
+          <button type="button" class="ghost-btn" id="scBack">그만하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 코딩 ============ -->
+    <section class="panel" id="panel-coding" data-panel="coding" aria-label="코딩 퍼즐">
+      <div class="card wide" id="cTop">
+        <div class="cardhead"><h2>🤖 코딩 퍼즐</h2><span class="pill" id="cClearPill">클리어 0 / 11</span></div>
+        <p class="lead">명령 블록을 순서대로 넣어 🐯가 별을 모두 모으게 해요. <b>🔁 반복</b>을 쓰면 더 적은 블록으로 끝낼 수 있어요!</p>
+        <div class="chips" id="cStages"></div>
+      </div>
+
+      <div class="card mid" id="cPlay">
+        <div class="cardhead"><h2 id="cStageName">스테이지 1</h2><span class="pill" id="cStageStars">⭐ 0 / 1</span></div>
+        <div class="codeboard" id="cBoard"></div>
+        <p class="muted small" id="cHint" style="margin-top:10px">💡 힌트</p>
+        <p class="small" style="margin-top:12px;font-weight:900">명령 블록</p>
+        <div class="blocks" id="cPalette">
+          <button type="button" class="blk f" data-tok="f">⬆️ 앞으로</button>
+          <button type="button" class="blk t" data-tok="l">↰ 왼쪽</button>
+          <button type="button" class="blk t" data-tok="r">↱ 오른쪽</button>
+          <button type="button" class="blk n" data-tok="n2">🔁 2번</button>
+          <button type="button" class="blk n" data-tok="n3">🔁 3번</button>
+          <button type="button" class="blk n" data-tok="n4">🔁 4번</button>
+        </div>
+        <div class="prog" id="cProg"></div>
+        <div class="codefoot">
+          <button type="button" class="big-btn" id="cRun">▶ 실행</button>
+          <button type="button" class="ghost-btn" id="cUndo">⌫ 하나 지우기</button>
+          <button type="button" class="ghost-btn" id="cClear">처음부터</button>
+        </div>
+      </div>
+
+      <div class="card center wide" id="cWin" hidden>
+        <div class="bigemoji" id="cWinEmoji">🎉</div>
+        <h2 id="cWinTitle">성공!</h2>
+        <p class="lead" id="cWinText"></p>
+        <p class="starline" id="cWinStars"></p>
+        <div class="rowbtns">
+          <button type="button" class="big-btn" id="cNextStage">다음 스테이지</button>
+          <button type="button" class="ghost-btn" id="cRetry">다시 하기</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 독서 ============ -->
     <section class="panel" id="panel-books" data-panel="books" aria-label="독서기록장">
       <div class="card">
@@ -511,6 +722,9 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
     <button type="button" class="tab on" data-tab="gugudan"><span aria-hidden="true">✖️</span><b>구구단</b></button>
     <button type="button" class="tab" data-tab="hanja"><span aria-hidden="true">🀄</span><b>한자</b></button>
     <button type="button" class="tab" data-tab="math"><span aria-hidden="true">🔢</span><b>수학</b></button>
+    <button type="button" class="tab" data-tab="think"><span aria-hidden="true">🧠</span><b>사고력</b></button>
+    <button type="button" class="tab" data-tab="science"><span aria-hidden="true">🔬</span><b>과학</b></button>
+    <button type="button" class="tab" data-tab="coding"><span aria-hidden="true">🤖</span><b>코딩</b></button>
     <button type="button" class="tab" data-tab="books"><span aria-hidden="true">📚</span><b>독서</b></button>
     <button type="button" class="tab" data-tab="english"><span aria-hidden="true">🔤</span><b>영어</b></button>
   </nav>
@@ -525,17 +739,36 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
       <div class="starnum"><b id="sbTotal">0</b><span>모은 별</span></div>
       <div class="starnum"><b id="sbToday">0</b><span>오늘 딴 별</span></div>
       <div class="starnum"><b id="sbSticker">0</b><span>스티커</span></div>
+      <div class="starnum money"><b id="sbMoney">0원</b><span>받은 용돈</span></div>
     </div>
     <div class="progline">
       <div class="bar plain"><i id="sbBar" style="width:0%"></i></div>
       <p class="muted small" id="sbNext">다음 스티커까지 5개</p>
     </div>
     <div class="stickgrid" id="sbStickers"></div>
+    <div class="moneybox">
+      <h3>💰 용돈 1,000원 <span id="moneyCount">0 / 0번</span></h3>
+      <p class="muted small" style="margin-top:4px">별 50개마다 1,000원! 부모님이 주면 <b>받았어요</b>를 눌러 체크해요.</p>
+      <div class="bar" style="margin-top:10px"><i id="moneyBar" style="width:0%"></i></div>
+      <p class="muted small" id="moneyNext" style="margin-top:6px">다음 1,000원까지 별 50개</p>
+      <div id="moneyList"></div>
+    </div>
     <button type="button" class="big-btn" id="sbClose">닫기</button>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="celebrate" id="celWrap" hidden>
+  <div class="cback" id="celBack"></div>
+  <div class="cecard" role="dialog" aria-modal="true" aria-label="별 달성 축하">
+    <div class="big" id="celBig">🎉</div>
+    <h2 id="celTitle">별 50개 달성!</h2>
+    <p class="won" id="celWon">용돈 1,000원</p>
+    <p id="celText">별을 50개나 모았어요. 이 화면을 보여 드리고 용돈을 받아요!</p>
+    <button type="button" class="big-btn" id="celOk">좋아요!</button>
+  </div>
+</div>
 
 <script>
 'use strict';
@@ -759,6 +992,7 @@ function updateStarUI() {
   $('starTotal').textContent = starsTotal;
   $('sbTotal').textContent = starsTotal;
   $('sbToday').textContent = starsToday;
+  if ($('sbMoney')) { $('sbMoney').textContent = moneyTotal().toLocaleString('ko-KR') + '원'; }
 }
 
 function renderStickers() {
@@ -793,6 +1027,7 @@ function addStars(n, label) {
   if (!n || n <= 0) return;
   var t = todayStr();
   if (LS.get(K_DATE, '') !== t) { starsToday = 0; }
+  var prevTotal = starsTotal;
   starsTotal += n;
   starsToday += n;
   LS.set(K_TOTAL, starsTotal);
@@ -807,12 +1042,16 @@ function addStars(n, label) {
   });
   updateStarUI();
   renderStickers();
+  renderMoney();
+  var crossed = [];
+  for (var m = Math.floor(prevTotal / MONEY_STEP) * MONEY_STEP + MONEY_STEP; m <= starsTotal; m += MONEY_STEP) { crossed.push(m); }
   if (newOnes.length) {
     var last = newOnes[newOnes.length - 1];
     showToast('⭐ 별 ' + n + '개! 새 스티커 ' + last.e + ' ' + last.name + ' 획득!');
   } else {
     showToast('⭐ 별 ' + n + '개를 받았어요! ' + (label || ''));
   }
+  if (crossed.length) { showCelebrate(crossed); }
 }
 
 /* ================= TABS & SHEET ================= */
@@ -832,6 +1071,7 @@ function showTab(name, silent) {
 function openSheet() {
   updateStarUI();
   renderStickers();
+  renderMoney();
   $('starSheet').hidden = false;
 }
 function closeSheet() { $('starSheet').hidden = true; }
@@ -1566,6 +1806,562 @@ function enQuizFinish() {
   if (earned) { addStars(earned, '영어 퀴즈 ' + s + '/10'); }
 }
 
+/* ================= 사고력 수학 문제 ================= */
+var THINK = [
+  {c:'규칙', q:'2, 5, 8, 11, ?\n규칙에 맞는 다음 수는?', a:'14', o:['13','14','15','16'], s:'3씩 커져요. 11 + 3 = 14'},
+  {c:'규칙', q:'1, 2, 4, 7, 11, ?\n더하는 수가 조금씩 커져요.', a:'16', o:['14','15','16','18'], s:'더하는 수가 1, 2, 3, 4, 5로 커져요. 11 + 5 = 16'},
+  {c:'규칙', q:'3, 6, 12, 24, ?', a:'48', o:['36','42','48','54'], s:'앞의 수를 2배씩 해요. 24 × 2 = 48'},
+  {c:'규칙', q:'1, 1, 2, 3, 5, 8, ?', a:'13', o:['11','12','13','15'], s:'앞의 두 수를 더해요. 5 + 8 = 13'},
+  {c:'규칙', q:'100, 90, 81, 73, ?', a:'66', o:['64','65','66','68'], s:'빼는 수가 10, 9, 8, 7로 줄어요. 73 - 7 = 66'},
+  {c:'규칙', q:'🔴 🔵 🔵 🔴 🔵 🔵 🔴 🔵 🔵 …\n33번째 색은 무엇일까요?', a:'🔵 파랑', o:['🔴 빨강','🔵 파랑','🟣 보라','알 수 없어요'], s:'빨강·파랑·파랑이 3개씩 되풀이해요. 33 ÷ 3 = 11묶음이라 마지막인 파랑!'},
+  {c:'규칙', q:'가위, 바위, 보, 가위, 바위, 보 …\n30번째는 무엇일까요?', a:'보', o:['가위','바위','보','알 수 없어요'], s:'3개씩 되풀이해요. 30 ÷ 3 = 10묶음이라 마지막인 보!'},
+  {c:'규칙', q:'2, 3, 5, 7, 11, ?\n1과 자기 자신으로만 나누어지는 수예요.', a:'13', o:['12','13','14','15'], s:'소수: 2, 3, 5, 7, 11 다음은 13'},
+  {c:'수 퍼즐', q:'1부터 9까지 모두 더하면?', a:'45', o:['40','45','50','55'], s:'1+9, 2+8 … 10이 4쌍(40) + 가운데 5 = 45'},
+  {c:'수 퍼즐', q:'1부터 10까지 모두 더하면?', a:'55', o:['45','50','55','60'], s:'1+9, 2+8 … 10이 4쌍(40) + 5 + 10 = 55'},
+  {c:'수 퍼즐', q:'24를 절반으로 두 번 나누면 얼마?', a:'6', o:['4','6','8','12'], s:'24 → 12 → 6'},
+  {c:'수 퍼즐', q:'어떤 수에 5를 더했더니 12가 되었어요. 어떤 수는?', a:'7', o:['6','7','8','17'], s:'12 - 5 = 7'},
+  {c:'수 퍼즐', q:'카드 2, 5, 8을 한 번씩 써서 만드는 가장 작은 세 자리 수는?', a:'258', o:['258','285','528','825'], s:'작은 수부터 차례로 놓으면 258'},
+  {c:'수 퍼즐', q:'1부터 100까지 수 중 7이 들어 있는 수는 모두 몇 개?', a:'19개', o:['18개','19개','20개','21개'], s:'7, 17, 27, 37, 47, 57, 67 (7개) + 70~79 (10개) + 87, 97 (2개) = 19개'},
+  {c:'수 퍼즐', q:'1부터 9까지 수 중 3의 배수를 모두 더하면?', a:'18', o:['12','15','18','27'], s:'3 + 6 + 9 = 18'},
+  {c:'수 퍼즐', q:'달걀 3개를 삶는 데 3분 걸려요.\n같은 냄비에 달걀 6개를 삶으면 몇 분?', a:'3분', o:['3분','6분','9분','12분'], s:'한꺼번에 삶으니까 시간은 그대로 3분!'},
+  {c:'수 퍼즐', q:'10원짜리 동전 12개와 50원짜리 동전 2개는 모두 얼마?', a:'220원', o:['200원','210원','220원','240원'], s:'120 + 100 = 220원'},
+  {c:'수 퍼즐', q:'사과 3개를 접시에 담는 데 1분 걸려요.\n같은 방법으로 사과 12개를 담으려면?', a:'4분', o:['3분','4분','6분','12분'], s:'12 ÷ 3 = 4번 → 4분'},
+  {c:'도형', q:'한 변이 3cm인 정사각형 4개를 붙여 큰 정사각형을 만들면 한 변은?', a:'6cm', o:['3cm','6cm','9cm','12cm'], s:'가로 2개, 세로 2개 → 3 + 3 = 6cm'},
+  {c:'도형', q:'정삼각형 3개를 나란히 붙이면 어떤 도형이 될까요?', a:'사다리꼴', o:['사다리꼴','정사각형','원','직사각형'], s:'위는 짧고 아래는 긴 사다리꼴이 돼요'},
+  {c:'도형', q:'직사각형 종이를 한 번 잘라서 만들 수 없는 것은?', a:'원 2개', o:['삼각형 2개','정사각형 2개','직사각형 2개','원 2개'], s:'곧은 선으로 자르면 둥근 원은 만들 수 없어요'},
+  {c:'도형', q:'정육면체의 모서리는 모두 몇 개?', a:'12개', o:['6개','8개','12개','16개'], s:'면 6개, 꼭짓점 8개, 모서리 12개'},
+  {c:'도형', q:'삼각형 세 각의 크기를 모두 더하면?', a:'180도', o:['90도','180도','270도','360도'], s:'어떤 삼각형이든 세 각의 합은 180도'},
+  {c:'도형', q:'거울에 비친 시계가 3시로 보여요. 실제 시각은?', a:'9시', o:['3시','6시','9시','12시'], s:'거울에서는 3시가 9시로 보여요'},
+  {c:'도형', q:'주사위에서 마주 보는 두 면의 눈의 합은 7이에요.\n위에 2가 나왔다면 바닥은?', a:'5', o:['2','3','4','5'], s:'7 - 2 = 5'},
+  {c:'도형', q:'정육면체 블록을 아래층 4개, 위층 1개로 쌓았어요. 블록은 모두 몇 개?', a:'5개', o:['4개','5개','6개','8개'], s:'4 + 1 = 5개'},
+  {c:'논리', q:'가은이는 나보다 크고, 나는 지호보다 커요. 셋 중 가장 큰 사람은?', a:'가은', o:['가은','나','지호','알 수 없어요'], s:'가은 > 나 > 지호 순서예요'},
+  {c:'논리', q:'어제가 화요일이면 내일은 무슨 요일?', a:'목요일', o:['수요일','목요일','금요일','월요일'], s:'오늘은 수요일 → 내일은 목요일'},
+  {c:'논리', q:'3일 뒤가 금요일이면 오늘은 무슨 요일?', a:'화요일', o:['월요일','화요일','수요일','목요일'], s:'금요일에서 3일 전으로 가면 화요일'},
+  {c:'논리', q:'민수·지우·하늘이는 서로 다른 과일을 좋아해요.\n지우는 귤, 하늘이는 사과를 좋아해요. 민수가 좋아하는 과일은?', a:'포도', o:['사과','귤','포도','알 수 없어요'], s:'남은 과일은 포도!'},
+  {c:'논리', q:'사과는 귤보다 무겁고, 귤은 포도보다 무거워요. 가장 가벼운 것은?', a:'포도', o:['사과','귤','포도','모두 같아요'], s:'사과 > 귤 > 포도'},
+  {c:'경우의 수', q:'상의 2벌과 바지 3벌로 만들 수 있는 옷차림은 모두 몇 가지?', a:'6가지', o:['5가지','6가지','8가지','9가지'], s:'2 × 3 = 6'},
+  {c:'경우의 수', q:'주사위 두 개를 던질 때 나올 수 있는 경우는 모두 몇 가지?', a:'36가지', o:['12가지','24가지','36가지','6가지'], s:'6 × 6 = 36'},
+  {c:'경우의 수', q:'아이스크림 3가지와 토핑 2가지로 만들 수 있는 조합은?', a:'6가지', o:['5가지','6가지','8가지','9가지'], s:'3 × 2 = 6'},
+  {c:'경우의 수', q:'세 친구를 한 줄로 세우는 방법은 모두 몇 가지?', a:'6가지', o:['3가지','6가지','9가지','12가지'], s:'3 × 2 × 1 = 6'},
+  {c:'측정', q:'사과 2개의 무게가 귤 6개와 같아요. 사과 1개는 귤 몇 개와 같을까요?', a:'3개', o:['2개','3개','4개','6개'], s:'6 ÷ 2 = 3개'},
+  {c:'측정', q:'공 1개는 블록 3개와 같고, 블록 1개는 구슬 2개와 같아요.\n공 1개는 구슬 몇 개?', a:'6개', o:['3개','5개','6개','8개'], s:'3 × 2 = 6개'},
+  {c:'측정', q:'지금 4시 40분이에요. 30분 뒤는 몇 시 몇 분?', a:'5시 10분', o:['4시 10분','4시 70분','5시 10분','5시 40분'], s:'40 + 30 = 70분 = 1시간 10분 → 5시 10분'},
+  {c:'측정', q:'1시간 20분은 몇 분?', a:'80분', o:['60분','70분','80분','120분'], s:'60 + 20 = 80분'},
+  {c:'측정', q:'영화가 3시에 시작해 2시간 15분 뒤에 끝났어요. 끝난 시각은?', a:'5시 15분', o:['4시 15분','5시 15분','5시 45분','6시 15분'], s:'3시 + 2시간 = 5시, 그리고 15분 → 5시 15분'},
+  {c:'측정', q:'시계가 1시간에 30분씩 늦어요. 3시간이 지나면 실제 시각보다 몇 분 늦을까요?', a:'90분', o:['30분','60분','90분','120분'], s:'30 × 3 = 90분'}
+];
+
+/* ================= 과학 문제 ================= */
+var SCIENCE = [
+  {c:'자석', q:'자석에서 힘이 가장 세게 작용하는 곳은?', a:'극', o:['극','가운데','겉면 전체','손잡이'], s:'N극과 S극에서 힘이 가장 세요'},
+  {c:'자석', q:'두 자석의 같은 극을 가까이 하면?', a:'서로 밀어낸다', o:['서로 밀어낸다','서로 당긴다','아무 일도 없다','붙었다 떨어졌다 한다'], s:'같은 극은 밀어내고, 다른 극은 당겨요'},
+  {c:'자석', q:'자석에 붙는 물건은?', a:'철못', o:['철못','유리컵','나무젓가락','고무풍선'], s:'철로 만든 물건은 자석에 붙어요'},
+  {c:'자석', q:'자석에 붙지 않는 것은?', a:'플라스틱 자', o:['플라스틱 자','철 클립','쇠못','철 가위'], s:'플라스틱은 자석에 붙지 않아요'},
+  {c:'자석', q:'나침반의 바늘은 보통 어느 쪽을 가리킬까요?', a:'북쪽', o:['북쪽','남쪽','동쪽','서쪽'], s:'지구도 큰 자석이라 나침반 바늘이 북쪽을 가리켜요'},
+  {c:'자석', q:'막대자석을 물에 띄우면 어떻게 될까요?', a:'남북 방향을 가리키며 멈춘다', o:['남북 방향을 가리키며 멈춘다','빙글빙글 계속 돈다','가라앉는다','동서 방향에서 멈춘다'], s:'자석은 항상 남북을 가리키려고 해요'},
+  {c:'물질', q:'물이 얼면 부피는 어떻게 될까요?', a:'늘어난다', o:['늘어난다','줄어든다','그대로다','없어진다'], s:'물은 얼 때 부피가 조금 커져요'},
+  {c:'물질', q:'얼음이 녹으면 무엇이 될까요?', a:'물', o:['물','수증기','김','공기'], s:'얼음이 녹으면 물이 돼요'},
+  {c:'물질', q:'수증기가 차가워지면?', a:'물방울이 된다', o:['물방울이 된다','얼음이 된다','공기가 된다','사라진다'], s:'수증기가 식으면 물방울로 맺혀요'},
+  {c:'물질', q:'빨래가 마르는 까닭은?', a:'물이 증발해서', o:['물이 증발해서','물이 얼어서','바람이 물을 먹어서','햇빛이 물을 태워서'], s:'물이 수증기가 되어 공기 중으로 날아가요'},
+  {c:'물질', q:'모양과 부피가 모두 정해져 있는 것은?', a:'고체', o:['고체','액체','기체','모두 아니에요'], s:'고체는 모양과 부피가 정해져 있어요'},
+  {c:'물질', q:'담는 그릇에 따라 모양은 바뀌지만 부피는 그대로인 것은?', a:'액체', o:['고체','액체','기체','없어요'], s:'액체는 흘러서 모양이 바뀌지만 양은 그대로예요'},
+  {c:'물질', q:'공기에 대한 설명으로 맞는 것은?', a:'공간을 차지하고 무게가 있다', o:['공간을 차지하고 무게가 있다','눈에 보인다','무게가 없다','모양이 정해져 있다'], s:'공기는 보이지 않지만 공간을 차지하고 무게가 있어요'},
+  {c:'물질', q:'물이 수증기가 되어 날아가는 것을 무엇이라고 할까요?', a:'증발', o:['증발','응결','결빙','융해'], s:'물이 수증기로 바뀌어 날아가는 것이 증발이에요'},
+  {c:'물질', q:'같은 양의 물을 넓은 그릇과 좁은 그릇에 나눠 담았어요. 물의 양은?', a:'두 그릇의 물을 합치면 처음과 같아요', o:['넓은 그릇이 더 많아요','좁은 그릇이 더 많아요','두 그릇의 물을 합치면 처음과 같아요','알 수 없어요'], s:'그릇이 달라져도 물의 양은 변하지 않아요'},
+  {c:'동식물', q:'개구리의 한살이 순서로 맞는 것은?', a:'알 → 올챙이 → 뒷다리 올챙이 → 개구리', o:['알 → 올챙이 → 뒷다리 올챙이 → 개구리','알 → 올챙이 → 개구리 → 번데기','알 → 애벌레 → 번데기 → 개구리','올챙이 → 알 → 개구리'], s:'개구리는 올챙이에서 다리가 나며 자라요'},
+  {c:'동식물', q:'배추흰나비의 한살이 순서는?', a:'알 → 애벌레 → 번데기 → 나비', o:['알 → 애벌레 → 번데기 → 나비','알 → 번데기 → 애벌레 → 나비','알 → 애벌레 → 나비 → 번데기','애벌레 → 알 → 번데기 → 나비'], s:'나비는 번데기 단계를 거쳐요'},
+  {c:'동식물', q:'식물이 잘 자라려면 필요한 것은?', a:'물, 햇빛, 공기', o:['물, 햇빛, 공기','물만','햇빛만','돌과 흙만'], s:'식물은 물과 햇빛, 공기가 있어야 잘 자라요'},
+  {c:'동식물', q:'씨앗이 싹트는 데 꼭 필요한 것은?', a:'물, 공기, 알맞은 온도', o:['물, 공기, 알맞은 온도','햇빛','비료','흙'], s:'씨앗은 햇빛이 없어도 싹이 트지만 물·공기·알맞은 온도는 꼭 필요해요'},
+  {c:'동식물', q:'식물의 잎에서 하는 일은?', a:'양분을 만든다', o:['양분을 만든다','물을 빨아들인다','꽃을 피운다','씨를 퍼뜨린다'], s:'잎은 햇빛을 받아 양분을 만들어요'},
+  {c:'동식물', q:'식물의 뿌리가 하는 일은?', a:'물과 양분을 빨아들이고 몸을 지탱한다', o:['물과 양분을 빨아들이고 몸을 지탱한다','꽃을 피운다','양분을 만든다','씨를 퍼뜨린다'], s:'뿌리는 물과 양분을 빨아들이고 식물을 단단히 잡아 줘요'},
+  {c:'동식물', q:'꽃이 지고 나면 무엇이 될까요?', a:'열매', o:['열매','잎','뿌리','줄기'], s:'꽃이 지면 그 자리에 열매가 열려요'},
+  {c:'동식물', q:'번데기 단계가 있는 곤충은?', a:'나비', o:['나비','잠자리','메뚜기','개미'], s:'나비는 알→애벌레→번데기→어른벌레로 자라요'},
+  {c:'동식물', q:'민들레 씨앗이 퍼지는 방법은?', a:'바람', o:['바람','물','동물의 털','스스로 튕겨서'], s:'민들레 씨앗은 솜털을 달고 바람을 타고 날아가요'},
+  {c:'동식물', q:'겨울잠을 자는 동물은?', a:'개구리', o:['개구리','참새','소','닭'], s:'개구리는 추운 겨울을 땅속에서 자며 나요'},
+  {c:'소리', q:'소리는 무엇이 떨려서 날까요?', a:'물체의 떨림', o:['물체의 떨림','공기의 색','빛의 움직임','바람의 방향'], s:'물체가 떨리면서 소리가 나요'},
+  {c:'소리', q:'소리가 전달되지 않는 곳은?', a:'공기가 없는 진공', o:['공기가 없는 진공','물속','나무속','쇠속'], s:'소리는 기체·액체·고체를 지나지만 진공에서는 전달되지 않아요'},
+  {c:'소리', q:'소리의 높낮이는 무엇에 따라 달라질까요?', a:'떨리는 빠르기', o:['떨리는 빠르기','떨리는 크기','소리 내는 거리','공기의 온도'], s:'빠르게 떨수록 높은 소리가 나요'},
+  {c:'소리', q:'북을 세게 치면 소리는?', a:'커지고 떨림도 커진다', o:['커지고 떨림도 커진다','작아지고 떨림도 작아진다','높아지기만 한다','변하지 않는다'], s:'세게 칠수록 떨림이 커져서 큰 소리가 나요'},
+  {c:'소리', q:'기타 줄을 짧게 잡고 튕기면?', a:'더 높은 소리가 난다', o:['더 높은 소리가 난다','더 낮은 소리가 난다','소리가 나지 않는다','같은 소리가 난다'], s:'줄이 짧을수록 빠르게 떨려 높은 소리가 나요'},
+  {c:'빛', q:'빛은 어떻게 나아갈까요?', a:'똑바로 나아간다', o:['똑바로 나아간다','구불구불 나아간다','둥글게 돈다','멈췄다 갔다 한다'], s:'빛은 곧게 나아가요'},
+  {c:'빛', q:'그림자가 생기는 까닭은?', a:'빛이 물체를 통과하지 못해서', o:['빛이 물체를 통과하지 못해서','빛이 물체에 닿아서','물체가 빛을 내서','바람이 불어서'], s:'물체가 빛을 막아 그 뒤에 그림자가 생겨요'},
+  {c:'빛', q:'거울에 비친 내 모습은?', a:'좌우가 바뀌어 보인다', o:['좌우가 바뀌어 보인다','위아래가 바뀐다','그대로 보인다','거꾸로 서 보인다'], s:'거울에서는 왼쪽과 오른쪽이 바뀌어 보여요'},
+  {c:'빛', q:'햇빛이 물방울을 지나며 여러 색으로 나뉘어 보이는 것은?', a:'무지개', o:['무지개','그림자','거울','안개'], s:'햇빛이 물방울에 부딪혀 여러 색으로 나뉘어요'},
+  {c:'빛', q:'빛이 잘 통과하는 물체는?', a:'유리', o:['유리','나무판','벽돌','철판'], s:'유리는 빛을 잘 통과시켜요'},
+  {c:'지구·달', q:'달의 모양이 바뀌어 보이는 까닭은?', a:'달이 지구 둘레를 돌기 때문에', o:['달이 지구 둘레를 돌기 때문에','달이 스스로 빛을 내기 때문에','구름이 가리기 때문에','달의 크기가 변하기 때문에'], s:'달이 지구 둘레를 돌면서 밝게 보이는 부분이 달라져요'},
+  {c:'지구·달', q:'달은 스스로 빛을 낼까요?', a:'아니요, 햇빛을 받아 반사해요', o:['아니요, 햇빛을 받아 반사해요','네, 스스로 빛나요','밤에만 빛나요','별이 달을 밝혀요'], s:'달은 스스로 빛을 내지 않고 햇빛을 받아 밝게 보여요'},
+  {c:'지구·달', q:'낮과 밤이 생기는 까닭은?', a:'지구가 스스로 돌기 때문에', o:['지구가 스스로 돌기 때문에','해가 지구를 돌기 때문에','달이 움직이기 때문에','구름이 움직이기 때문에'], s:'지구가 하루에 한 번씩 돌아 낮과 밤이 생겨요'},
+  {c:'지구·달', q:'지구 표면에서 바다가 차지하는 비율은?', a:'약 70%', o:['약 30%','약 50%','약 70%','약 90%'], s:'지구 표면의 약 70%가 바다예요'},
+  {c:'지구·달', q:'계절이 바뀌는 까닭은?', a:'지구가 기울어진 채 태양 둘레를 돌기 때문에', o:['지구가 기울어진 채 태양 둘레를 돌기 때문에','지구가 스스로 돌기 때문에','달이 태양을 가리기 때문에','태양이 지구를 도는 속도가 달라서'], s:'지구가 기울어져 있어서 계절이 생겨요'},
+  {c:'생활 과학', q:'물이 증발해 구름이 되고 다시 비로 내리는 것을?', a:'물의 순환', o:['물의 순환','물의 증발','물의 결빙','물의 이동'], s:'물은 하늘과 땅을 돌고 돌아요'},
+  {c:'생활 과학', q:'따뜻해진 공기는?', a:'위로 올라간다', o:['위로 올라간다','아래로 내려간다','그대로 있다','사라진다'], s:'따뜻한 공기는 가벼워서 위로 올라가요'},
+  {c:'생활 과학', q:'아침 일찍 그림자가 긴 까닭은?', a:'해가 낮게 떠 있어서', o:['해가 낮게 떠 있어서','해가 높게 떠 있어서','바람이 불어서','구름이 많아서'], s:'해가 낮게 뜨면 그림자가 길어져요'},
+  {c:'생활 과학', q:'전기를 아끼는 방법으로 알맞은 것은?', a:'안 쓰는 전등을 끈다', o:['안 쓰는 전등을 끈다','TV를 켜 둔다','냉장고 문을 자주 연다','안 쓰는 충전기를 꽂아 둔다'], s:'쓰지 않는 전등을 끄면 전기를 아낄 수 있어요'}
+];
+
+/* ================= 문제 풀이 엔진 (사고력·과학) ================= */
+function QuizGame(cfg) {
+  var P = cfg.prefix;
+  var st = { list: [], i: 0, score: 0, answered: false };
+  function g(s) { return document.getElementById(P + s); }
+  function bestKey() { return 'st.' + cfg.key + '.best'; }
+
+  function refreshBest() {
+    var b = parseInt(LS.get(bestKey(), '0'), 10) || 0;
+    if (g('Best')) { g('Best').textContent = b ? b + '점' : '아직 없어요'; }
+  }
+
+  function start() {
+    st.list = shuffle(cfg.bank.slice()).slice(0, 10);
+    st.i = 0;
+    st.score = 0;
+    st.answered = false;
+    g('Start').hidden = true;
+    g('Done').hidden = true;
+    g('Game').hidden = false;
+    render();
+  }
+
+  function render() {
+    var it = st.list[st.i];
+    st.answered = false;
+    g('Num').textContent = (st.i + 1) + ' / 10';
+    g('Score').textContent = String(st.score);
+    g('Bar').style.width = ((st.i + 1) / 10 * 100) + '%';
+    g('Tag').textContent = it.c || cfg.label;
+    g('Q').textContent = it.q;
+    var box = g('Opts');
+    box.innerHTML = '';
+    var opts = shuffle(it.o.slice());
+    var long = false;
+    for (var j = 0; j < opts.length; j++) { if (String(opts[j]).length > 11) { long = true; } }
+    box.className = 'opts' + (long ? ' long' : '');
+    opts.forEach(function (t) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt txt';
+      btn.textContent = t;
+      btn.setAttribute('data-t', t);
+      btn.addEventListener('click', function () { answer(t, btn); });
+      box.appendChild(btn);
+    });
+    var f = g('Feed');
+    f.hidden = true;
+    f.className = 'feedback';
+    f.innerHTML = '';
+    g('Next').hidden = true;
+  }
+
+  function answer(t, btn) {
+    if (st.answered) return;
+    st.answered = true;
+    var it = st.list[st.i];
+    var ok = (t === it.a);
+    var all = g('Opts').querySelectorAll('.opt');
+    for (var i = 0; i < all.length; i++) {
+      all[i].disabled = true;
+      if (all[i].getAttribute('data-t') === it.a) { all[i].classList.add('correct'); }
+    }
+    if (ok) { st.score++; } else { btn.classList.add('wrong'); }
+    g('Score').textContent = String(st.score);
+    var f = g('Feed');
+    f.hidden = false;
+    f.className = 'feedback' + (ok ? '' : ' bad');
+    f.innerHTML = (ok ? '정답이에요! ' : '아쉬워요. 정답은 <b>' + esc(it.a) + '</b>. ') + '💡 ' + esc(it.s);
+    var nb = g('Next');
+    nb.hidden = false;
+    nb.textContent = (st.i === 9) ? '결과 보기' : '다음 문제';
+  }
+
+  function next() {
+    if (st.i >= 9) { finish(); return; }
+    st.i++;
+    render();
+  }
+
+  function finish() {
+    g('Game').hidden = true;
+    g('Done').hidden = false;
+    var s = st.score;
+    var earned = s >= 10 ? 2 : (s >= 8 ? 1 : 0);
+    var prev = parseInt(LS.get(bestKey(), '0'), 10) || 0;
+    if (s > prev) { LS.set(bestKey(), String(s)); }
+    var best = Math.max(prev, s);
+    g('DoneEmoji').textContent = s >= 8 ? '🎉' : '💪';
+    g('DoneTitle').textContent = s >= 10 ? '만점이에요!' : (s >= 8 ? '아주 잘했어요!' : '좋아요, 한 번 더!');
+    g('DoneText').textContent = '10문제 중 ' + s + '문제를 맞혔어요. 지난 최고 기록 ' + best + '점';
+    g('DoneStars').textContent = earned ? '⭐ 별 ' + earned + '개를 받았어요!' : '8문제 이상 맞히면 별을 받아요';
+    if (earned) { addStars(earned, cfg.label + ' ' + s + '/10'); }
+    refreshBest();
+  }
+
+  function bind() {
+    var sb = g('StartBtn');
+    if (sb) { sb.addEventListener('click', start); }
+    var nb = g('Next');
+    if (nb) { nb.addEventListener('click', next); }
+    var ab = g('Again');
+    if (ab) { ab.addEventListener('click', start); }
+    var bb = g('Back');
+    if (bb) { bb.addEventListener('click', function () { g('Done').hidden = true; g('Start').hidden = false; }); }
+    refreshBest();
+  }
+
+  return { bind: bind, start: start };
+}
+
+var thinkGame = QuizGame({ prefix: 'tk', key: 'think', bank: THINK, label: '사고력 수학' });
+var scienceGame = QuizGame({ prefix: 'sc', key: 'science', bank: SCIENCE, label: '과학' });
+
+/* ================= 코딩 퍼즐 ================= */
+var CODE_STAGES = [
+  { id: 1, name: '반복으로 곧장', w: 5, h: 4, walls: [], start: { x: 0, y: 2, d: 'E' }, stars: [[4, 2]],
+    hint: '🔁 4번 반복 + 앞으로! 한 번에 쭉 갈 수 있어요.' },
+  { id: 2, name: '돌아서 내려가요', w: 5, h: 4, walls: [], start: { x: 0, y: 0, d: 'E' }, stars: [[0, 3]],
+    hint: '오른쪽으로 돌면 아래를 봐요. 그다음 앞으로!' },
+  { id: 3, name: 'ㄱ자 길', w: 5, h: 5, walls: [], start: { x: 0, y: 0, d: 'E' }, stars: [[4, 4]],
+    hint: '오른쪽 끝까지 간 다음 아래로 내려가요.' },
+  { id: 4, name: '별 두 개', w: 5, h: 5, walls: [], start: { x: 0, y: 4, d: 'E' }, stars: [[0, 1], [4, 1]],
+    hint: '위로 쭉 올라가 별을 모으고, 오른쪽으로 쭉!' },
+  { id: 5, name: '벽을 돌아', w: 5, h: 5, walls: [[1, 1], [2, 1], [3, 1], [4, 1]], start: { x: 0, y: 0, d: 'E' }, stars: [[4, 4]],
+    hint: '벽이 가로막고 있어요. 아래로 내려간 뒤 오른쪽 끝으로!' },
+  { id: 6, name: '별 세 개', w: 6, h: 5, walls: [[3, 1], [3, 2]], start: { x: 1, y: 4, d: 'E' }, stars: [[1, 2], [5, 2], [5, 4]],
+    hint: '위로 올라가 별을 모으고, 오른쪽 위를 돌아 아래로!' },
+  { id: 7, name: '미로 속 별', w: 6, h: 6, walls: [[1, 1], [2, 1], [3, 1], [1, 3], [2, 3], [3, 3], [4, 3], [1, 5], [2, 5]], start: { x: 0, y: 0, d: 'E' }, stars: [[0, 0], [5, 0], [5, 5]],
+    hint: '시작한 자리에도 별이 있어요! 위쪽 길로 가서 오른쪽 아래로.' },
+  { id: 8, name: '계단 길', w: 6, h: 6, walls: [[0, 2], [0, 3], [1, 3], [2, 4], [3, 4], [4, 4]], start: { x: 0, y: 0, d: 'S' }, stars: [[0, 5], [2, 5], [5, 5]],
+    hint: '아래로 내려가 별을 모아요. 벽을 피해 오른쪽으로!' },
+  { id: 9, name: '네 귀퉁이', w: 7, h: 5, walls: [[2, 1], [2, 2], [4, 1], [4, 2]], start: { x: 0, y: 4, d: 'E' }, stars: [[0, 0], [6, 0], [6, 4], [3, 4]],
+    hint: '네 별을 모두 모아요. 반복을 크게 써 보세요!' },
+  { id: 10, name: '큰 미로', w: 7, h: 7, walls: [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [1, 3], [2, 3], [5, 3], [1, 5], [2, 5], [3, 5], [4, 5], [1, 6]], start: { x: 0, y: 6, d: 'N' }, stars: [[0, 0], [6, 0], [6, 6], [3, 3]],
+    hint: '바깥을 한 바퀴 돌고 가운데 별까지 가요.' },
+  { id: 11, name: '보너스 트랙', w: 6, h: 4, walls: [[2, 1], [3, 1]], start: { x: 0, y: 3, d: 'E' }, stars: [[5, 0], [5, 3]],
+    hint: '반복을 써서 두 별을 한 번에 모아요.' }
+];
+
+var CODE_DIRS = { E: { dx: 1, dy: 0, deg: 0 }, S: { dx: 0, dy: 1, deg: 90 }, W: { dx: -1, dy: 0, deg: 180 }, N: { dx: 0, dy: -1, deg: 270 } };
+var CODE_R = { E: 'S', S: 'W', W: 'N', N: 'E' };
+var CODE_L = { E: 'N', N: 'W', W: 'S', S: 'E' };
+var CODE_TOK = { f: '⬆️ 앞으로', l: '↰ 왼쪽', r: '↱ 오른쪽' };
+var CODE = { idx: 0, prog: [], pos: { x: 0, y: 0, d: 'E' }, got: {}, running: false, timer: null };
+
+function codeClearKey(id) { return 'st.code.clear.' + id; }
+function codeCleared(id) { return LS.get(codeClearKey(id), '') === '1'; }
+function codeClearCount() {
+  var n = 0;
+  CODE_STAGES.forEach(function (s) { if (codeCleared(s.id)) { n++; } });
+  return n;
+}
+function codeWallSet(st) {
+  var o = {};
+  st.walls.forEach(function (w) { o[w[0] + ',' + w[1]] = 1; });
+  return o;
+}
+function codeStarIndex(st, x, y) {
+  for (var i = 0; i < st.stars.length; i++) {
+    if (st.stars[i][0] === x && st.stars[i][1] === y) { return i; }
+  }
+  return -1;
+}
+function codeStagePill() {
+  var st = CODE_STAGES[CODE.idx];
+  var got = 0;
+  for (var k in CODE.got) { if (CODE.got[k]) { got++; } }
+  $('cStageStars').textContent = '⭐ ' + got + ' / ' + st.stars.length;
+}
+
+function codeRenderStages() {
+  var box = $('cStages');
+  var html = '';
+  CODE_STAGES.forEach(function (s, i) {
+    html += '<button type="button" class="chip' + (i === CODE.idx ? ' on' : '') + '" data-st="' + i + '">' +
+      (codeCleared(s.id) ? '✓ ' : '') + s.id + '</button>';
+  });
+  box.innerHTML = html;
+  $('cClearPill').textContent = '클리어 ' + codeClearCount() + ' / ' + CODE_STAGES.length;
+}
+
+function codeRenderBoard() {
+  var st = CODE_STAGES[CODE.idx];
+  var board = $('cBoard');
+  var cw = 100 / st.w, ch = 100 / st.h;
+  board.style.aspectRatio = st.w + ' / ' + st.h;
+  var html = '<div class="cellgrid" style="grid-template-columns:repeat(' + st.w + ',1fr);grid-template-rows:repeat(' + st.h + ',1fr)">';
+  for (var i = 0; i < st.w * st.h; i++) { html += '<div class="ccell"></div>'; }
+  html += '</div>';
+  st.walls.forEach(function (w) {
+    html += '<div class="cwall" style="left:' + (w[0] * cw) + '%;top:' + (w[1] * ch) + '%;width:' + cw + '%;height:' + ch + '%"></div>';
+  });
+  st.stars.forEach(function (s, i) {
+    var gone = CODE.got[s[0] + ',' + s[1]] ? ' gone' : '';
+    html += '<div class="cstar' + gone + '" id="cStar' + i + '" style="left:' + (s[0] * cw) + '%;top:' + (s[1] * ch) + '%;width:' + cw + '%;height:' + ch + '%">⭐</div>';
+  });
+  html += '<div class="cchar" id="cChar" style="left:' + (CODE.pos.x * cw) + '%;top:' + (CODE.pos.y * ch) + '%;width:' + cw + '%;height:' + ch + '%">' +
+    '<span class="head" style="transform:rotate(' + CODE_DIRS[CODE.pos.d].deg + 'deg)"></span>' +
+    '<span class="body">🐯</span></div>';
+  board.innerHTML = html;
+}
+
+function codeRenderProg() {
+  var box = $('cProg');
+  if (!CODE.prog.length) {
+    box.innerHTML = '<span class="empty">명령 블록을 눌러 순서대로 넣어 보세요</span>';
+    return;
+  }
+  var html = '';
+  var i = 0;
+  while (i < CODE.prog.length) {
+    var t = CODE.prog[i];
+    if (t.charAt(0) === 'n') {
+      var nx = CODE.prog[i + 1];
+      if (nx && nx.charAt(0) !== 'n') {
+        html += '<button type="button" class="pstep loop" data-i="' + i + '" data-n="2">🔁' + t.slice(1) + ' ' + CODE_TOK[nx] + ' <span class="x">×</span></button>';
+        i += 2;
+      } else {
+        html += '<button type="button" class="pstep loop" data-i="' + i + '" data-n="1">🔁' + t.slice(1) + ' <span class="x">(명령 없음)</span></button>';
+        i += 1;
+      }
+    } else {
+      html += '<button type="button" class="pstep" data-i="' + i + '" data-n="1">' + CODE_TOK[t] + ' <span class="x">×</span></button>';
+      i += 1;
+    }
+  }
+  box.innerHTML = html;
+}
+
+function codeLoadStage(i) {
+  if (CODE.running) { return; }
+  CODE.idx = i;
+  var st = CODE_STAGES[i];
+  CODE.pos = { x: st.start.x, y: st.start.y, d: st.start.d };
+  CODE.got = {};
+  CODE.prog = [];
+  $('cWin').hidden = true;
+  $('cPlay').hidden = false;
+  $('cStageName').textContent = '스테이지 ' + st.id + ' · ' + st.name;
+  $('cHint').textContent = '💡 ' + st.hint;
+  codeRenderStages();
+  codeRenderBoard();
+  codeRenderProg();
+  codeStagePill();
+}
+
+function codeAdd(tok) {
+  if (CODE.running) { return; }
+  if (CODE.prog.length >= 24) { showToast('명령은 24개까지 넣을 수 있어요'); return; }
+  CODE.prog.push(tok);
+  codeRenderProg();
+}
+
+function codeExpand() {
+  var prim = [];
+  for (var i = 0; i < CODE.prog.length; i++) {
+    var t = CODE.prog[i];
+    if (t.charAt(0) === 'n') {
+      var n = Number(t.slice(1));
+      var nx = CODE.prog[i + 1];
+      if (nx && nx.charAt(0) !== 'n') {
+        for (var k = 0; k < n; k++) { prim.push(nx); }
+        i++;
+      }
+    } else {
+      prim.push(t);
+    }
+  }
+  return prim;
+}
+
+function codeCollect(st, x, y) {
+  var idx = codeStarIndex(st, x, y);
+  if (idx < 0) { return; }
+  var key = x + ',' + y;
+  if (CODE.got[key]) { return; }
+  CODE.got[key] = 1;
+  var el = $('cStar' + idx);
+  if (el) { el.classList.add('gone'); }
+  codeStagePill();
+}
+
+function codeMoveChar() {
+  var st = CODE_STAGES[CODE.idx];
+  var cw = 100 / st.w, ch = 100 / st.h;
+  var c = $('cChar');
+  if (!c) { return; }
+  c.style.left = (CODE.pos.x * cw) + '%';
+  c.style.top = (CODE.pos.y * ch) + '%';
+  var head = c.querySelector('.head');
+  if (head) { head.style.transform = 'rotate(' + CODE_DIRS[CODE.pos.d].deg + 'deg)'; }
+}
+
+function codeFinish(success) {
+  clearTimeout(CODE.timer);
+  CODE.running = false;
+  $('cRun').disabled = false;
+  if (!success) { return; }
+  var st = CODE_STAGES[CODE.idx];
+  var first = !codeCleared(st.id);
+  var earned = first ? 3 : 0;
+  LS.set(codeClearKey(st.id), '1');
+  codeRenderStages();
+  $('cPlay').hidden = true;
+  $('cWin').hidden = false;
+  $('cWinTitle').textContent = first ? '성공! 별 3개 획득!' : '또 성공!';
+  $('cWinText').textContent = '스테이지 ' + st.id + ' · ' + st.name + ' · 명령 ' + CODE.prog.length + '개 사용';
+  $('cWinStars').textContent = first ? '⭐ 별 3개를 받았어요!' : '이미 별을 받은 스테이지예요. 다음 스테이지에 도전!';
+  $('cNextStage').textContent = (CODE.idx + 1 < CODE_STAGES.length) ? '다음 스테이지' : '처음부터 다시';
+  if (earned) { addStars(earned, '코딩 스테이지 ' + st.id + ' 클리어'); }
+  else { showToast('이미 클리어한 스테이지예요. 다음 스테이지에 도전!'); }
+}
+
+function codeRun() {
+  if (CODE.running) { return; }
+  var st = CODE_STAGES[CODE.idx];
+  var prim = codeExpand();
+  if (!prim.length) { showToast('명령 블록을 먼저 넣어 주세요'); return; }
+  CODE.running = true;
+  $('cRun').disabled = true;
+  CODE.pos = { x: st.start.x, y: st.start.y, d: st.start.d };
+  CODE.got = {};
+  codeRenderBoard();
+  codeCollect(st, CODE.pos.x, CODE.pos.y);
+  codeStagePill();
+  if (Object.keys(CODE.got).length === st.stars.length) { codeFinish(true); return; }
+  var walls = codeWallSet(st);
+  var k = 0;
+  function step() {
+    if (!CODE.running) { return; }
+    if (k >= prim.length) { codeFinish(false); return; }
+    var t = prim[k++];
+    if (t === 'l' || t === 'r') {
+      CODE.pos.d = (t === 'l') ? CODE_L[CODE.pos.d] : CODE_R[CODE.pos.d];
+      codeMoveChar();
+      CODE.timer = setTimeout(step, 220);
+      return;
+    }
+    var d = CODE_DIRS[CODE.pos.d];
+    var nx = CODE.pos.x + d.dx, ny = CODE.pos.y + d.dy;
+    if (nx < 0 || ny < 0 || nx >= st.w || ny >= st.h || walls[nx + ',' + ny]) {
+      var c = $('cChar');
+      if (c) { c.classList.add('bump'); }
+      showToast('앞에 벽이 있어요! 방향을 바꿔 보세요');
+      CODE.timer = setTimeout(function () { codeFinish(false); }, 360);
+      return;
+    }
+    CODE.pos.x = nx;
+    CODE.pos.y = ny;
+    codeMoveChar();
+    codeCollect(st, nx, ny);
+    if (Object.keys(CODE.got).length === st.stars.length) {
+      CODE.timer = setTimeout(function () { codeFinish(true); }, 340);
+      return;
+    }
+    CODE.timer = setTimeout(step, 300);
+  }
+  CODE.timer = setTimeout(step, 300);
+}
+
+function codeRetry() {
+  var st = CODE_STAGES[CODE.idx];
+  CODE.running = false;
+  clearTimeout(CODE.timer);
+  CODE.pos = { x: st.start.x, y: st.start.y, d: st.start.d };
+  CODE.got = {};
+  $('cWin').hidden = true;
+  $('cPlay').hidden = false;
+  codeRenderBoard();
+  codeStagePill();
+}
+
+function codeInit() {
+  $('cStages').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-st]') : null;
+    if (!b) { return; }
+    codeLoadStage(Number(b.getAttribute('data-st')));
+  });
+  $('cPalette').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-tok]') : null;
+    if (!b) { return; }
+    codeAdd(b.getAttribute('data-tok'));
+  });
+  $('cProg').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-i]') : null;
+    if (!b || CODE.running) { return; }
+    var i = Number(b.getAttribute('data-i'));
+    var n = Number(b.getAttribute('data-n') || 1);
+    CODE.prog.splice(i, n);
+    codeRenderProg();
+  });
+  $('cUndo').addEventListener('click', function () {
+    if (CODE.running || !CODE.prog.length) { return; }
+    CODE.prog.pop();
+    codeRenderProg();
+  });
+  $('cClear').addEventListener('click', function () {
+    if (CODE.running) { return; }
+    CODE.prog = [];
+    codeRenderProg();
+  });
+  $('cRun').addEventListener('click', codeRun);
+  $('cRetry').addEventListener('click', codeRetry);
+  $('cNextStage').addEventListener('click', function () {
+    var n = CODE.idx + 1;
+    if (n >= CODE_STAGES.length) { n = 0; }
+    codeLoadStage(n);
+  });
+  codeLoadStage(0);
+}
+
+/* ================= 별 50개 용돈 ================= */
+var MONEY_STEP = 50;
+var MONEY_WON = 1000;
+
+function moneyKey(n) { return 'st.money.' + n; }
+function moneyGiven(n) { return LS.get(moneyKey(n), '') === '1'; }
+function moneyGivenCount() {
+  var c = 0;
+  LS.keys().forEach(function (k) {
+    if (k.indexOf('st.money.') === 0 && LS.get(k, '') === '1') { c++; }
+  });
+  return c;
+}
+function moneyTotal() { return moneyGivenCount() * MONEY_WON; }
+
+function renderMoney() {
+  if (!$('moneyList')) { return; }
+  var reached = Math.floor(starsTotal / MONEY_STEP);
+  var next = (reached + 1) * MONEY_STEP;
+  var start = Math.max(MONEY_STEP, (reached - 2) * MONEY_STEP);
+  var end = next + MONEY_STEP;
+  $('moneyBar').style.width = ((starsTotal % MONEY_STEP) / MONEY_STEP * 100) + '%';
+  $('moneyNext').textContent = '다음 1,000원까지 별 ' + (next - starsTotal) + '개';
+  $('moneyCount').textContent = '받은 횟수 ' + moneyGivenCount() + '번';
+  if ($('sbMoney')) { $('sbMoney').textContent = moneyTotal().toLocaleString('ko-KR') + '원'; }
+  var html = '';
+  for (var n = start; n <= end; n += MONEY_STEP) {
+    if (n > 100000) { break; }
+    var reachN = starsTotal >= n;
+    var given = moneyGiven(n);
+    var state = !reachN ? ('별 ' + (n - starsTotal) + '개 남았어요') : (given ? '받았어요 ✓' : '용돈 줄 차례!');
+    html += '<div class="mrow' + (reachN ? '' : ' locked') + '">' +
+      '<span class="mnum">⭐ ' + n + ' <b>1,000원</b></span>' +
+      '<span class="mstate">' + state + '</span>' +
+      '<button type="button" class="mtog' + (given ? ' on' : '') + '" data-money="' + n + '"' + (reachN ? '' : ' disabled') + '>' +
+      (given ? '✓ 받았어요' : '받았어요') + '</button></div>';
+  }
+  $('moneyList').innerHTML = html;
+}
+
+function showCelebrate(ms) {
+  var top = ms[ms.length - 1];
+  $('celBig').textContent = top >= 100 ? '🏆' : '🎉';
+  $('celTitle').textContent = '별 ' + top + '개 달성!';
+  $('celWon').textContent = '용돈 ' + (ms.length * MONEY_WON).toLocaleString('ko-KR') + '원';
+  $('celText').textContent = ms.length > 1
+    ? '별을 ' + ms.length + '번이나 채웠어요! 이 화면을 보여 드리고 용돈을 받아요.'
+    : '별을 ' + top + '개나 모았어요. 이 화면을 보여 드리고 용돈을 받아요!';
+  $('celWrap').hidden = false;
+}
+
 /* ================= INIT ================= */
 function init() {
   /* tabs */
@@ -1694,6 +2490,22 @@ function init() {
     enRender();
   });
   enRender();
+
+  /* 사고력·과학·코딩 */
+  thinkGame.bind();
+  scienceGame.bind();
+  codeInit();
+  $('moneyList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-money]') : null;
+    if (!b) { return; }
+    var n = Number(b.getAttribute('data-money'));
+    if (starsTotal < n) { return; }
+    if (moneyGiven(n)) { LS.del(moneyKey(n)); showToast('1,000원 체크를 풀었어요'); }
+    else { LS.set(moneyKey(n), '1'); showToast('1,000원 받은 걸 체크했어요! 💰'); }
+    renderMoney();
+  });
+  $('celOk').addEventListener('click', function () { $('celWrap').hidden = true; });
+  $('celBack').addEventListener('click', function () { $('celWrap').hidden = true; });
 
   /* stars + tab */
   updateStarUI();
