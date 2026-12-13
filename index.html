@@ -1747,8 +1747,13 @@ var WORDQ = [
   {lv:4, q:'1부터 9까지 수 중 짝수를 모두 더하면?', a:'20', opts:['20', '16', '25', '24'], sol:'2 + 4 + 6 + 8 = 20'}
 ];
 function gWordPick(minLv, maxLv) {
-  var pool = WORDQ.filter(function (w) { return w.lv >= minLv && w.lv <= maxLv; });
-  var w = pick(pool.length ? pool : WORDQ);
+  var L = curLevel();
+  var top = Math.min(maxLv, L);
+  var pool = WORDQ.filter(function (w) { return w.lv >= minLv && w.lv <= top; });
+  if (!pool.length) { pool = WORDQ.filter(function (w) { return w.lv <= L; }); }
+  if (!pool.length) { pool = WORDQ.slice(); }
+  var got = pickByLevel(pool, L, 1, function (w) { return w.lv; });
+  var w = got[0] || pool[0];
   return { q: w.q, a: w.a, opts: w.opts.slice(), sol: w.sol, lv: w.lv };
 }
 function gWord() { return gWordPick(1, 2); }
@@ -2666,7 +2671,7 @@ function codeRenderStages() {
     html += '<div class="stggroup"><span class="stglv">Lv.' + lv + (lv > L ? ' 🔒' : '') + '</span>';
     items.forEach(function (i) {
       var s = CODE_STAGES[i];
-      var locked = s.lv > L;
+      var locked = s.lv > L && !codeCleared(s.id);
       var cls = 'chip' + (i === CODE.idx ? ' on' : '') + (locked ? ' lock' : '') + (i === rec ? ' rec' : '');
       html += '<button type="button" class="' + cls + '" data-st="' + i + '">' +
         (codeCleared(s.id) ? '✓' : '') + s.id + (i === rec ? ' ★' : '') + '</button>';
@@ -2728,7 +2733,7 @@ function codeRenderProg() {
 function codeLoadStage(i) {
   if (CODE.running) { return; }
   var target = CODE_STAGES[i];
-  if (target && target.lv > curLevel()) {
+  if (target && target.lv > curLevel() && !codeCleared(target.id)) {
     var need = (target.lv - 1) * LV_STEP - starsTotal;
     showToast('🔒 Lv.' + target.lv + ' 스테이지예요. 별 ' + Math.max(0, need) + '개를 더 모으면 열려요!');
     return;
