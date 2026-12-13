@@ -2029,8 +2029,9 @@ function gTimeSub() {
   var h = Math.floor(total / 60), m = total % 60;
   var correct = h + '시간 ' + m + '분';
   var d2 = (m >= 50) ? (m - 10) : (m + 10);
+  var d3 = (m >= 30) ? (m - 20) : (m + 20);
   return { q: h1 + '시간 ' + m1 + '분 - ' + h2 + '시간 ' + m2 + '분 = ?', a: correct,
-    opts: [correct, (h + 1) + '시간 ' + m + '분', h + '시간 ' + d2 + '분', Math.max(0, h - 1) + '시간 ' + m + '분'],
+    opts: [correct, (h + 1) + '시간 ' + m + '분', h + '시간 ' + d2 + '분', h + '시간 ' + d3 + '분'],
     sol: h1 + '시간 ' + m1 + '분은 ' + (h1 * 60 + m1) + '분, ' + h2 + '시간 ' + m2 + '분은 ' + (h2 * 60 + m2) + '분이에요. ' + (h1 * 60 + m1) + ' - ' + (h2 * 60 + m2) + ' = ' + total + '분 → ' + correct };
 }
 function gMoneyChange() {
