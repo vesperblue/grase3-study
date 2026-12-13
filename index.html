@@ -224,6 +224,13 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
 .codefoot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .codefoot .big-btn{margin-top:0;flex:1 1 130px}
 .codefoot .ghost-btn{flex:0 1 auto}
+/* 코드 스테이지 그룹 */
+.stgwrap{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.stggroup{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.stglv{flex:none;font-size:11.5px;font-weight:900;color:var(--brand);background:rgba(122,92,255,.12);
+  border-radius:9px;padding:5px 9px;min-width:52px;text-align:center}
+.chip.lock{opacity:.45;border-style:dashed;cursor:default}
+.chip.rec{box-shadow:inset 0 0 0 2px rgba(255,176,32,.8)}
 /* 용돈 보드 */
 .moneybox{margin-top:16px;border-radius:18px;border:1.5px dashed rgba(255,176,32,.65);padding:13px;
   background:linear-gradient(160deg,rgba(255,201,60,.16),rgba(255,201,60,.04))}
@@ -253,6 +260,71 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
 .cecard .won{font-family:'Jua',sans-serif;font-size:29px;color:#e89400;margin-top:8px}
 .cecard p{font-size:14px;color:var(--muted);line-height:1.6;margin-top:8px;font-weight:700}
 .celburst{position:absolute;left:0;right:0;top:-6px;font-size:15px;letter-spacing:12px;opacity:.75;pointer-events:none}
+/* 난이도(레벨) */
+.topright{display:flex;align-items:center;gap:7px;flex:none}
+.lvlchip{display:inline-flex;align-items:center;gap:5px;border:0;cursor:pointer;
+  background:linear-gradient(135deg,#7a5cff,#a98bff);color:#fff;font-weight:900;font-size:14.5px;
+  padding:8px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(122,92,255,.3);flex:none;
+  font-variant-numeric:tabular-nums}
+.lvlchip:active{transform:scale(.96)}
+.lvstrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px;padding:10px 12px;
+  border-radius:16px;border:1.5px dashed rgba(122,92,255,.35);background:rgba(122,92,255,.06)}
+.lvbadge{font-family:'Jua',sans-serif;font-size:16px;color:#fff;background:var(--brand);
+  border-radius:10px;padding:2px 11px;letter-spacing:.4px;flex:none}
+.lvname{font-size:13px;font-weight:900;line-height:1.35}
+.lvnext{font-size:11.5px;font-weight:800;color:var(--muted);margin-left:auto;white-space:nowrap}
+.lvstrip .lvbar{display:block;width:100%;height:8px;border-radius:99px;background:rgba(122,92,255,.14);overflow:hidden;margin-top:2px}
+.lvstrip .lvbar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--yellow),var(--pink));transition:width .25s}
+.lvsheet{margin-top:14px;padding:11px 13px;border-radius:16px;background:rgba(122,92,255,.08);border:1px solid rgba(122,92,255,.18)}
+.lvsheettop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:900}
+.lvsheettop b{font-family:'Jua',sans-serif;font-size:16px;color:var(--brand)}
+.lvsheettop span{font-size:11.5px;font-weight:800;color:var(--muted)}
+.lvwhen{font-size:13px;font-weight:800;color:var(--muted);margin-top:10px}
+.lvlist{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.lvrow{display:flex;align-items:center;gap:8px;background:rgba(122,92,255,.08);border-radius:12px;
+  padding:8px 11px;font-size:12.5px;font-weight:800;text-align:left}
+.lvrow span{font-size:16px;line-height:1}
+.lvrow b{font-weight:900}
+.lvrow i{font-style:normal;font-weight:700;font-size:11.5px;color:var(--muted);margin-left:auto;text-align:right;line-height:1.3}
+/* 책 추천 */
+.bklist{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:760px){.bklist{grid-template-columns:1fr 1fr}}
+.bkcard{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);
+  display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(88,73,160,.07);min-width:0}
+.bkcard.done{border-color:rgba(20,184,123,.55);box-shadow:0 4px 14px rgba(20,184,123,.16)}
+.bkcover{display:flex;align-items:center;gap:10px;padding:12px 14px;
+  background:linear-gradient(135deg,rgba(122,92,255,.14),rgba(255,201,60,.14))}
+.bkcard[data-field="판타지"] .bkcover{background:linear-gradient(135deg,rgba(255,111,156,.16),rgba(169,139,255,.18))}
+.bkcard[data-field="추리·모험"] .bkcover{background:linear-gradient(135deg,rgba(58,165,255,.16),rgba(122,92,255,.14))}
+.bkcard[data-field="과학·자연"] .bkcover{background:linear-gradient(135deg,rgba(20,184,123,.16),rgba(58,165,255,.14))}
+.bkcard[data-field="인물·역사"] .bkcover{background:linear-gradient(135deg,rgba(255,201,60,.22),rgba(239,87,87,.12))}
+.bkcover .bemo{font-size:29px;line-height:1;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.12))}
+.bkcover .btit{min-width:0}
+.bkcover h3{font-size:16px;line-height:1.3;word-break:keep-all}
+.bkcover .bauthor{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:3px}
+.bkcover .bdone{margin-left:auto;flex:none;font-size:11px;font-weight:900;color:#fff;background:var(--green);
+  border-radius:999px;padding:4px 9px}
+.bkbody{padding:11px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bktags{display:flex;gap:6px;flex-wrap:wrap}
+.btag{font-size:11px;font-weight:900;border-radius:999px;padding:4px 9px;background:rgba(122,92,255,.12);color:var(--brand)}
+.btag.lvl{background:rgba(58,165,255,.13);color:#1f7fd0}
+.btag.star{background:rgba(255,201,60,.24);color:#8a5a00}
+@media (prefers-color-scheme: dark){.btag.lvl{color:#8cc8ff}.btag.star{color:#ffd76a}}
+.bkwhy{font-size:13px;font-weight:900;line-height:1.45;color:var(--ink)}
+.bksum{font-size:13px;line-height:1.6;color:var(--ink);white-space:pre-line;word-break:keep-all}
+.bksum.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bkmore{border:0;background:transparent;color:var(--brand);font-weight:900;font-size:12px;padding:0;
+  cursor:pointer;align-self:flex-start;text-decoration:underline}
+.bkbtns{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.bkbtns button{flex:1;border-radius:12px;padding:10px 6px;font-weight:900;font-size:12.5px;cursor:pointer;
+  border:1.5px solid var(--line);background:var(--bg);color:var(--ink);line-height:1.2}
+.bkbtns button:active{transform:scale(.97)}
+.bkbtns .onread{background:var(--green);border-color:var(--green);color:#fff}
+.bkbtns .onwant{background:rgba(255,201,60,.4);border-color:#ffb020;color:#7a4b00}
+@media (prefers-color-scheme: dark){.bkbtns .onwant{color:#ffd76a}}
+.bkstat{font-size:12px;font-weight:800;color:var(--muted);margin-top:8px}
+.chips.modes{margin-top:6px}
+.chips.modes .chip{font-size:12.5px;padding:7px 12px}
 /* tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:2px;
   background:var(--card);border-top:1px solid var(--line);
@@ -313,6 +385,9 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
 @media (max-width:430px){
   .tab{font-size:10px;padding:6px 1px 5px}
   .tab span{font-size:19px}
+  .topright{gap:5px}
+  .lvlchip{font-size:13px;padding:7px 9px}
+  .starchip{font-size:16px;padding:8px 12px}
 }
 @media (max-width:359px){
   .brand p{display:none}
@@ -335,9 +410,12 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
         <p>하루 한 칸, 즐겁게 자라요</p>
       </div>
     </div>
-    <button type="button" class="starchip" id="starBtn" aria-label="오늘의 별과 성취 보드 열기">
-      <span class="ico" aria-hidden="true">⭐</span><span id="starTotal">0</span>
-    </button>
+    <div class="topright">
+      <button type="button" class="lvlchip" id="lvChip" aria-label="지금 난이도">Lv.1</button>
+      <button type="button" class="starchip" id="starBtn" aria-label="오늘의 별과 성취 보드 열기">
+        <span class="ico" aria-hidden="true">⭐</span><span id="starTotal">0</span>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -461,6 +539,7 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
     <section class="panel" id="panel-math" data-panel="math" aria-label="초3 수학 퀴즈">
       <div class="card solo" id="mtStart">
         <div class="cardhead"><h2>🔢 초3 수학 퀴즈</h2><span class="pill">10문제</span></div>
+        <div class="lvstrip" id="lv-math"></div>
         <p class="lead">덧셈·뺄셈, 곱셈, 나눗셈, 분수와 소수, 시간·길이·들이·무게까지 골고루 나와요.</p>
         <div class="taglist">
           <span class="tag">세 자리 수</span>
@@ -501,6 +580,7 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
     <section class="panel" id="panel-think" data-panel="think" aria-label="사고력 수학">
       <div class="card solo" id="tkStart">
         <div class="cardhead"><h2>🧠 사고력 수학</h2><span class="pill">10문제</span></div>
+        <div class="lvstrip" id="lv-think"></div>
         <p class="lead">규칙 찾기, 수 퍼즐, 도형, 논리, 경우의 수… 정답을 고르면 왜 그런지도 알려 줘요.</p>
         <div class="taglist">
           <span class="tag">규칙 찾기</span>
@@ -542,6 +622,7 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
     <section class="panel" id="panel-science" data-panel="science" aria-label="과학 퀴즈">
       <div class="card solo" id="scStart">
         <div class="cardhead"><h2>🔬 과학 퀴즈</h2><span class="pill">10문제</span></div>
+        <div class="lvstrip" id="lv-science"></div>
         <p class="lead">자석, 물질의 상태, 동식물의 한살이, 소리와 빛, 지구와 달까지 골고루 나와요.</p>
         <div class="taglist">
           <span class="tag">자석</span>
@@ -583,8 +664,9 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
     <section class="panel" id="panel-coding" data-panel="coding" aria-label="코딩 퍼즐">
       <div class="card wide" id="cTop">
         <div class="cardhead"><h2>🤖 코딩 퍼즐</h2><span class="pill" id="cClearPill">클리어 0 / 11</span></div>
+        <div class="lvstrip" id="lv-coding"></div>
         <p class="lead">명령 블록을 순서대로 넣어 🐯가 별을 모두 모으게 해요. <b>🔁 반복</b>을 쓰면 더 적은 블록으로 끝낼 수 있어요!</p>
-        <div class="chips" id="cStages"></div>
+        <div class="stgwrap" id="cStages"></div>
       </div>
 
       <div class="card mid" id="cPlay">
@@ -600,6 +682,7 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
           <button type="button" class="blk n" data-tok="n3">🔁 3번</button>
           <button type="button" class="blk n" data-tok="n4">🔁 4번</button>
         </div>
+        <p class="muted small" id="cLimitNote" style="margin-top:6px">명령은 24개까지 넣을 수 있어요</p>
         <div class="prog" id="cProg"></div>
         <div class="codefoot">
           <button type="button" class="big-btn" id="cRun">▶ 실행</button>
@@ -620,42 +703,32 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
       </div>
     </section>
 
-    <!-- ============ 독서 ============ -->
-    <section class="panel" id="panel-books" data-panel="books" aria-label="독서기록장">
-      <div class="card">
-        <div class="cardhead"><h2>📚 독서기록장</h2><span class="pill" id="bkCount">0권</span></div>
-        <div class="field">
-          <label for="bkTitle">책 제목 *</label>
-          <input type="text" id="bkTitle" placeholder="예: 마당을 나온 암탉" maxlength="60" autocomplete="off">
+    <!-- ============ 책 추천 ============ -->
+    <section class="panel" id="panel-books" data-panel="books" aria-label="책 추천">
+      <div class="card wide">
+        <div class="cardhead"><h2>📚 책 추천</h2><span class="pill" id="bkCount">읽었어요 0권</span></div>
+        <p class="lead">초3이 재미있게 읽을 책 <b>15권</b>을 골랐어요. 줄거리를 읽고 <b>읽고 싶어요</b>를 눌러 두면 도서관에서 찾기 쉬워요. 다 읽은 책은 <b>읽었어요!</b>로 표시하면 <b>+2⭐</b>!</p>
+        <div class="chips" id="bkFilters">
+          <button type="button" class="chip on" data-field="전체">🌈 전체</button>
+          <button type="button" class="chip" data-field="창작동화">🏡 창작동화</button>
+          <button type="button" class="chip" data-field="판타지">🪄 판타지</button>
+          <button type="button" class="chip" data-field="추리·모험">🗺️ 추리·모험</button>
+          <button type="button" class="chip" data-field="과학·자연">🔬 과학·자연</button>
+          <button type="button" class="chip" data-field="인물·역사">🏛️ 인물·역사</button>
         </div>
-        <div class="field">
-          <label for="bkAuthor">지은이 (선택)</label>
-          <input type="text" id="bkAuthor" placeholder="예: 황선미" maxlength="40" autocomplete="off">
+        <p class="small" style="margin-top:14px;font-weight:900;color:var(--muted)">내 책장에서 보기</p>
+        <div class="chips modes" id="bkModes">
+          <button type="button" class="chip on" data-bm="all">전체 보기</button>
+          <button type="button" class="chip" data-bm="want">🔖 읽고 싶어요</button>
+          <button type="button" class="chip" data-bm="read">✅ 읽었어요</button>
         </div>
-        <div class="field">
-          <label for="bkDate">읽은 날짜</label>
-          <input type="date" id="bkDate">
-        </div>
-        <div class="field">
-          <span class="label">별점</span>
-          <div class="rating" id="bkRating" role="group" aria-label="별점">
-            <button type="button" data-r="1" aria-label="별 1개">★</button>
-            <button type="button" data-r="2" aria-label="별 2개">★</button>
-            <button type="button" data-r="3" aria-label="별 3개">★</button>
-            <button type="button" data-r="4" aria-label="별 4개">★</button>
-            <button type="button" data-r="5" aria-label="별 5개">★</button>
-          </div>
-        </div>
-        <div class="field">
-          <label for="bkNote">한 줄 느낌</label>
-          <input type="text" id="bkNote" placeholder="재미있었던 점을 한 줄로!" maxlength="120" autocomplete="off">
-        </div>
-        <p class="err" id="bkErr" hidden>책 제목을 적어 주세요.</p>
-        <button type="button" class="big-btn" id="bkSave">기록 남기기 (+2⭐)</button>
+        <p class="bkstat" id="bkStat"></p>
       </div>
-      <div class="card">
-        <h2 class="h2small">📖 내가 읽은 책</h2>
-        <div class="booklist" id="bkList"></div>
+      <div class="wide"><div class="bklist" id="bkList"></div></div>
+      <div class="card wide" id="bkOldCard" hidden>
+        <div class="cardhead"><h2>📖 지난 독서기록</h2><span class="pill" id="bkOldCount">0권</span></div>
+        <p class="lead small">전에 독서기록장에 남긴 기록이에요. 그대로 두었어요.</p>
+        <div class="booklist" id="bkOldList" style="margin-top:10px"></div>
       </div>
     </section>
 
@@ -663,7 +736,8 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
     <section class="panel" id="panel-english" data-panel="english" aria-label="재미있는 영어">
       <div class="card wide">
         <div class="cardhead"><h2>🔤 재미있는 영어</h2><span class="pill" id="enCount">60개</span></div>
-        <p class="lead">그림 카드로 낱말을 익히고, 뜻 맞추기 퀴즈에 도전해요.</p>
+        <div class="lvstrip" id="lv-english"></div>
+        <p class="lead">그림 카드로 낱말을 익히고, 레벨이 오르면 문장과 대화 퀴즈가 나와요.</p>
         <div class="seg" id="enModes">
           <button type="button" class="segbtn on" data-em="card">🖼 낱말 카드</button>
           <button type="button" class="segbtn" data-em="quiz">🎯 뜻 맞추기</button>
@@ -701,7 +775,7 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
             <span class="stat">✅ <b id="enQScore">0</b></span>
           </div>
           <div class="bar plain"><i id="enQBar" style="width:10%"></i></div>
-          <div class="qbox"><span id="enQEmoji" style="font-size:64px">🐶</span><span id="enQWord" style="display:block;font-size:34px">dog</span><small>이 낱말의 뜻은?</small></div>
+          <div class="qbox" id="enQQ"></div>
           <div class="opts" id="enQOpts"></div>
           <div class="feedback" id="enQFeed" hidden></div>
           <button type="button" class="big-btn" id="enQNext" hidden>다음</button>
@@ -727,7 +801,7 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
     <button type="button" class="tab" data-tab="think"><span aria-hidden="true">🧠</span><b>사고력</b></button>
     <button type="button" class="tab" data-tab="science"><span aria-hidden="true">🔬</span><b>과학</b></button>
     <button type="button" class="tab" data-tab="coding"><span aria-hidden="true">🤖</span><b>코딩</b></button>
-    <button type="button" class="tab" data-tab="books"><span aria-hidden="true">📚</span><b>독서</b></button>
+    <button type="button" class="tab" data-tab="books"><span aria-hidden="true">📚</span><b>책 추천</b></button>
     <button type="button" class="tab" data-tab="english"><span aria-hidden="true">🔤</span><b>영어</b></button>
   </nav>
 </div>
@@ -742,6 +816,10 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
       <div class="starnum"><b id="sbToday">0</b><span>오늘 딴 별</span></div>
       <div class="starnum"><b id="sbSticker">0</b><span>스티커</span></div>
       <div class="starnum money"><b id="sbMoney">0원</b><span>받은 용돈</span></div>
+    </div>
+    <div class="lvsheet">
+      <div class="lvsheettop"><b id="sbLevel">Lv.1</b><span id="sbLevelName">다음 난이도까지 별 30개</span></div>
+      <div class="bar plain"><i id="sbLevelBar" style="width:0%"></i></div>
     </div>
     <div class="progline">
       <div class="bar plain"><i id="sbBar" style="width:0%"></i></div>
@@ -769,6 +847,18 @@ input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--br
     <p class="won" id="celWon">용돈 1,000원</p>
     <p id="celText">별을 50개나 모았어요. 이 화면을 보여 드리고 용돈을 받아요!</p>
     <button type="button" class="big-btn" id="celOk">좋아요!</button>
+  </div>
+</div>
+
+<div class="celebrate" id="lvWrap" hidden>
+  <div class="cback" id="lvBack"></div>
+  <div class="cecard" role="dialog" aria-modal="true" aria-label="난이도 상승 축하">
+    <div class="big" id="lvBig">🚀</div>
+    <h2 id="lvTitle">난이도 Lv.2 달성!</h2>
+    <p class="won" id="lvWhen" style="display:none">별 30개</p>
+    <p class="lvwhen" id="lvSub">별 30개를 모았어요</p>
+    <div class="lvlist" id="lvList"></div>
+    <button type="button" class="big-btn" id="lvOk">한 단계 더 도전!</button>
   </div>
 </div>
 
@@ -900,68 +990,126 @@ var HANJA = [
   ['黑','검을','흑','黑色 (흑색)']
 ];
 
-/* 초3 눈높이 영단어·생활 표현: [이모지, 영어, 뜻, 한글 발음, 주제] */
+/* 초3~4 눈높이 영단어·생활 표현: [이모지, 영어, 뜻, 한글 발음, 주제, 난이도] */
 var ENGLISH = [
-  ['🐶','dog','개','도그','동물'],
-  ['🐱','cat','고양이','캣','동물'],
-  ['🐰','rabbit','토끼','래빗','동물'],
-  ['🐘','elephant','코끼리','엘리펀트','동물'],
-  ['🦁','lion','사자','라이언','동물'],
-  ['🐻','bear','곰','베어','동물'],
-  ['🐟','fish','물고기','피시','동물'],
-  ['🐦','bird','새','버드','동물'],
-  ['🐷','pig','돼지','피그','동물'],
-  ['🐵','monkey','원숭이','멍키','동물'],
-  ['🍎','apple','사과','애플','음식'],
-  ['🍌','banana','바나나','버내너','음식'],
-  ['🍞','bread','빵','브레드','음식'],
-  ['🥛','milk','우유','밀크','음식'],
-  ['🍚','rice','밥','라이스','음식'],
-  ['🥚','egg','달걀','에그','음식'],
-  ['🍰','cake','케이크','케이크','음식'],
-  ['🍊','orange','오렌지','오렌지','음식'],
-  ['🍜','noodles','국수','누들즈','음식'],
-  ['🧀','cheese','치즈','치즈','음식'],
-  ['🏫','school','학교','스쿨','학교'],
-  ['✏️','pencil','연필','펜슬','학교'],
-  ['📕','book','책','북','학교'],
-  ['🎒','backpack','가방','백팩','학교'],
-  ['🧑‍🏫','teacher','선생님','티처','학교'],
-  ['👦','student','학생','스튜던트','학교'],
-  ['🖍️','crayon','크레용','크레이언','학교'],
-  ['🪑','chair','의자','체어','학교'],
-  ['📏','ruler','자','룰러','학교'],
-  ['🏀','basketball','농구','배스킷볼','학교'],
-  ['🔴','red','빨강','레드','색깔·숫자'],
-  ['🔵','blue','파랑','블루','색깔·숫자'],
-  ['🟡','yellow','노랑','옐로','색깔·숫자'],
-  ['🟢','green','초록','그린','색깔·숫자'],
-  ['⚫','black','검정','블랙','색깔·숫자'],
-  ['⚪','white','하양','화이트','색깔·숫자'],
-  ['1️⃣','one','하나','원','색깔·숫자'],
-  ['2️⃣','two','둘','투','색깔·숫자'],
-  ['3️⃣','three','셋','쓰리','색깔·숫자'],
-  ['🔟','ten','열','텐','색깔·숫자'],
-  ['😀','happy','행복한','해피','감정·동작'],
-  ['😢','sad','슬픈','새드','감정·동작'],
-  ['😡','angry','화난','앵그리','감정·동작'],
-  ['😴','sleepy','졸린','슬리피','감정·동작'],
-  ['🏃','run','달리다','런','감정·동작'],
-  ['🚶','walk','걷다','워크','감정·동작'],
-  ['🤸','jump','뛰다','점프','감정·동작'],
-  ['✍️','write','쓰다','라이트','감정·동작'],
-  ['🗣️','speak','말하다','스피크','감정·동작'],
-  ['😊','smile','웃다','스마일','감정·동작'],
-  ['👋','Hello!','안녕','헬로','생활 표현'],
-  ['🙏','Thank you','고마워','땡큐','생활 표현'],
-  ['😊',"You're welcome",'천만에요','유어 웰컴','생활 표현'],
-  ['🙇',"I'm sorry",'미안해','아임 쏘리','생활 표현'],
-  ['🙋','Excuse me','실례합니다','엑스큐즈 미','생활 표현'],
-  ['☀️','Good morning','좋은 아침','굿 모닝','생활 표현'],
-  ['🌙','Good night','잘 자','굿 나잇','생활 표현'],
-  ['🍽️',"Let's eat!",'먹자','레츠 잇','생활 표현'],
-  ['🎉','Good job!','잘했어','굿 잡','생활 표현'],
-  ['🤝','Nice to meet you','만나서 반가워','나이스 투 미트 유','생활 표현']
+  ['🐶','dog','개','도그','동물',1],
+  ['🐱','cat','고양이','캣','동물',1],
+  ['🐰','rabbit','토끼','래빗','동물',1],
+  ['🐘','elephant','코끼리','엘리펀트','동물',1],
+  ['🦁','lion','사자','라이언','동물',1],
+  ['🐻','bear','곰','베어','동물',1],
+  ['🐟','fish','물고기','피시','동물',1],
+  ['🐦','bird','새','버드','동물',1],
+  ['🐷','pig','돼지','피그','동물',1],
+  ['🐵','monkey','원숭이','멍키','동물',1],
+  ['🍎','apple','사과','애플','음식',1],
+  ['🍌','banana','바나나','버내너','음식',1],
+  ['🍞','bread','빵','브레드','음식',1],
+  ['🥛','milk','우유','밀크','음식',1],
+  ['🍚','rice','밥','라이스','음식',1],
+  ['🥚','egg','달걀','에그','음식',1],
+  ['🍰','cake','케이크','케이크','음식',1],
+  ['🍊','orange','오렌지','오렌지','음식',1],
+  ['🍜','noodles','국수','누들즈','음식',1],
+  ['🧀','cheese','치즈','치즈','음식',1],
+  ['🏫','school','학교','스쿨','학교',1],
+  ['✏️','pencil','연필','펜슬','학교',1],
+  ['📕','book','책','북','학교',1],
+  ['🎒','backpack','가방','백팩','학교',1],
+  ['🧑‍🏫','teacher','선생님','티처','학교',1],
+  ['👦','student','학생','스튜던트','학교',1],
+  ['🖍️','crayon','크레용','크레이언','학교',1],
+  ['🪑','chair','의자','체어','학교',1],
+  ['📏','ruler','자','룰러','학교',1],
+  ['🏀','basketball','농구','배스킷볼','학교',1],
+  ['🔴','red','빨강','레드','색깔·숫자',1],
+  ['🔵','blue','파랑','블루','색깔·숫자',1],
+  ['🟡','yellow','노랑','옐로','색깔·숫자',1],
+  ['🟢','green','초록','그린','색깔·숫자',1],
+  ['⚫','black','검정','블랙','색깔·숫자',1],
+  ['⚪','white','하양','화이트','색깔·숫자',1],
+  ['1️⃣','one','하나','원','색깔·숫자',1],
+  ['2️⃣','two','둘','투','색깔·숫자',1],
+  ['3️⃣','three','셋','쓰리','색깔·숫자',1],
+  ['🔟','ten','열','텐','색깔·숫자',1],
+  ['😀','happy','행복한','해피','감정·동작',1],
+  ['😢','sad','슬픈','새드','감정·동작',1],
+  ['😡','angry','화난','앵그리','감정·동작',1],
+  ['😴','sleepy','졸린','슬리피','감정·동작',1],
+  ['🏃','run','달리다','런','감정·동작',1],
+  ['🚶','walk','걷다','워크','감정·동작',1],
+  ['🤸','jump','뛰다','점프','감정·동작',1],
+  ['✍️','write','쓰다','라이트','감정·동작',1],
+  ['🗣️','speak','말하다','스피크','감정·동작',1],
+  ['😊','smile','웃다','스마일','감정·동작',1],
+  ['👋','Hello!','안녕','헬로','생활 표현',2],
+  ['🙏','Thank you','고마워','땡큐','생활 표현',2],
+  ['😊',"You're welcome",'천만에요','유어 웰컴','생활 표현',2],
+  ['🙇',"I'm sorry",'미안해','아임 쏘리','생활 표현',2],
+  ['🙋','Excuse me','실례합니다','엑스큐즈 미','생활 표현',2],
+  ['☀️','Good morning','좋은 아침','굿 모닝','생활 표현',2],
+  ['🌙','Good night','잘 자','굿 나잇','생활 표현',2],
+  ['🍽️',"Let's eat!",'먹자','레츠 잇','생활 표현',2],
+  ['🎉','Good job!','잘했어','굿 잡','생활 표현',2],
+  ['🤝','Nice to meet you','만나서 반가워','나이스 투 미트 유','생활 표현',2],
+
+  /* ---- Lv.2 확장 어휘 ---- */
+  ['🌞','sunny','맑은','서니','날씨',2],
+  ['🌧️','rainy','비 오는','레이니','날씨',2],
+  ['☁️','cloudy','흐린','클라우디','날씨',2],
+  ['💨','windy','바람 부는','윈디','날씨',2],
+  ['❄️','snowy','눈 오는','스노위','날씨',2],
+  ['🌡️','weather','날씨','웨더','날씨',2],
+  ['📅','Monday','월요일','먼데이','요일',2],
+  ['📅','Wednesday','수요일','웬즈데이','요일',2],
+  ['📅','Friday','금요일','프라이데이','요일',2],
+  ['📅','Sunday','일요일','선데이','요일',2],
+  ['👵','grandmother','할머니','그랜드마더','가족',2],
+  ['👨‍👩‍👧','family','가족','패밀리','가족',2],
+  ['💪','shoulder','어깨','숄더','몸',2],
+  ['🦵','knee','무릎','니','몸',2],
+  ['🍳','kitchen','부엌','키친','집',2],
+  ['🛁','bathroom','욕실','바스룸','집',2],
+  ['🩺','doctor','의사','닥터','직업',2],
+  ['👩‍🍳','cook','요리사','쿡','직업',2],
+  ['⚽','soccer','축구','사커','운동',2],
+  ['🏊','swimming','수영','스위밍','운동',2],
+  ['➕','math','수학','매스','과목',2],
+  ['🔬','science','과학','사이언스','과목',2],
+  ['🎵','music','음악','뮤직','과목',2],
+  ['🎨','art','미술','아트','과목',2]
+];
+
+/* 문장·대화 퀴즈 (난이도 3~4) */
+var EN_SENT = [
+  {lv:3, q:'I ___ to school by bus.', a:'go', o:['go','goes','going','went'], s:'주어 I 뒤에는 동사원형 go를 써요.'},
+  {lv:3, q:'She ___ a book every night.', a:'reads', o:['read','reads','reading','readed'], s:'she는 한 사람이라 동사에 -s를 붙여 reads.'},
+  {lv:3, q:'There ___ two cats under the table.', a:'are', o:['is','are','am','be'], s:'two cats처럼 여럿이면 are를 써요.'},
+  {lv:3, q:'___ you like apples?', a:'Do', o:['Do','Does','Is','Are'], s:'you에게 묻는 의문문은 Do로 시작해요.'},
+  {lv:3, q:'My brother ___ soccer very well.', a:'plays', o:['play','plays','playing','played'], s:'my brother는 한 사람이라 plays.'},
+  {lv:3, q:'It ___ raining now.', a:'is', o:['is','are','am','be'], s:'지금 하고 있는 일은 is + -ing로 말해요.'},
+  {lv:3, q:'I have ___ orange.', a:'an', o:['a','an','the','some'], s:'orange는 모음 소리로 시작해 an을 써요.'},
+  {lv:3, q:'We ___ to the zoo yesterday.', a:'went', o:['go','goes','went','going'], s:'yesterday(어제)가 있으니 과거형 went.'},
+  {lv:3, q:'This is ___ book. (내 책)', a:'my', o:['my','me','I','we'], s:'내 책은 my book이에요.'},
+  {lv:3, q:'How ___ apples do you want?', a:'many', o:['much','many','long','old'], s:'셀 수 있는 apples에는 many를 써요.'},
+  {lv:3, q:'The cat is ___ the box. (상자 안에)', a:'in', o:['in','on','under','to'], s:'상자 안은 in이에요.'},
+  {lv:3, q:'He ___ happy today.', a:'looks', o:['look','looks','looking','looked'], s:'he는 한 사람이라 looks.'},
+  {lv:3, q:'They ___ my friends.', a:'are', o:['is','are','am','be'], s:'they에는 are를 써요.'},
+  {lv:3, q:'I can ___ very fast.', a:'run', o:['run','runs','running','ran'], s:'can 뒤에는 항상 동사원형을 써요.'},
+  {lv:4, q:"A: How's the weather today?\nB: It's ___.", a:'rainy', o:['rainy','sunny','windy','snowy'], s:'비가 오는 날씨는 rainy예요.'},
+  {lv:4, q:'A: What time do you get up?\nB: I get up ___ seven.', a:'at', o:['at','in','on','for'], s:'몇 시에는 at을 써요.'},
+  {lv:4, q:"A: Where is the library?\nB: It's ___ the bank and the school.", a:'between', o:['between','next','behind','under'], s:'두 곳 사이는 between이에요.'},
+  {lv:4, q:"'빌리다'라는 뜻의 영어 낱말은?", a:'borrow', o:['borrow','lend','buy','bring'], s:'borrow는 (내가) 빌리다, lend는 빌려주다예요.'},
+  {lv:4, q:"'준비하다'라는 뜻의 영어 낱말은?", a:'prepare', o:['prepare','practice','promise','protect'], s:'prepare = 준비하다.'},
+  {lv:4, q:'A: Would you like some juice?\nB: ___', a:'Yes, please.', o:['Yes, please.','No, I am.','Yes, you are.','I like juice.'], s:'권하는 말에는 Yes, please. 또는 No, thank you.로 답해요.'},
+  {lv:4, q:'I ___ my homework before dinner.', a:'finish', o:['finish','finishes','finishing','finished'], s:'늘 하는 일을 말할 때 I 뒤에는 동사원형 finish.'},
+  {lv:4, q:'She is good ___ drawing.', a:'at', o:['at','in','on','for'], s:'be good at ~은 ~을 잘하다라는 뜻이에요.'},
+  {lv:4, q:'A: Thank you for your help.\nB: ___', a:"You're welcome.", o:["You're welcome.","I'm sorry.",'Nice to meet you.',"That's right."], s:'고맙다는 말에는 You\'re welcome.으로 답해요.'},
+  {lv:4, q:'The opposite of "tall" is ___.', a:'short', o:['short','long','small','thin'], s:'tall(키가 큰)의 반대말은 short예요.'},
+  {lv:4, q:'A: What did you do last weekend?\nB: I ___ a movie.', a:'watched', o:['watch','watches','watched','watching'], s:'last weekend(지난 주말)라 과거형 watched.'},
+  {lv:4, q:"'약속'이라는 뜻의 영어 낱말은?", a:'promise', o:['promise','present','problem','practice'], s:'promise = 약속(하다).'},
+  {lv:4, q:"A: ___ is your birthday?\nB: It's on May 5th.", a:'When', o:['When','Where','Who','What'], s:'날짜를 물을 때는 When을 써요.'},
+  {lv:4, q:'I usually ___ my teeth before bed.', a:'brush', o:['brush','brushes','brushing','brushed'], s:'I 뒤에는 동사원형 brush.'}
 ];
 
 /* ================= STARS ================= */
@@ -969,6 +1117,103 @@ var K_TOTAL = 'st.stars.total', K_TODAY = 'st.stars.today', K_DATE = 'st.stars.d
 var starsTotal = parseInt(LS.get(K_TOTAL, '0'), 10) || 0;
 var starsToday = 0;
 if (LS.get(K_DATE, '') === todayStr()) { starsToday = parseInt(LS.get(K_TODAY, '0'), 10) || 0; }
+
+/* ================= 난이도(레벨) : 별 30개마다 한 단계 ================= */
+var LV_STEP = 30;
+var LV_MAX = 12;
+var LV_SUBJECTS = ['math', 'think', 'science', 'coding', 'english'];
+var LV_EMOJI = { math: '🔢', think: '🧠', science: '🔬', coding: '🤖', english: '🔤' };
+var LV_LABEL = { math: '수학', think: '사고력', science: '과학', coding: '코딩', english: '영어' };
+var LV_NAMES = {
+  math: ['기본 연산·개념', '세 자리 수·분수·소수 응용', '두 자리×두 자리·복합 문장제', '초3 심화·초4 기초'],
+  think: ['기본 규칙·수 퍼즐', '논리·도형·경우의 수', '거꾸로 풀기·공간 추론', '심화 복합 추론'],
+  science: ['개념 확인', '원리 이해', '실험 결과 해석', '초3~4 심화 추론'],
+  coding: ['기본 스테이지', '넓은 격자·별 여러 개', '복잡한 장애물·미로', '최적 경로·명령 제한'],
+  english: ['기초 단어', '확장 어휘·생활 표현', '문장 빈칸·짧은 문장', '초4 어휘·대화 퀴즈']
+};
+
+function levelOfTotal(t) {
+  var lv = Math.floor(t / LV_STEP) + 1;
+  return lv > LV_MAX ? LV_MAX : lv;
+}
+function curLevel() { return levelOfTotal(starsTotal); }
+function starsToNextLevel() {
+  if (curLevel() >= LV_MAX) { return 0; }
+  return LV_STEP - (starsTotal % LV_STEP);
+}
+function lvName(subject, lv) {
+  var arr = LV_NAMES[subject] || [];
+  var i = Math.max(1, Math.min(arr.length, lv)) - 1;
+  return arr[i] || '';
+}
+/* 가중치: 지금 난이도 문제가 가장 많이, 아래 단계는 복습용으로 조금씩 */
+function weightFor(lv, L) {
+  var d = L - lv;
+  if (d < 0) { return 0; }
+  var w = [1, 0.35, 0.12, 0.05];
+  return w[Math.min(d, w.length - 1)];
+}
+function pickByLevel(list, L, n, lvOf) {
+  var used = {}, out = [], guard = 0;
+  while (out.length < n && guard++ < 400) {
+    var cand = [], tot = 0;
+    for (var i = 0; i < list.length; i++) {
+      if (used[i]) { continue; }
+      var w = weightFor(lvOf(list[i]), L);
+      if (w > 0) { cand.push([i, w]); tot += w; }
+    }
+    if (!cand.length) { break; }
+    var r = Math.random() * tot, acc = 0, chosen = cand[cand.length - 1][0];
+    for (var j = 0; j < cand.length; j++) {
+      acc += cand[j][1];
+      if (r <= acc) { chosen = cand[j][0]; break; }
+    }
+    used[chosen] = 1;
+    out.push(list[chosen]);
+  }
+  return out;
+}
+function renderLevelUI() {
+  var L = curLevel();
+  if ($('lvChip')) {
+    $('lvChip').textContent = 'Lv.' + L;
+    $('lvChip').setAttribute('aria-label', '지금 난이도 ' + L + '단계, 다음 난이도까지 별 ' + starsToNextLevel() + '개');
+  }
+  LV_SUBJECTS.forEach(function (k) {
+    var box = $('lv-' + k);
+    if (!box) { return; }
+    var pct = L >= LV_MAX ? 100 : (starsTotal % LV_STEP) / LV_STEP * 100;
+    var next = L >= LV_MAX ? '최고 난이도예요' : '다음 난이도까지 ⭐ ' + starsToNextLevel() + '개';
+    box.innerHTML = '<span class="lvbadge">Lv.' + L + '</span>' +
+      '<span class="lvname">' + esc(lvName(k, L)) + '</span>' +
+      '<span class="lvnext">' + esc(next) + '</span>' +
+      '<span class="lvbar"><i style="width:' + pct + '%"></i></span>';
+  });
+  if ($('sbLevel')) {
+    $('sbLevel').textContent = 'Lv.' + L;
+    $('sbLevelName').textContent = starsToNextLevel() ? '다음 난이도까지 별 ' + starsToNextLevel() + '개' : '최고 난이도예요!';
+    $('sbLevelBar').style.width = (L >= LV_MAX ? 100 : (starsTotal % LV_STEP) / LV_STEP * 100) + '%';
+  }
+  if (typeof codeRenderStages === 'function' && $('cStages')) { codeRenderStages(); }
+}
+var celQueue = [];
+function showLevelUp() {
+  var L = curLevel();
+  $('lvBig').textContent = '🚀';
+  $('lvTitle').textContent = '난이도 Lv.' + L + ' 달성!';
+  $('lvWhen').textContent = '별 ' + starsTotal + '개 · 별 30개마다 한 단계 올라가요';
+  $('lvSub').textContent = '이제 이렇게 어려워져요';
+  var rows = '';
+  LV_SUBJECTS.forEach(function (k) {
+    rows += '<div class="lvrow"><span>' + LV_EMOJI[k] + '</span><b>' + LV_LABEL[k] + '</b><i>' + esc(lvName(k, L)) + '</i></div>';
+  });
+  $('lvList').innerHTML = rows;
+  $('lvWrap').hidden = false;
+}
+function closeLevelUp() {
+  $('lvWrap').hidden = true;
+  if (celQueue.length) { showCelebrate(celQueue.shift()); }
+}
 
 var STICKERS = [
   { n: 5, e: '🌱', name: '새싹별' },
@@ -1030,6 +1275,7 @@ function addStars(n, label) {
   var t = todayStr();
   if (LS.get(K_DATE, '') !== t) { starsToday = 0; }
   var prevTotal = starsTotal;
+  var lvBefore = levelOfTotal(prevTotal);
   starsTotal += n;
   starsToday += n;
   LS.set(K_TOTAL, starsTotal);
@@ -1045,15 +1291,21 @@ function addStars(n, label) {
   updateStarUI();
   renderStickers();
   renderMoney();
+  renderLevelUI();
   var crossed = [];
   for (var m = Math.floor(prevTotal / MONEY_STEP) * MONEY_STEP + MONEY_STEP; m <= starsTotal; m += MONEY_STEP) { crossed.push(m); }
+  var lvUp = levelOfTotal(starsTotal) > lvBefore;
   if (newOnes.length) {
     var last = newOnes[newOnes.length - 1];
     showToast('⭐ 별 ' + n + '개! 새 스티커 ' + last.e + ' ' + last.name + ' 획득!');
   } else {
     showToast('⭐ 별 ' + n + '개를 받았어요! ' + (label || ''));
   }
-  if (crossed.length) { showCelebrate(crossed); }
+  if (lvUp) { showLevelUp(); }
+  if (crossed.length) {
+    if (!$('lvWrap').hidden) { celQueue.push(crossed); }
+    else { showCelebrate(crossed); }
+  }
 }
 
 /* ================= TABS & SHEET ================= */
@@ -1074,6 +1326,7 @@ function openSheet() {
   updateStarUI();
   renderStickers();
   renderMoney();
+  renderLevelUI();
   $('starSheet').hidden = false;
 }
 function closeSheet() { $('starSheet').hidden = true; }
@@ -1454,31 +1707,157 @@ function gWeight() {
 }
 function gPlace() {
   var n = ri(102, 987), str = String(n);
-  var where = pick(['백', '십', '일']);
+  var names = [];
+  if (str.charAt(0) !== '0') { names.push('백'); }
+  if (str.charAt(1) !== '0') { names.push('십'); }
+  if (str.charAt(2) !== '0') { names.push('일'); }
+  var where = pick(names);
   var d = where === '백' ? str.charAt(0) : (where === '십' ? str.charAt(1) : str.charAt(2));
   return { q: n + '에서 ' + where + '의 자리 숫자는?', a: d, sol: n + '은 ' + str.charAt(0) + '백 ' + str.charAt(1) + '십 ' + str.charAt(2) + ' → ' + where + '의 자리 숫자는 ' + d, step: 1 };
 }
 
 var WORDQ = [
-  { q: '사과 24개를 3명이 똑같이 나누면 한 사람은 몇 개?', a: '8개', opts: ['8개', '6개', '9개', '12개'], sol: '24 ÷ 3 = 8' },
-  { q: '한 상자에 12개씩 든 귤이 5상자 있으면 모두 몇 개?', a: '60개', opts: ['60개', '50개', '17개', '72개'], sol: '12 × 5 = 60' },
-  { q: '48쪽짜리 책을 6일 동안 같은 양씩 읽으면 하루에 몇 쪽?', a: '8쪽', opts: ['8쪽', '6쪽', '7쪽', '9쪽'], sol: '48 ÷ 6 = 8' },
-  { q: '350원짜리 지우개 3개는 모두 얼마?', a: '1050원', opts: ['1050원', '950원', '1350원', '105원'], sol: '350 × 3 = 1050' },
-  { q: '1000원으로 700원짜리 과자를 샀을 때 거스름돈은?', a: '300원', opts: ['300원', '400원', '200원', '1700원'], sol: '1000 - 700 = 300' },
-  { q: '길이가 8cm인 색테이프 4개를 이으면 모두 몇 cm?', a: '32cm', opts: ['32cm', '12cm', '24cm', '36cm'], sol: '8 × 4 = 32' },
-  { q: '750mL 우유를 3명이 똑같이 나누면 한 사람은 몇 mL?', a: '250mL', opts: ['250mL', '350mL', '225mL', '150mL'], sol: '750 ÷ 3 = 250' },
-  { q: '하루는 몇 시간?', a: '24시간', opts: ['24시간', '12시간', '60시간', '30시간'], sol: '하루 = 24시간' },
-  { q: '한 달은 보통 며칠일까요? (2월 제외)', a: '30일 또는 31일', opts: ['30일 또는 31일', '28일', '29일', '20일'], sol: '2월을 빼면 30일이나 31일이에요.' },
-  { q: '6시에 공부를 시작해 45분 동안 했어요. 몇 분에 끝났을까요?', a: '6시 45분', opts: ['6시 45분', '7시 45분', '6시 15분', '5시 15분'], sol: '6시 + 45분 = 6시 45분' },
-  { q: '우리 반 26명이 4명씩 앉으면 모둠은 몇 개일까요?', a: '6모둠', opts: ['6모둠', '7모둠', '5모둠', '8모둠'], sol: '26 ÷ 4 = 6 … 2 → 6모둠' },
-  { q: '1년은 몇 개월?', a: '12개월', opts: ['12개월', '10개월', '24개월', '365개월'], sol: '1년 = 12개월' }
+  {lv:1, q:'사과 24개를 3명이 똑같이 나누면 한 사람은 몇 개?', a:'8개', opts:['8개', '6개', '9개', '12개'], sol:'24 ÷ 3 = 8'},
+  {lv:1, q:'한 상자에 12개씩 든 귤이 5상자 있으면 모두 몇 개?', a:'60개', opts:['60개', '50개', '17개', '72개'], sol:'12 × 5 = 60'},
+  {lv:1, q:'48쪽짜리 책을 6일 동안 같은 양씩 읽으면 하루에 몇 쪽?', a:'8쪽', opts:['8쪽', '6쪽', '7쪽', '9쪽'], sol:'48 ÷ 6 = 8'},
+  {lv:1, q:'350원짜리 지우개 3개는 모두 얼마?', a:'1050원', opts:['1050원', '950원', '1350원', '105원'], sol:'350 × 3 = 1050'},
+  {lv:1, q:'1000원으로 700원짜리 과자를 샀을 때 거스름돈은?', a:'300원', opts:['300원', '400원', '200원', '1700원'], sol:'1000 - 700 = 300'},
+  {lv:1, q:'길이가 8cm인 색테이프 4개를 이으면 모두 몇 cm?', a:'32cm', opts:['32cm', '12cm', '24cm', '36cm'], sol:'8 × 4 = 32'},
+  {lv:2, q:'750mL 우유를 3명이 똑같이 나누면 한 사람은 몇 mL?', a:'250mL', opts:['250mL', '350mL', '225mL', '150mL'], sol:'750 ÷ 3 = 250'},
+  {lv:1, q:'하루는 몇 시간?', a:'24시간', opts:['24시간', '12시간', '60시간', '30시간'], sol:'하루 = 24시간'},
+  {lv:1, q:'한 달은 보통 며칠일까요? (2월 제외)', a:'30일 또는 31일', opts:['30일 또는 31일', '28일', '29일', '20일'], sol:'2월을 빼면 30일이나 31일이에요.'},
+  {lv:1, q:'6시에 공부를 시작해 45분 동안 했어요. 몇 분에 끝났을까요?', a:'6시 45분', opts:['6시 45분', '7시 45분', '6시 15분', '5시 15분'], sol:'6시 + 45분 = 6시 45분'},
+  {lv:2, q:'우리 반 26명이 4명씩 앉으면 모둠은 몇 개일까요?', a:'6모둠', opts:['6모둠', '7모둠', '5모둠', '8모둠'], sol:'26 ÷ 4 = 6 … 2 → 6모둠'},
+  {lv:1, q:'1년은 몇 개월?', a:'12개월', opts:['12개월', '10개월', '24개월', '365개월'], sol:'1년 = 12개월'},
+  {lv:3, q:'한 상자에 12개씩 든 귤이 6상자 있어요. 이 귤을 8명이 똑같이 나누면 한 사람은 몇 개?', a:'9개', opts:['9개', '8개', '12개', '6개'], sol:'12 × 6 = 72, 72 ÷ 8 = 9'},
+  {lv:3, q:'500원짜리 공책 3권과 1,200원짜리 색연필을 샀어요. 모두 얼마?', a:'2,700원', opts:['2,700원', '2,500원', '2,800원', '3,200원'], sol:'500 × 3 = 1,500, 1,500 + 1,200 = 2,700'},
+  {lv:3, q:'버스에 45명이 타고 있었어요. 정류장에서 18명이 내리고 12명이 탔어요. 지금 몇 명?', a:'39명', opts:['39명', '45명', '27명', '30명'], sol:'45 - 18 = 27, 27 + 12 = 39'},
+  {lv:3, q:'한 변이 6cm인 정사각형 색종이 4장을 겹치지 않게 한 줄로 이어 붙였어요. 긴 변의 길이는?', a:'24cm', opts:['24cm', '18cm', '12cm', '36cm'], sol:'6 × 4 = 24cm'},
+  {lv:3, q:'물 2L짜리 병 3개와 500mL짜리 병 4개에 든 물은 모두 몇 L?', a:'8L', opts:['8L', '6L', '7L', '10L'], sol:'2 × 3 = 6L, 500mL × 4 = 2L, 6 + 2 = 8L'},
+  {lv:3, q:'어제 책을 15쪽 읽었고 오늘은 어제보다 7쪽 더 읽었어요. 이틀 동안 읽은 쪽수는?', a:'37쪽', opts:['37쪽', '22쪽', '30쪽', '32쪽'], sol:'15 + 7 = 22, 15 + 22 = 37'},
+  {lv:3, q:'3,000원을 가지고 800원짜리 빵 2개를 사면 남는 돈은?', a:'1,400원', opts:['1,400원', '1,600원', '1,200원', '2,200원'], sol:'800 × 2 = 1,600, 3,000 - 1,600 = 1,400'},
+  {lv:3, q:'학급 문고 책 96권을 4개 모둠에 똑같이 나누면 한 모둠은 몇 권?', a:'24권', opts:['24권', '21권', '26권', '32권'], sol:'96 ÷ 4 = 24'},
+  {lv:4, q:'한 변이 8cm인 정사각형을 한 변이 2cm인 작은 정사각형으로 나누면 모두 몇 개?', a:'16개', opts:['16개', '4개', '8개', '32개'], sol:'8 ÷ 2 = 4, 4 × 4 = 16개'},
+  {lv:4, q:'사과 3개와 귤 4개를 한 봉지에 담아 5봉지를 만들었어요. 과일은 모두 몇 개?', a:'35개', opts:['35개', '30개', '20개', '15개'], sol:'(3 + 4) × 5 = 35'},
+  {lv:4, q:'어떤 수를 7로 나누었더니 몫이 8이고 나머지가 4였어요. 어떤 수일까요?', a:'60', opts:['60', '56', '32', '64'], sol:'7 × 8 + 4 = 60'},
+  {lv:4, q:'지난달에 1,250원을 모았고 이번 달에는 지난달보다 480원 더 모았어요. 두 달 동안 모은 돈은?', a:'2,980원', opts:['2,980원', '2,480원', '1,730원', '3,480원'], sol:'1,250 + 480 = 1,730, 1,250 + 1,730 = 2,980'},
+  {lv:4, q:'종이 1장을 4조각으로 자르는 데 20초 걸려요. 3장을 4조각씩 자르면 몇 초?', a:'60초', opts:['60초', '20초', '80초', '240초'], sol:'20 × 3 = 60초'},
+  {lv:4, q:'물 3L를 250mL 컵에 나누어 담으면 몇 컵?', a:'12컵', opts:['12컵', '10컵', '8컵', '15컵'], sol:'3L = 3000mL, 3000 ÷ 250 = 12'},
+  {lv:4, q:'2,500m는 몇 km 몇 m?', a:'2km 500m', opts:['2km 500m', '2km 50m', '25km', '5km 200m'], sol:'1000m씩 묶으면 2km, 남는 것은 500m'},
+  {lv:4, q:'1부터 9까지 수 중 짝수를 모두 더하면?', a:'20', opts:['20', '16', '25', '24'], sol:'2 + 4 + 6 + 8 = 20'}
 ];
-function gWord() {
-  var w = pick(WORDQ);
-  return { q: w.q, a: w.a, opts: w.opts.slice(), sol: w.sol };
+function gWordPick(minLv, maxLv) {
+  var pool = WORDQ.filter(function (w) { return w.lv >= minLv && w.lv <= maxLv; });
+  var w = pick(pool.length ? pool : WORDQ);
+  return { q: w.q, a: w.a, opts: w.opts.slice(), sol: w.sol, lv: w.lv };
+}
+function gWord() { return gWordPick(1, 2); }
+function gWord3() { return gWordPick(3, 3); }
+function gWord4() { return gWordPick(4, 4); }
+
+/* ---- Lv.3~4 새 문제 ---- */
+function gMul22() {
+  var a = ri(11, 39), b = ri(11, 29), s = a * b;
+  var t = Math.floor(b / 10) * 10, o = b % 10;
+  return { q: a + ' × ' + b + ' = ?', a: String(s),
+    sol: a + '×' + t + ' = ' + (a * t) + ', ' + a + '×' + o + ' = ' + (a * o) + ' 을 더해 ' + s + '예요.', step: 10 };
+}
+function gDivR3() {
+  var b = ri(3, 9), q = ri(12, 60), r = ri(1, b - 1), a = b * q + r;
+  var correct = '몫 ' + q + ' · 나머지 ' + r;
+  var alt3 = (r + 1 <= b - 1) ? ('몫 ' + q + ' · 나머지 ' + (r + 1)) : ('몫 ' + (q + 1) + ' · 나머지 ' + (r - 1));
+  return { q: a + ' ÷ ' + b + ' = 몫과 나머지는?', a: correct,
+    opts: [correct, '몫 ' + (q + 1) + ' · 나머지 ' + r, alt3, '몫 ' + (q - 1) + ' · 나머지 ' + r],
+    sol: b + ' × ' + q + ' = ' + (b * q) + ' 에서 ' + r + '만큼 더 크니까 몫은 ' + q + ', 나머지는 ' + r + '이에요.' };
+}
+function gMixOp() {
+  var a = ri(120, 480), b = ri(30, 150), c = ri(2, 6), s = (a + b) * c;
+  return { q: '(' + a + ' + ' + b + ') × ' + c + ' = ?', a: String(s),
+    sol: '괄호 안부터! ' + (a + b) + ' × ' + c + ' = ' + s, step: c * 10 };
+}
+function gPerim() {
+  var a = ri(4, 15), b = ri(3, 14), s = 2 * (a + b);
+  return { q: '가로 ' + a + 'cm, 세로 ' + b + 'cm인 직사각형의 둘레는 몇 cm?', a: s + 'cm',
+    sol: '(' + a + ' + ' + b + ') × 2 = ' + s + 'cm', step: 2 };
+}
+function gUnitRev() {
+  var km = ri(1, 9), m = pick([100, 200, 300, 400, 500, 600, 700, 800, 900]);
+  var total = km * 1000 + m;
+  var correct = km + 'km ' + m + 'm';
+  return { q: total + 'm = ?', a: correct,
+    opts: [correct, km + 'km ' + (m + 100) + 'm', (km + 1) + 'km ' + m + 'm', km + 'km ' + (m / 10) + 'm'],
+    sol: total + 'm에서 1000m씩 묶으면 ' + km + 'km가 되고 ' + m + 'm가 남아요.' };
+}
+function gFracSub() {
+  var d = ri(4, 9), a = ri(2, d - 1), b = ri(1, a - 1), s = a - b;
+  var correct = s + '/' + d;
+  return { q: a + '/' + d + ' - ' + b + '/' + d + ' = ?', a: correct,
+    opts: [correct, (a + b) + '/' + d, s + '/' + (d + 1), (s + 1) + '/' + d],
+    sol: '분모가 같으면 분자끼리 빼요. ' + a + ' - ' + b + ' = ' + s + ' → ' + correct };
+}
+function gMul321() {
+  var a = ri(120, 399), b = ri(11, 24), s = a * b;
+  var t = Math.floor(b / 10) * 10, o = b % 10;
+  return { q: a + ' × ' + b + ' = ?', a: String(s),
+    sol: a + '×' + t + ' = ' + (a * t) + ', ' + a + '×' + o + ' = ' + (a * o) + ' 을 더해 ' + s, step: 100 };
+}
+function gDivBig() {
+  var b = ri(12, 29), q = ri(4, 9), r = ri(1, b - 1), a = b * q + r;
+  var correct = '몫 ' + q + ' · 나머지 ' + r;
+  var alt3 = (r + 1 <= b - 1) ? ('몫 ' + q + ' · 나머지 ' + (r + 1)) : ('몫 ' + (q + 1) + ' · 나머지 ' + (r - 1));
+  return { q: a + ' ÷ ' + b + ' = 몫과 나머지는?', a: correct,
+    opts: [correct, '몫 ' + (q + 1) + ' · 나머지 ' + r, alt3, '몫 ' + (q - 1) + ' · 나머지 ' + r],
+    sol: b + '이 ' + q + '번 들어가면 ' + (b * q) + ', 남는 수는 ' + r + '이에요.' };
+}
+function gDecMul() {
+  var a = ri(2, 9), b = ri(2, 9), s = a * b;
+  var correct = (s / 10).toFixed(1);
+  return { q: '0.' + a + ' × ' + b + ' = ?', a: correct,
+    opts: [correct, (s / 100).toFixed(2), ((s + 1) / 10).toFixed(1), (Math.floor(s / 10)) + '.' + a],
+    sol: a + ' × ' + b + ' = ' + s + ' 이고 소수 한 자리 수끼리라 ' + correct + '예요.' };
+}
+function gDecCmp() {
+  var a = ri(2, 9), b = ri(2, 9);
+  if (a === b) { b = (b % 9) + 1; }
+  var big = '0.' + a, small = '0.0' + b;
+  return { q: big + ' 과 ' + small + ' 중 더 큰 수는?', a: big,
+    opts: [big, small, '0.' + b, '0.0' + a],
+    sol: '소수는 자연수 부분부터 비교하고, 같으면 소수 첫째 자리부터 차례대로 비교해요. ' + big + ' > ' + small };
+}
+function gTimeCalc2() {
+  var h1 = ri(1, 4), m1 = pick([10, 20, 30, 40, 50]);
+  var h2 = ri(1, 3), m2 = pick([10, 20, 30, 40, 50]);
+  if ((m1 + m2) % 60 === 0) { m2 = m2 === 50 ? 40 : m2 + 10; }
+  var t = (h1 + h2) * 60 + m1 + m2;
+  var h = Math.floor(t / 60), m = t % 60;
+  var d2 = (m + 10) % 60; if (d2 === 0) { d2 = 5; }
+  var d3 = m > 10 ? m - 10 : m + 20;
+  var correct = h + '시간 ' + m + '분';
+  return { q: h1 + '시간 ' + m1 + '분 + ' + h2 + '시간 ' + m2 + '분 = ?', a: correct,
+    opts: [correct, (h + 1) + '시간 ' + m + '분', h + '시간 ' + d2 + '분', h + '시간 ' + d3 + '분'],
+    sol: m1 + ' + ' + m2 + ' = ' + (m1 + m2) + '분 → ' + Math.floor((m1 + m2) / 60) + '시간 ' + ((m1 + m2) % 60) + '분, ' +
+      '시간끼리 더하면 ' + (h1 + h2) + '시간 → 모두 ' + correct };
+}
+function gFracLeft() {
+  var d = pick([4, 6, 8, 10]), a = ri(1, d - 2), s = d - a;
+  var correct = s + '/' + d;
+  return { q: '빵 1개를 ' + d + '조각으로 똑같이 나누어 ' + a + '조각을 먹었어요. 남은 빵은 전체의 얼마?', a: correct,
+    opts: [correct, a + '/' + d, s + '/' + (d + 1), (s + 1) + '/' + d],
+    sol: '전체 ' + d + '조각 중 ' + a + '조각을 먹었으니 ' + d + ' - ' + a + ' = ' + s + '조각이 남아요 → ' + correct };
 }
 
-var MATH_GENS = [gAdd3, gSub3, gMul2, gMul3, gDiv, gDivR, gFracAdd, gFracCmp, gDecAdd, gDecSub, gDecPlace, gDecUnit, gTime, gTime2, gLen, gLen2, gVol, gWeight, gPlace, gWord];
+var MATH_GENS = [
+  { f: gAdd3, lv: 1 }, { f: gSub3, lv: 1 }, { f: gMul2, lv: 1 }, { f: gDiv, lv: 1 },
+  { f: gPlace, lv: 1 }, { f: gTime, lv: 1 }, { f: gLen, lv: 1 }, { f: gDecPlace, lv: 1 },
+  { f: gDecUnit, lv: 1 }, { f: gFracCmp, lv: 1 }, { f: gWord, lv: 1 },
+  { f: gMul3, lv: 2 }, { f: gDivR, lv: 2 }, { f: gFracAdd, lv: 2 }, { f: gDecAdd, lv: 2 },
+  { f: gDecSub, lv: 2 }, { f: gTime2, lv: 2 }, { f: gLen2, lv: 2 }, { f: gVol, lv: 2 },
+  { f: gWeight, lv: 2 },
+  { f: gMul22, lv: 3 }, { f: gDivR3, lv: 3 }, { f: gMixOp, lv: 3 }, { f: gPerim, lv: 3 },
+  { f: gUnitRev, lv: 3 }, { f: gFracSub, lv: 3 }, { f: gDecCmp, lv: 3 }, { f: gWord3, lv: 3 },
+  { f: gMul321, lv: 4 }, { f: gDivBig, lv: 4 }, { f: gDecMul, lv: 4 }, { f: gTimeCalc2, lv: 4 },
+  { f: gFracLeft, lv: 4 }, { f: gWord4, lv: 4 }
+];
 
 function buildQ(gen) {
   var it = gen();
@@ -1494,7 +1873,7 @@ function buildQ(gen) {
   var guard = 0;
   while (out.length < 4 && guard++ < 60) {
     var cand;
-    if (!isNaN(base) && base > 0) {
+    if (!isNaN(base)) {
       var v = base + (guard % 2 ? 1 : -1) * Math.ceil(guard / 2) * (it.step || 1);
       if (v < 0) { continue; }
       cand = String(v) + suffix;
@@ -1512,15 +1891,13 @@ function buildQ(gen) {
 var MT = { list: [], i: 0, score: 0, answered: false };
 
 function mtStart() {
-  var gens = shuffle(MATH_GENS.slice());
-  MT.list = [];
+  var L = curLevel();
+  var pool = MATH_GENS.filter(function (g) { return g.lv <= L; });
+  var picks = pickByLevel(pool, L, 10, function (g) { return g.lv; });
+  MT.list = picks.map(function (g) { var q = buildQ(g.f); q.lv = q.lv || g.lv; return q; });
   var guard = 0;
-  while (MT.list.length < 10 && guard < 12) {
-    var batch = shuffle(gens.slice());
-    for (var i = 0; i < batch.length && MT.list.length < 10; i++) {
-      MT.list.push(buildQ(batch[i]));
-    }
-    guard++;
+  while (MT.list.length < 10 && guard++ < 20) {
+    MT.list.push(buildQ(pick(pool).f));
   }
   MT.i = 0;
   MT.score = 0;
@@ -1596,14 +1973,138 @@ function mtFinish() {
   if (earned) { addStars(earned, '수학 퀴즈 ' + s + '/10'); }
 }
 
-/* ================= 독서기록장 ================= */
-var BK = { rating: 0 };
+/* ================= 책 추천 ================= */
+var BOOKS = [
+  { id:'madang', t:'마당을 나온 암탉', a:'황선미', f:'창작동화', e:'🐔', lv:'술술 읽혀요',
+    why:'엄마가 되는 마음과 자유를 함께 생각하게 해요',
+    sum:'양계장에서 알만 낳으며 살던 암탉 잎싹은 어느 날 좁은 닭장을 벗어나 세상 밖으로 나와요. 우연히 주운 오리 알을 품어 청둥오리 아들 초록머리를 깨우고, 엄마와는 다르게 생긴 아들을 위해 온 힘을 다해 먹을 것을 찾아다니지요. 족제비의 위협과 배고픔 속에서도 잎싹은 아들을 지키려 하고, 초록머리는 점점 넓은 세상을 꿈꾸기 시작해요. 엄마의 사랑이 얼마나 큰지, 그리고 무엇을 위해 살고 싶은지 생각해 보게 되는 이야기예요.' },
+  { id:'manbok', t:'만복이네 떡집', a:'김리리', f:'창작동화', e:'🍡', lv:'술술 읽혀요',
+    why:'말과 행동을 고치고 싶은 아이에게 딱 맞는 떡 마법',
+    sum:'말과 행동이 자꾸 마음과 다르게 튀어나와 친구들이 멀리하는 만복이. 어느 날 집에 가는 길에 자기와 같은 이름의 신비한 떡집을 발견해요. 떡마다 돈 대신 “착한 일 한 개”, “아이들 웃음 아홉 개” 같은 이상한 가격표가 붙어 있어요. 입이 붙는 찹쌀떡, 달콤한 말이 술술 나오는 꿀떡을 먹기 위해 만복이는 하나씩 착한 일을 하기 시작하고, 그 과정에서 조금씩 달라지지요.' },
+  { id:'wanini', t:'푸른 사자 와니니', a:'이현', f:'창작동화', e:'🦁', lv:'조금 길어요',
+    why:'혼자서도 씩씩하게 서는 법을 배우는 어린 사자 이야기',
+    sum:'넓은 초원의 사자 무리에서 태어난 어린 암사자 와니니는 몸집이 작고 힘이 약해 걱정이 많아요. 우두머리 마디바 할머니의 무리에서 쫓겨난 와니니는 사자에게 가장 무서운 벌인 혼자 살기를 시작하지요. 사냥도 제대로 배우지 못한 채 맹수와 배고픔을 피해 다니며 떠돌이 사자 친구들을 만나 조금씩 무리가 되어 가요. 겁 많던 아기 사자가 자기 힘으로 서는 사자로 자라는 모습이 시원하고 뭉클해요.' },
+  { id:'lane5', t:'5번 레인', a:'은소홀', f:'창작동화', e:'🏊', lv:'도전해 봐요',
+    why:'수영을 좋아하는 아이의 진짜 마음을 들여다봐요',
+    sum:'한강초 수영부 에이스 강나루는 늘 제일 좋은 자리인 4번 레인에서 헤엄쳐요. 그런데 라이벌 김초희가 나타나면서 나루는 5번 레인으로 밀려나고, 이기고 싶은 마음에 마음이 점점 뾰족해져요. 연습은 힘들고 기록은 자꾸 흔들리지만, 친구와 가족의 응원 속에서 나루는 자기가 왜 물속이 좋은지 다시 생각해요. 이기는 것보다 소중한 것을 찾아가는 이야기예요.' },
+  { id:'fox', t:'책 먹는 여우', a:'프란치스카 비어만', f:'판타지', e:'🦊', lv:'술술 읽혀요',
+    why:'책을 읽는 즐거움을 여우만큼 재미있게 보여 줘요',
+    sum:'여우 한 마리가 책을 너무 좋아한 나머지 소금과 후추를 쳐서 통째로 먹어 버려요. 맛있게 먹은 책의 내용은 머릿속에 남아서, 여우는 책 속 이야기를 아주 잘하게 되지요. 그런데 책을 다 먹어 버리면 더 읽을 게 없으니, 여우는 도서관과 서점을 찾아다니며 책을 구해요. 책을 사랑하는 마음이 엉뚱하고 유쾌하게 담긴 이야기예요.' },
+  { id:'charlie', t:'찰리와 초콜릿 공장', a:'로알드 달', f:'판타지', e:'🍫', lv:'보통',
+    why:'상상이 가득한 초콜릿 공장에서 벌어지는 신기한 모험',
+    sum:'세계에서 가장 신비한 초콜릿 공장 주인 윌리 웡카가 공장 문을 열고 다섯 장의 황금 초대장을 뿌려요. 가난하지만 마음이 착한 찰리가 마지막 초대장을 얻어 공장에 들어가고, 다른 아이들과 함께 초콜릿 폭포와 강, 이상한 기계들이 가득한 공장을 구경해요. 하지만 욕심을 부리거나 말을 듣지 않는 아이들에게는 예상치 못한 일이 벌어지지요. 마지막까지 착한 마음을 지킨 아이에게 큰 선물이 기다리고 있어요.' },
+  { id:'time', t:'시간 가게', a:'이나영', f:'판타지', e:'🕰️', lv:'보통',
+    why:'시간과 행복에 대해 오래 생각하게 하는 이야기',
+    sum:'공부 잘하는 윤아는 엄마가 정해 준 계획대로 학원을 다니며 지내요. 어느 날 학원 가는 길에 “행복한 기억 하나를 팔면 10분을 드립니다”라는 이상한 전단지를 받고 시간 가게를 찾아가지요. 시간을 사면 공부할 시간이 늘어나지만, 그때마다 소중했던 기억이 하나씩 사라져요. 윤아가 무엇을 잃고 있는지 알아차릴 때, 독자도 정말 소중한 것이 무엇인지 함께 생각하게 돼요.' },
+  { id:'pippi', t:'내 이름은 삐삐 롱스타킹', a:'아스트리드 린드그렌', f:'판타지', e:'🧦', lv:'보통',
+    why:'규칙 따위 신경 쓰지 않는 씩씩한 친구가 나타나요',
+    sum:'말괄량이 삐삐는 혼자 커다란 집에 살면서 말과 함께 지내요. 어른이 없어도 씩씩하고, 힘이 장사라서 말도 번쩍 들어 올리고, 경찰이 와도 숨바꼭질로 놀아 버리지요. 옆집 남매 토미와 아니카는 삐삐와 어울리며 세상에 이런 신나는 일이 있다는 걸 알게 돼요. 엉뚱하고 자유로운 상상이 가득한 이야기예요.' },
+  { id:'alice', t:'이상한 나라의 앨리스', a:'루이스 캐럴', f:'판타지', e:'🫖', lv:'보통',
+    why:'말장난과 상상이 끝없이 이어지는 고전 판타지',
+    sum:'호기심 많은 앨리스가 조끼를 입은 흰 토끼를 따라 토끼굴에 들어갔다가 이상한 나라에 떨어져요. 먹으면 몸이 커지거나 작아지는 음식, 웃기만 하는 고양이, 시간을 마음대로 다루는 모자 장수 같은 이상한 친구들을 만나지요. 앨리스는 무례한 여왕의 재판에서도 당당하게 자기 생각을 말해요. 앞뒤가 맞지 않는 세계에서도 씩씩하게 나아가는 앨리스가 매력적이에요.' },
+  { id:'treasure', t:'보물섬', a:'로버트 루이스 스티븐슨', f:'추리·모험', e:'🏴‍☠️', lv:'도전해 봐요',
+    why:'해적과 보물 지도가 나오는 모험 이야기의 원조',
+    sum:'여관집 아들 짐은 죽은 선원의 물건에서 보물 지도를 발견해요. 지도를 들고 배를 타고 보물섬으로 떠나지만, 함께 탄 선원들 중에는 무서운 해적들의 우두머리가 섞여 있어요. 짐은 배 안에서 벌어지는 이상한 일을 알아차리고 혼자서도 지혜를 짜내지요. 바다와 섬을 배경으로 긴장감이 끊이지 않는 모험 이야기예요.' },
+  { id:'world80', t:'80일간의 세계 일주', a:'쥘 베른', f:'추리·모험', e:'🎩', lv:'보통',
+    why:'세계를 한 바퀴 도는 짜릿한 여행을 간접 체험해요',
+    sum:'영국 신사 포그는 “80일 안에 세계를 한 바퀴 돌 수 있다”는 내기에 걸고 여행을 떠나요. 충실한 하인 파스파르투와 함께 배와 기차를 갈아타며 여러 나라를 지나는데, 여행 내내 그를 쫓는 형사가 있어요. 시간을 맞추기 위한 아슬아슬한 순간이 계속되고, 길에서 만난 사람을 도우려다 일정이 흔들리기도 해요. 세계 지도를 펼쳐 놓고 읽으면 더 재미있는 책이에요.' },
+  { id:'schoolbus', t:'신기한 스쿨버스', a:'조애너 콜', f:'과학·자연', e:'🚌', lv:'술술 읽혀요',
+    why:'과학이 이렇게 신나는 모험이 된다고?',
+    sum:'프리즐 선생님은 아이들을 태우고 버스를 타고 현장 학습을 나서요. 그런데 이 버스는 마법처럼 작아지기도 하고 물속으로, 몸속으로, 우주로까지 들어가요. 아이들은 버스를 타고 다니며 물방울이 되는 법, 몸속에서 음식이 지나가는 길, 지구와 달의 움직임을 직접 눈으로 확인하지요. 그림과 함께 읽으면 과학 개념이 저절로 머리에 남는 책이에요.' },
+  { id:'trees', t:'나무를 심은 사람', a:'장 지오노', f:'과학·자연', e:'🌳', lv:'보통',
+    why:'한 사람의 꾸준함이 황무지를 숲으로 바꿔요',
+    sum:'황량한 산비탈에서 양을 치던 한 남자가 홀로 도토리를 심기 시작해요. 아무도 관심을 두지 않는 일이었지만, 그는 해마다 묵묵히 나무를 심어요. 세월이 흐르자 마른 땅에 물이 돌고 나무가 자라 마을 사람들이 돌아오지요. 짧은 이야기지만 오래 마음에 남는 책이에요.' },
+  { id:'history', t:'한국사 편지', a:'박은봉', f:'인물·역사', e:'🏯', lv:'보통',
+    why:'옛이야기가 아니라 지금으로 이어지는 우리 역사',
+    sum:'선사 시대부터 조선, 근현대까지 우리 역사를 편지로 들려주는 책이에요. 왕과 영웅만이 아니라 그 시대를 살아간 평범한 사람들의 삶과 고민도 함께 담겨 있어요. 왜 이런 일이 일어났는지, 그때 사람들은 어떻게 생각했는지 차근차근 짚어 주지요. 역사가 외울 것이라는 생각이 달라지는 책이에요.' },
+  { id:'anne', t:'안네의 일기', a:'안네 프랑크', f:'인물·역사', e:'📔', lv:'보통',
+    why:'전쟁 속에서도 꿈을 잃지 않은 한 소녀의 목소리',
+    sum:'열세 살 안네는 가족과 함께 숨은 공간에서 지내며 일기를 써요. 좁은 방에서 조용히 지내야 하지만, 안네는 친구 이야기, 엄마 아빠와의 다툼, 장래 꿈을 솔직하게 적어요. 두려운 상황에서도 책을 읽고 글을 쓰며 희망을 잃지 않으려는 모습이 담겨 있어요. 같은 나이의 아이가 쓴 글이라 더 가까이 다가오는 책이에요.' }
+];
+var BK_FIELDS = ['전체', '창작동화', '판타지', '추리·모험', '과학·자연', '인물·역사'];
+var BK = { field: '전체', mode: 'all', open: {} };
 
-function bkRatingSet(r) {
-  BK.rating = r;
-  var btns = $('bkRating').querySelectorAll('button');
-  for (var i = 0; i < btns.length; i++) { btns[i].classList.toggle('on', (i + 1) <= r); }
+function bkReadKey(id) { return 'st.rec.read.' + id; }
+function bkWantKey(id) { return 'st.rec.want.' + id; }
+function bkAwardKey(id) { return 'st.rec.award.' + id; }
+function bkIsRead(id) { return LS.get(bkReadKey(id), '') === '1'; }
+function bkWants(id) { return LS.get(bkWantKey(id), '') === '1'; }
+function bkCounts() {
+  var r = 0, w = 0;
+  BOOKS.forEach(function (b) {
+    if (bkIsRead(b.id)) { r++; }
+    else if (bkWants(b.id)) { w++; }
+  });
+  return { r: r, w: w };
 }
+function bkEmptyText() {
+  if (BK.mode === 'read') { return '아직 다 읽은 책이 없어요. 한 권 읽고 ✅를 눌러 볼까요?'; }
+  if (BK.mode === 'want') { return '아직 담아 둔 책이 없어요. 마음에 드는 책에 🔖을 눌러 보세요.'; }
+  return '이 분야에는 책이 없어요.';
+}
+function renderBooks() {
+  var list = BOOKS.filter(function (b) {
+    if (BK.field !== '전체' && b.f !== BK.field) { return false; }
+    if (BK.mode === 'read' && !bkIsRead(b.id)) { return false; }
+    if (BK.mode === 'want' && !bkWants(b.id)) { return false; }
+    return true;
+  });
+  var c = bkCounts();
+  $('bkCount').textContent = '읽었어요 ' + c.r + ' / ' + BOOKS.length;
+  $('bkStat').textContent = '🔖 읽고 싶어요 ' + c.w + '권 · ✅ 다 읽었어요 ' + c.r + '권';
+  var box = $('bkList');
+  if (!list.length) {
+    box.innerHTML = '<p class="muted small" style="padding:10px 4px">' + esc(bkEmptyText()) + '</p>';
+    return;
+  }
+  box.innerHTML = '';
+  list.forEach(function (b) {
+    var read = bkIsRead(b.id), want = bkWants(b.id), open = !!BK.open[b.id];
+    var card = document.createElement('article');
+    card.className = 'bkcard' + (read ? ' done' : '');
+    card.setAttribute('data-field', b.f);
+    card.innerHTML =
+      '<div class="bkcover"><span class="bemo" aria-hidden="true">' + b.e + '</span>' +
+      '<div class="btit"><h3>' + esc(b.t) + '</h3><div class="bauthor">' + esc(b.a) + '</div></div>' +
+      (read ? '<span class="bdone">✅ 읽었어요</span>' : '') + '</div>' +
+      '<div class="bkbody">' +
+      '<div class="bktags"><span class="btag">' + esc(b.f) + '</span>' +
+      '<span class="btag lvl">' + esc(b.lv) + '</span>' +
+      (read ? '' : '<span class="btag star">읽으면 +2⭐</span>') + '</div>' +
+      '<p class="bkwhy">💡 ' + esc(b.why) + '</p>' +
+      '<p class="bksum' + (open ? '' : ' clamp') + '">' + esc(b.sum) + '</p>' +
+      '<button type="button" class="bkmore" data-more="' + b.id + '">' + (open ? '줄거리 접기' : '줄거리 더 보기') + '</button>' +
+      '<div class="bkbtns">' +
+      '<button type="button" class="bkwant' + (want ? ' onwant' : '') + '" data-want="' + b.id + '" aria-pressed="' + (want ? 'true' : 'false') + '">' + (want ? '🔖 담았어요' : '🔖 읽고 싶어요') + '</button>' +
+      '<button type="button" class="bkread' + (read ? ' onread' : '') + '" data-read="' + b.id + '" aria-pressed="' + (read ? 'true' : 'false') + '">' + (read ? '✅ 다 읽었어요' : '✅ 읽었어요!') + '</button>' +
+      '</div></div>';
+    box.appendChild(card);
+  });
+}
+function bkToggleWant(id) {
+  if (bkWants(id)) { LS.del(bkWantKey(id)); showToast('읽고 싶은 책에서 뺐어요'); }
+  else { LS.set(bkWantKey(id), '1'); showToast('🔖 읽고 싶은 책에 담았어요!'); }
+  renderBooks();
+}
+function bkToggleRead(id) {
+  var book = null;
+  BOOKS.forEach(function (b) { if (b.id === id) { book = b; } });
+  if (bkIsRead(id)) {
+    LS.del(bkReadKey(id));
+    renderBooks();
+    showToast('읽었어요 표시를 뺐어요');
+    return;
+  }
+  LS.set(bkReadKey(id), '1');
+  LS.del(bkWantKey(id));
+  if (LS.get(bkAwardKey(id), '') !== '1') {
+    LS.set(bkAwardKey(id), '1');
+    addStars(2, '책 「' + (book ? book.t : '') + '」 읽기');
+  }
+  renderBooks();
+}
+
+/* ---- 예전 독서기록장에 남긴 기록 (그대로 보관) ---- */
 function bkRecords() {
   var out = [];
   LS.keys().forEach(function (k) {
@@ -1620,14 +2121,13 @@ function bkRecords() {
   });
   return out;
 }
-function renderBooks() {
+function renderOldBooks() {
+  var card = $('bkOldCard');
+  if (!card) { return; }
   var list = bkRecords();
-  var box = $('bkList');
-  $('bkCount').textContent = list.length + '권';
-  if (!list.length) {
-    box.innerHTML = '<p class="muted small">아직 기록이 없어요. 첫 책을 남겨 볼까요?</p>';
-    return;
-  }
+  card.hidden = !list.length;
+  $('bkOldCount').textContent = list.length + '권';
+  var box = $('bkOldList');
   box.innerHTML = '';
   list.forEach(function (r) {
     var rating = r.r || 0;
@@ -1649,47 +2149,28 @@ function renderBooks() {
     wrap.querySelector('.no').addEventListener('click', function () { conf.hidden = true; });
     wrap.querySelector('.yes').addEventListener('click', function () {
       LS.del(r._k);
-      renderBooks();
-      showToast('독서기록을 지웠어요');
+      renderOldBooks();
+      showToast('예전 독서기록을 지웠어요');
     });
   });
-}
-function bkSave() {
-  var title = $('bkTitle').value.trim();
-  if (!title) {
-    $('bkErr').hidden = false;
-    $('bkTitle').focus();
-    return;
-  }
-  $('bkErr').hidden = true;
-  var id = 'st.book.' + String(Date.now());
-  var rec = {
-    t: title,
-    a: $('bkAuthor').value.trim(),
-    d: $('bkDate').value || todayStr(),
-    r: BK.rating || 0,
-    n: $('bkNote').value.trim(),
-    ts: Date.now()
-  };
-  LS.set(id, JSON.stringify(rec));
-  $('bkTitle').value = '';
-  $('bkAuthor').value = '';
-  $('bkNote').value = '';
-  $('bkDate').value = todayStr();
-  bkRatingSet(0);
-  renderBooks();
-  addStars(2, '독서기록');
 }
 
 /* ================= 영어 ================= */
 var EN = { theme: '전체', idx: 0 };
 
+/* 지금 난이도까지의 낱말만 카드에 보여 줘요 (아래 단계는 복습) */
+function enWords() {
+  var L = curLevel();
+  return ENGLISH.filter(function (w) { return w[5] <= L; });
+}
 function enFilter() {
-  if (EN.theme === '전체') { return ENGLISH.slice(); }
-  return ENGLISH.filter(function (w) { return w[4] === EN.theme; });
+  var list = enWords();
+  if (EN.theme === '전체') { return list; }
+  return list.filter(function (w) { return w[4] === EN.theme; });
 }
 function enRender() {
   var list = enFilter();
+  if (!list.length) { list = enWords(); }
   if (!list.length) { return; }
   if (EN.idx >= list.length) { EN.idx = 0; }
   if (EN.idx < 0) { EN.idx = list.length - 1; }
@@ -1698,11 +2179,12 @@ function enRender() {
   $('enWord').textContent = w[1];
   $('enPron').textContent = '[' + w[3] + ']';
   $('enMean').textContent = w[2];
-  $('enHint').textContent = (EN.idx + 1) + ' / ' + list.length + ' · ' + w[4];
+  $('enHint').textContent = (EN.idx + 1) + ' / ' + list.length + ' · ' + w[4] + ' · Lv.' + w[5];
   $('enCount').textContent = list.length + '개';
 }
 function enMove(d) {
   var list = enFilter();
+  if (!list.length) { return; }
   EN.idx = (EN.idx + d + list.length) % list.length;
   enRender();
 }
@@ -1728,10 +2210,27 @@ function enSpeak() {
 
 var ENQ = { list: [], i: 0, score: 0, answered: false };
 
+function enWordQ(w) {
+  return { kind: 'word', emoji: w[0], en: w[1], ko: w[2], pron: w[3], theme: w[4], lv: w[5],
+    a: w[2], sol: w[1] + ' = ' + w[2] + ' (' + w[4] + ')' };
+}
+function enSentQ(s) {
+  return { kind: 'sent', q: s.q, a: s.a, o: s.o.slice(), sol: s.s, lv: s.lv };
+}
 function enQuizStart() {
-  var pool = shuffle(enFilter().slice());
-  if (pool.length < 4) { pool = shuffle(ENGLISH.slice()); }
-  ENQ.list = pool.slice(0, 10);
+  var L = curLevel();
+  var wpool = enWords();
+  var qs = [];
+  if (L <= 2) {
+    qs = pickByLevel(wpool, L, 10, function (w) { return w[5]; }).map(enWordQ);
+  } else {
+    var wq = pickByLevel(wpool, L, 4, function (w) { return w[5]; }).map(enWordQ);
+    var sq = pickByLevel(EN_SENT.filter(function (s) { return s.lv <= L; }), L, 6, function (s) { return s.lv; }).map(enSentQ);
+    qs = shuffle(wq.concat(sq));
+  }
+  var guard = 0;
+  while (qs.length < 10 && guard++ < 30) { qs.push(enWordQ(pick(wpool))); }
+  ENQ.list = qs.slice(0, 10);
   ENQ.i = 0;
   ENQ.score = 0;
   ENQ.answered = false;
@@ -1740,27 +2239,44 @@ function enQuizStart() {
   enQRender();
 }
 function enQRender() {
-  var w = ENQ.list[ENQ.i];
+  var it = ENQ.list[ENQ.i];
   ENQ.answered = false;
   $('enQNum').textContent = (ENQ.i + 1) + ' / 10';
   $('enQScore').textContent = String(ENQ.score);
   $('enQBar').style.width = ((ENQ.i + 1) / 10 * 100) + '%';
-  $('enQEmoji').textContent = w[0];
-  $('enQWord').textContent = w[1];
-  var correct = w[2];
-  var opts = [correct];
-  var pool = shuffle(ENGLISH.filter(function (x) { return x[2] !== correct; }));
-  for (var i = 0; i < pool.length && opts.length < 4; i++) {
-    if (opts.indexOf(pool[i][2]) < 0) { opts.push(pool[i][2]); }
+  var q = $('enQQ');
+  var long = (it.kind === 'sent');
+  if (long) {
+    q.className = 'qbox quiz';
+    q.innerHTML = '<span class="qtag">Lv.' + it.lv + ' 문장</span>' +
+      '<span class="qtext">' + esc(it.q) + '</span>' +
+      '<small style="display:block;margin-top:8px">빈칸에 알맞은 말은?</small>';
+  } else {
+    q.className = 'qbox';
+    q.innerHTML = '<span style="font-size:60px;line-height:1">' + it.emoji + '</span>' +
+      '<span style="display:block;font-size:32px;line-height:1.15">' + esc(it.en) + '</span>' +
+      '<small>[' + esc(it.pron) + '] 이 낱말의 뜻은?</small>';
   }
-  opts = shuffle(opts);
+  var correct = it.a;
+  var opts = [correct];
+  if (long) {
+    for (var j = 0; j < it.o.length; j++) { if (opts.indexOf(it.o[j]) < 0) { opts.push(it.o[j]); } }
+    opts = shuffle(opts.slice(0, 4));
+  } else {
+    var pool = shuffle(ENGLISH.filter(function (x) { return x[2] !== correct; }));
+    for (var k = 0; k < pool.length && opts.length < 4; k++) {
+      if (opts.indexOf(pool[k][2]) < 0) { opts.push(pool[k][2]); }
+    }
+    opts = shuffle(opts);
+  }
   var box = $('enQOpts');
   box.innerHTML = '';
+  box.className = 'opts' + (long ? ' long' : '');
   opts.forEach(function (t) {
     var btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'opt';
-    btn.style.fontSize = '21px';
+    btn.className = 'opt' + (long ? ' txt' : '');
+    if (!long) { btn.style.fontSize = '21px'; }
     btn.textContent = t;
     btn.setAttribute('data-t', t);
     btn.addEventListener('click', function () { enQAnswer(t, btn, correct); });
@@ -1783,11 +2299,11 @@ function enQAnswer(t, btn, correct) {
   if (ok) { ENQ.score++; }
   else { btn.classList.add('wrong'); }
   $('enQScore').textContent = String(ENQ.score);
-  var w = ENQ.list[ENQ.i];
+  var it = ENQ.list[ENQ.i];
   var f = $('enQFeed');
   f.hidden = false;
   f.className = 'feedback' + (ok ? '' : ' bad');
-  f.innerHTML = ok ? '정답이에요! <b>' + esc(w[1]) + '</b> = ' + esc(correct) : '아쉬워요. <b>' + esc(w[1]) + '</b> 는 ' + esc(correct) + ' 예요.';
+  f.innerHTML = (ok ? '정답이에요! ' : '아쉬워요. 정답은 <b>' + esc(correct) + '</b>. ') + '💡 ' + esc(it.sol);
   var nb = $('enQNext');
   nb.hidden = false;
   nb.textContent = (ENQ.i === 9) ? '결과 보기' : '다음';
@@ -1803,102 +2319,137 @@ function enQuizFinish() {
   var s = ENQ.score;
   var earned = s >= 10 ? 2 : (s >= 8 ? 1 : 0);
   $('enDoneEmoji').textContent = s >= 8 ? '🎉' : '💪';
-  $('enDoneText').textContent = '10문제 중 ' + s + '문제를 맞혔어요.';
+  $('enDoneText').textContent = 'Lv.' + curLevel() + ' · 10문제 중 ' + s + '문제를 맞혔어요.';
   $('enDoneStars').textContent = earned ? '⭐ 별 ' + earned + '개를 받았어요!' : '8문제 이상 맞히면 별을 받아요';
   if (earned) { addStars(earned, '영어 퀴즈 ' + s + '/10'); }
 }
 
 /* ================= 사고력 수학 문제 ================= */
 var THINK = [
-  {c:'규칙', q:'2, 5, 8, 11, ?\n규칙에 맞는 다음 수는?', a:'14', o:['13','14','15','16'], s:'3씩 커져요. 11 + 3 = 14'},
-  {c:'규칙', q:'1, 2, 4, 7, 11, ?\n더하는 수가 조금씩 커져요.', a:'16', o:['14','15','16','18'], s:'더하는 수가 1, 2, 3, 4, 5로 커져요. 11 + 5 = 16'},
-  {c:'규칙', q:'3, 6, 12, 24, ?', a:'48', o:['36','42','48','54'], s:'앞의 수를 2배씩 해요. 24 × 2 = 48'},
-  {c:'규칙', q:'1, 1, 2, 3, 5, 8, ?', a:'13', o:['11','12','13','15'], s:'앞의 두 수를 더해요. 5 + 8 = 13'},
-  {c:'규칙', q:'100, 90, 81, 73, ?', a:'66', o:['64','65','66','68'], s:'빼는 수가 10, 9, 8, 7로 줄어요. 73 - 7 = 66'},
-  {c:'규칙', q:'🔴 🔵 🔵 🔴 🔵 🔵 🔴 🔵 🔵 …\n33번째 색은 무엇일까요?', a:'🔵 파랑', o:['🔴 빨강','🔵 파랑','🟣 보라','알 수 없어요'], s:'빨강·파랑·파랑이 3개씩 되풀이해요. 33 ÷ 3 = 11묶음이라 마지막인 파랑!'},
-  {c:'규칙', q:'가위, 바위, 보, 가위, 바위, 보 …\n30번째는 무엇일까요?', a:'보', o:['가위','바위','보','알 수 없어요'], s:'3개씩 되풀이해요. 30 ÷ 3 = 10묶음이라 마지막인 보!'},
-  {c:'규칙', q:'2, 3, 5, 7, 11, ?\n1과 자기 자신으로만 나누어지는 수예요.', a:'13', o:['12','13','14','15'], s:'소수: 2, 3, 5, 7, 11 다음은 13'},
-  {c:'수 퍼즐', q:'1부터 9까지 모두 더하면?', a:'45', o:['40','45','50','55'], s:'1+9, 2+8 … 10이 4쌍(40) + 가운데 5 = 45'},
-  {c:'수 퍼즐', q:'1부터 10까지 모두 더하면?', a:'55', o:['45','50','55','60'], s:'1+9, 2+8 … 10이 4쌍(40) + 5 + 10 = 55'},
-  {c:'수 퍼즐', q:'24를 절반으로 두 번 나누면 얼마?', a:'6', o:['4','6','8','12'], s:'24 → 12 → 6'},
-  {c:'수 퍼즐', q:'어떤 수에 5를 더했더니 12가 되었어요. 어떤 수는?', a:'7', o:['6','7','8','17'], s:'12 - 5 = 7'},
-  {c:'수 퍼즐', q:'카드 2, 5, 8을 한 번씩 써서 만드는 가장 작은 세 자리 수는?', a:'258', o:['258','285','528','825'], s:'작은 수부터 차례로 놓으면 258'},
-  {c:'수 퍼즐', q:'1부터 100까지 수 중 7이 들어 있는 수는 모두 몇 개?', a:'19개', o:['18개','19개','20개','21개'], s:'7, 17, 27, 37, 47, 57, 67 (7개) + 70~79 (10개) + 87, 97 (2개) = 19개'},
-  {c:'수 퍼즐', q:'1부터 9까지 수 중 3의 배수를 모두 더하면?', a:'18', o:['12','15','18','27'], s:'3 + 6 + 9 = 18'},
-  {c:'수 퍼즐', q:'달걀 3개를 삶는 데 3분 걸려요.\n같은 냄비에 달걀 6개를 삶으면 몇 분?', a:'3분', o:['3분','6분','9분','12분'], s:'한꺼번에 삶으니까 시간은 그대로 3분!'},
-  {c:'수 퍼즐', q:'10원짜리 동전 12개와 50원짜리 동전 2개는 모두 얼마?', a:'220원', o:['200원','210원','220원','240원'], s:'120 + 100 = 220원'},
-  {c:'수 퍼즐', q:'사과 3개를 접시에 담는 데 1분 걸려요.\n같은 방법으로 사과 12개를 담으려면?', a:'4분', o:['3분','4분','6분','12분'], s:'12 ÷ 3 = 4번 → 4분'},
-  {c:'도형', q:'한 변이 3cm인 정사각형 4개를 붙여 큰 정사각형을 만들면 한 변은?', a:'6cm', o:['3cm','6cm','9cm','12cm'], s:'가로 2개, 세로 2개 → 3 + 3 = 6cm'},
-  {c:'도형', q:'정삼각형 3개를 나란히 붙이면 어떤 도형이 될까요?', a:'사다리꼴', o:['사다리꼴','정사각형','원','직사각형'], s:'위는 짧고 아래는 긴 사다리꼴이 돼요'},
-  {c:'도형', q:'직사각형 종이를 한 번 잘라서 만들 수 없는 것은?', a:'원 2개', o:['삼각형 2개','정사각형 2개','직사각형 2개','원 2개'], s:'곧은 선으로 자르면 둥근 원은 만들 수 없어요'},
-  {c:'도형', q:'정육면체의 모서리는 모두 몇 개?', a:'12개', o:['6개','8개','12개','16개'], s:'면 6개, 꼭짓점 8개, 모서리 12개'},
-  {c:'도형', q:'삼각형 세 각의 크기를 모두 더하면?', a:'180도', o:['90도','180도','270도','360도'], s:'어떤 삼각형이든 세 각의 합은 180도'},
-  {c:'도형', q:'거울에 비친 시계가 3시로 보여요. 실제 시각은?', a:'9시', o:['3시','6시','9시','12시'], s:'거울에서는 3시가 9시로 보여요'},
-  {c:'도형', q:'주사위에서 마주 보는 두 면의 눈의 합은 7이에요.\n위에 2가 나왔다면 바닥은?', a:'5', o:['2','3','4','5'], s:'7 - 2 = 5'},
-  {c:'도형', q:'정육면체 블록을 아래층 4개, 위층 1개로 쌓았어요. 블록은 모두 몇 개?', a:'5개', o:['4개','5개','6개','8개'], s:'4 + 1 = 5개'},
-  {c:'논리', q:'가은이는 나보다 크고, 나는 지호보다 커요. 셋 중 가장 큰 사람은?', a:'가은', o:['가은','나','지호','알 수 없어요'], s:'가은 > 나 > 지호 순서예요'},
-  {c:'논리', q:'어제가 화요일이면 내일은 무슨 요일?', a:'목요일', o:['수요일','목요일','금요일','월요일'], s:'오늘은 수요일 → 내일은 목요일'},
-  {c:'논리', q:'3일 뒤가 금요일이면 오늘은 무슨 요일?', a:'화요일', o:['월요일','화요일','수요일','목요일'], s:'금요일에서 3일 전으로 가면 화요일'},
-  {c:'논리', q:'민수·지우·하늘이는 서로 다른 과일을 좋아해요.\n지우는 귤, 하늘이는 사과를 좋아해요. 민수가 좋아하는 과일은?', a:'포도', o:['사과','귤','포도','알 수 없어요'], s:'남은 과일은 포도!'},
-  {c:'논리', q:'사과는 귤보다 무겁고, 귤은 포도보다 무거워요. 가장 가벼운 것은?', a:'포도', o:['사과','귤','포도','모두 같아요'], s:'사과 > 귤 > 포도'},
-  {c:'경우의 수', q:'상의 2벌과 바지 3벌로 만들 수 있는 옷차림은 모두 몇 가지?', a:'6가지', o:['5가지','6가지','8가지','9가지'], s:'2 × 3 = 6'},
-  {c:'경우의 수', q:'주사위 두 개를 던질 때 나올 수 있는 경우는 모두 몇 가지?', a:'36가지', o:['12가지','24가지','36가지','6가지'], s:'6 × 6 = 36'},
-  {c:'경우의 수', q:'아이스크림 3가지와 토핑 2가지로 만들 수 있는 조합은?', a:'6가지', o:['5가지','6가지','8가지','9가지'], s:'3 × 2 = 6'},
-  {c:'경우의 수', q:'세 친구를 한 줄로 세우는 방법은 모두 몇 가지?', a:'6가지', o:['3가지','6가지','9가지','12가지'], s:'3 × 2 × 1 = 6'},
-  {c:'측정', q:'사과 2개의 무게가 귤 6개와 같아요. 사과 1개는 귤 몇 개와 같을까요?', a:'3개', o:['2개','3개','4개','6개'], s:'6 ÷ 2 = 3개'},
-  {c:'측정', q:'공 1개는 블록 3개와 같고, 블록 1개는 구슬 2개와 같아요.\n공 1개는 구슬 몇 개?', a:'6개', o:['3개','5개','6개','8개'], s:'3 × 2 = 6개'},
-  {c:'측정', q:'지금 4시 40분이에요. 30분 뒤는 몇 시 몇 분?', a:'5시 10분', o:['4시 10분','4시 70분','5시 10분','5시 40분'], s:'40 + 30 = 70분 = 1시간 10분 → 5시 10분'},
-  {c:'측정', q:'1시간 20분은 몇 분?', a:'80분', o:['60분','70분','80분','120분'], s:'60 + 20 = 80분'},
-  {c:'측정', q:'영화가 3시에 시작해 2시간 15분 뒤에 끝났어요. 끝난 시각은?', a:'5시 15분', o:['4시 15분','5시 15분','5시 45분','6시 15분'], s:'3시 + 2시간 = 5시, 그리고 15분 → 5시 15분'},
-  {c:'측정', q:'시계가 1시간에 30분씩 늦어요. 3시간이 지나면 실제 시각보다 몇 분 늦을까요?', a:'90분', o:['30분','60분','90분','120분'], s:'30 × 3 = 90분'}
+  {lv:1, c:'규칙', q:'2, 5, 8, 11, ?\n규칙에 맞는 다음 수는?', a:'14', o:['13','14','15','16'], s:'3씩 커져요. 11 + 3 = 14'},
+  {lv:2, c:'규칙', q:'1, 2, 4, 7, 11, ?\n더하는 수가 조금씩 커져요.', a:'16', o:['14','15','16','18'], s:'더하는 수가 1, 2, 3, 4, 5로 커져요. 11 + 5 = 16'},
+  {lv:2, c:'규칙', q:'3, 6, 12, 24, ?', a:'48', o:['36','42','48','54'], s:'앞의 수를 2배씩 해요. 24 × 2 = 48'},
+  {lv:2, c:'규칙', q:'1, 1, 2, 3, 5, 8, ?', a:'13', o:['11','12','13','15'], s:'앞의 두 수를 더해요. 5 + 8 = 13'},
+  {lv:3, c:'규칙', q:'100, 90, 81, 73, ?', a:'66', o:['64','65','66','68'], s:'빼는 수가 10, 9, 8, 7로 줄어요. 73 - 7 = 66'},
+  {lv:2, c:'규칙', q:'🔴 🔵 🔵 🔴 🔵 🔵 🔴 🔵 🔵 …\n33번째 색은 무엇일까요?', a:'🔵 파랑', o:['🔴 빨강','🔵 파랑','🟣 보라','알 수 없어요'], s:'빨강·파랑·파랑이 3개씩 되풀이해요. 33 ÷ 3 = 11묶음이라 마지막인 파랑!'},
+  {lv:1, c:'규칙', q:'가위, 바위, 보, 가위, 바위, 보 …\n30번째는 무엇일까요?', a:'보', o:['가위','바위','보','알 수 없어요'], s:'3개씩 되풀이해요. 30 ÷ 3 = 10묶음이라 마지막인 보!'},
+  {lv:3, c:'규칙', q:'2, 3, 5, 7, 11, ?\n1과 자기 자신으로만 나누어지는 수예요.', a:'13', o:['12','13','14','15'], s:'소수: 2, 3, 5, 7, 11 다음은 13'},
+  {lv:2, c:'수 퍼즐', q:'1부터 9까지 모두 더하면?', a:'45', o:['40','45','50','55'], s:'1+9, 2+8 … 10이 4쌍(40) + 가운데 5 = 45'},
+  {lv:2, c:'수 퍼즐', q:'1부터 10까지 모두 더하면?', a:'55', o:['45','50','55','60'], s:'1+9, 2+8 … 10이 4쌍(40) + 5 + 10 = 55'},
+  {lv:1, c:'수 퍼즐', q:'24를 절반으로 두 번 나누면 얼마?', a:'6', o:['4','6','8','12'], s:'24 → 12 → 6'},
+  {lv:1, c:'수 퍼즐', q:'어떤 수에 5를 더했더니 12가 되었어요. 어떤 수는?', a:'7', o:['6','7','8','17'], s:'12 - 5 = 7'},
+  {lv:1, c:'수 퍼즐', q:'카드 2, 5, 8을 한 번씩 써서 만드는 가장 작은 세 자리 수는?', a:'258', o:['258','285','528','825'], s:'작은 수부터 차례로 놓으면 258'},
+  {lv:4, c:'수 퍼즐', q:'1부터 100까지 수 중 7이 들어 있는 수는 모두 몇 개?', a:'19개', o:['18개','19개','20개','21개'], s:'7, 17, 27, 37, 47, 57, 67 (7개) + 70~79 (10개) + 87, 97 (2개) = 19개'},
+  {lv:1, c:'수 퍼즐', q:'1부터 9까지 수 중 3의 배수를 모두 더하면?', a:'18', o:['12','15','18','27'], s:'3 + 6 + 9 = 18'},
+  {lv:1, c:'수 퍼즐', q:'달걀 3개를 삶는 데 3분 걸려요.\n같은 냄비에 달걀 6개를 삶으면 몇 분?', a:'3분', o:['3분','6분','9분','12분'], s:'한꺼번에 삶으니까 시간은 그대로 3분!'},
+  {lv:1, c:'수 퍼즐', q:'10원짜리 동전 12개와 50원짜리 동전 2개는 모두 얼마?', a:'220원', o:['200원','210원','220원','240원'], s:'120 + 100 = 220원'},
+  {lv:1, c:'수 퍼즐', q:'사과 3개를 접시에 담는 데 1분 걸려요.\n같은 방법으로 사과 12개를 담으려면?', a:'4분', o:['3분','4분','6분','12분'], s:'12 ÷ 3 = 4번 → 4분'},
+  {lv:1, c:'도형', q:'한 변이 3cm인 정사각형 4개를 붙여 큰 정사각형을 만들면 한 변은?', a:'6cm', o:['3cm','6cm','9cm','12cm'], s:'가로 2개, 세로 2개 → 3 + 3 = 6cm'},
+  {lv:2, c:'도형', q:'정삼각형 3개를 나란히 붙이면 어떤 도형이 될까요?', a:'사다리꼴', o:['사다리꼴','정사각형','원','직사각형'], s:'위는 짧고 아래는 긴 사다리꼴이 돼요'},
+  {lv:1, c:'도형', q:'직사각형 종이를 한 번 잘라서 만들 수 없는 것은?', a:'원 2개', o:['삼각형 2개','정사각형 2개','직사각형 2개','원 2개'], s:'곧은 선으로 자르면 둥근 원은 만들 수 없어요'},
+  {lv:2, c:'도형', q:'정육면체의 모서리는 모두 몇 개?', a:'12개', o:['6개','8개','12개','16개'], s:'면 6개, 꼭짓점 8개, 모서리 12개'},
+  {lv:2, c:'도형', q:'삼각형 세 각의 크기를 모두 더하면?', a:'180도', o:['90도','180도','270도','360도'], s:'어떤 삼각형이든 세 각의 합은 180도'},
+  {lv:2, c:'도형', q:'거울에 비친 시계가 3시로 보여요. 실제 시각은?', a:'9시', o:['3시','6시','9시','12시'], s:'거울에서는 3시가 9시로 보여요'},
+  {lv:2, c:'도형', q:'주사위에서 마주 보는 두 면의 눈의 합은 7이에요.\n위에 2가 나왔다면 바닥은?', a:'5', o:['2','3','4','5'], s:'7 - 2 = 5'},
+  {lv:1, c:'도형', q:'정육면체 블록을 아래층 4개, 위층 1개로 쌓았어요. 블록은 모두 몇 개?', a:'5개', o:['4개','5개','6개','8개'], s:'4 + 1 = 5개'},
+  {lv:1, c:'논리', q:'가은이는 나보다 크고, 나는 지호보다 커요. 셋 중 가장 큰 사람은?', a:'가은', o:['가은','나','지호','알 수 없어요'], s:'가은 > 나 > 지호 순서예요'},
+  {lv:1, c:'논리', q:'어제가 화요일이면 내일은 무슨 요일?', a:'목요일', o:['수요일','목요일','금요일','월요일'], s:'오늘은 수요일 → 내일은 목요일'},
+  {lv:2, c:'논리', q:'3일 뒤가 금요일이면 오늘은 무슨 요일?', a:'화요일', o:['월요일','화요일','수요일','목요일'], s:'금요일에서 3일 전으로 가면 화요일'},
+  {lv:2, c:'논리', q:'민수·지우·하늘이는 서로 다른 과일을 좋아해요.\n지우는 귤, 하늘이는 사과를 좋아해요. 민수가 좋아하는 과일은?', a:'포도', o:['사과','귤','포도','알 수 없어요'], s:'남은 과일은 포도!'},
+  {lv:2, c:'논리', q:'사과는 귤보다 무겁고, 귤은 포도보다 무거워요. 가장 가벼운 것은?', a:'포도', o:['사과','귤','포도','모두 같아요'], s:'사과 > 귤 > 포도'},
+  {lv:2, c:'경우의 수', q:'상의 2벌과 바지 3벌로 만들 수 있는 옷차림은 모두 몇 가지?', a:'6가지', o:['5가지','6가지','8가지','9가지'], s:'2 × 3 = 6'},
+  {lv:2, c:'경우의 수', q:'주사위 두 개를 던질 때 나올 수 있는 경우는 모두 몇 가지?', a:'36가지', o:['12가지','24가지','36가지','6가지'], s:'6 × 6 = 36'},
+  {lv:2, c:'경우의 수', q:'아이스크림 3가지와 토핑 2가지로 만들 수 있는 조합은?', a:'6가지', o:['5가지','6가지','8가지','9가지'], s:'3 × 2 = 6'},
+  {lv:3, c:'경우의 수', q:'세 친구를 한 줄로 세우는 방법은 모두 몇 가지?', a:'6가지', o:['3가지','6가지','9가지','12가지'], s:'3 × 2 × 1 = 6'},
+  {lv:2, c:'측정', q:'사과 2개의 무게가 귤 6개와 같아요. 사과 1개는 귤 몇 개와 같을까요?', a:'3개', o:['2개','3개','4개','6개'], s:'6 ÷ 2 = 3개'},
+  {lv:3, c:'측정', q:'공 1개는 블록 3개와 같고, 블록 1개는 구슬 2개와 같아요.\n공 1개는 구슬 몇 개?', a:'6개', o:['3개','5개','6개','8개'], s:'3 × 2 = 6개'},
+  {lv:1, c:'측정', q:'지금 4시 40분이에요. 30분 뒤는 몇 시 몇 분?', a:'5시 10분', o:['4시 10분','4시 70분','5시 10분','5시 40분'], s:'40 + 30 = 70분 = 1시간 10분 → 5시 10분'},
+  {lv:1, c:'측정', q:'1시간 20분은 몇 분?', a:'80분', o:['60분','70분','80분','120분'], s:'60 + 20 = 80분'},
+  {lv:1, c:'측정', q:'영화가 3시에 시작해 2시간 15분 뒤에 끝났어요. 끝난 시각은?', a:'5시 15분', o:['4시 15분','5시 15분','5시 45분','6시 15분'], s:'3시 + 2시간 = 5시, 그리고 15분 → 5시 15분'},
+  {lv:3, c:'측정', q:'시계가 1시간에 30분씩 늦어요. 3시간이 지나면 실제 시각보다 몇 분 늦을까요?', a:'90분', o:['30분','60분','90분','120분'], s:'30 × 3 = 90분'},
+  {lv:3, c:'거꾸로', q:'어떤 수에 4를 곱하고 7을 더했더니 35가 되었어요.\n어떤 수는 얼마일까요?', a:'7', o:['5','6','7','9'], s:'35에서 7을 빼면 28, 28 ÷ 4 = 7이에요. 거꾸로 계산해요.'},
+  {lv:3, c:'거꾸로', q:'민지는 용돈의 절반을 쓰고, 남은 돈에 500원을 더 받았더니 3,000원이 되었어요.\n처음 용돈은 얼마일까요?', a:'5,000원', o:['4,000원','5,000원','5,500원','6,000원'], s:'3,000 - 500 = 2,500원이 남은 돈의 절반이에요. 2,500 × 2 = 5,000원.'},
+  {lv:3, c:'공간', q:'정육면체를 위에서 내려다보면 어떤 모양일까요?', a:'정사각형', o:['원','정사각형','삼각형','직사각형'], s:'정육면체는 여섯 면이 모두 같은 정사각형이라 위에서 보면 정사각형이에요.'},
+  {lv:3, c:'경우의 수', q:'숫자 카드 1, 2, 3으로 두 자리 수를 만들 때, 같은 숫자를 두 번 써도 된다면 모두 몇 개일까요?', a:'9개', o:['6개','9개','12개','27개'], s:'십의 자리 3가지 × 일의 자리 3가지 = 9개'},
+  {lv:3, c:'경우의 수', q:'피자 2가지, 음료 3가지, 디저트 2가지를 하나씩 고르는 방법은 모두 몇 가지?', a:'12가지', o:['7가지','9가지','12가지','24가지'], s:'2 × 3 × 2 = 12가지'},
+  {lv:3, c:'논리', q:'지민이는 서희보다 앞에, 서희는 하늘보다 앞에, 하늘은 윤아보다 앞에 서 있어요.\n맨 뒤에 선 사람은?', a:'윤아', o:['지민','서희','하늘','윤아'], s:'지민 → 서희 → 하늘 → 윤아 순서라 맨 뒤는 윤아예요.'},
+  {lv:3, c:'규칙', q:'1, 4, 9, 16, 25, ?\n같은 수를 두 번 곱한 수가 이어져요.', a:'36', o:['30','32','36','49'], s:'1×1, 2×2, 3×3 … 6×6 = 36'},
+  {lv:4, c:'규칙', q:'3, 7, 15, 31, ?\n앞의 수를 2배 하고 1을 더해요.', a:'63', o:['47','61','63','67'], s:'31 × 2 + 1 = 63'},
+  {lv:4, c:'규칙', q:'2, 4, 6, 10, 16, 26, ?\n앞의 두 수를 더해 보세요.', a:'42', o:['36','40','42','52'], s:'10 + 16 = 26, 16 + 26 = 42'},
+  {lv:4, c:'경우의 수', q:'10명이 서로 한 번씩 악수를 하면 모두 몇 번일까요?', a:'45번', o:['20번','40번','45번','90번'], s:'9+8+7+6+5+4+3+2+1 = 45번'},
+  {lv:4, c:'공간', q:'같은 정육면체 블록 8개로 한 변이 2개인 큰 정육면체를 만들었어요.\n겉에서 보이는 작은 정사각형 면은 모두 몇 개?', a:'24개', o:['8개','12개','24개','48개'], s:'블록마다 3면씩 보여요. 8 × 3 = 24개'},
+  {lv:4, c:'도형', q:'시계가 정확히 3시를 가리킬 때, 긴바늘과 짧은바늘이 이루는 각은?', a:'90도', o:['30도','60도','90도','180도'], s:'시계 한 칸은 30도, 세 칸이면 90도예요.'},
+  {lv:4, c:'규칙', q:'1, 3, 6, 10, 15, ?\n더하는 수가 2, 3, 4, 5…로 커져요.', a:'21', o:['18','20','21','25'], s:'15 + 6 = 21'},
+  {lv:4, c:'규칙', q:'3, 8, 18, 38, ?\n앞의 수를 2배 하고 2를 더해요.', a:'78', o:['68','76','78','86'], s:'38 × 2 + 2 = 78'},
+  {lv:4, c:'거꾸로', q:'어떤 수의 3배에서 5를 뺐더니 16이 되었어요.\n어떤 수는 얼마?', a:'7', o:['5','6','7','8'], s:'16 + 5 = 21, 21 ÷ 3 = 7'},
+  {lv:4, c:'경우의 수', q:'1, 2, 3, 4 카드를 한 번씩 써서 만드는 세 자리 수는 모두 몇 개?', a:'24개', o:['12개','16개','24개','64개'], s:'4 × 3 × 2 = 24개'},
+  {lv:4, c:'공간', q:'같은 정육면체 27개로 한 변이 3개인 큰 정육면체를 만들었어요.\n겉면에 닿아 있는 작은 정육면체는 모두 몇 개?', a:'26개', o:['18개','24개','26개','27개'], s:'가운데 숨어 있는 1개만 빼면 26개'},
+  {lv:4, c:'논리', q:'세 사람이 한 줄로 서 있어요. B는 가운데에 있고, A는 맨 앞이 아니에요.\n맨 앞에 선 사람은?', a:'C', o:['A','B','C','알 수 없어요'], s:'B가 가운데라 A와 C가 앞뒤에 있어요. A가 맨 앞이 아니니 맨 앞은 C예요.'}
 ];
 
 /* ================= 과학 문제 ================= */
 var SCIENCE = [
-  {c:'자석', q:'자석에서 힘이 가장 세게 작용하는 곳은?', a:'극', o:['극','가운데','겉면 전체','손잡이'], s:'N극과 S극에서 힘이 가장 세요'},
-  {c:'자석', q:'두 자석의 같은 극을 가까이 하면?', a:'서로 밀어낸다', o:['서로 밀어낸다','서로 당긴다','아무 일도 없다','붙었다 떨어졌다 한다'], s:'같은 극은 밀어내고, 다른 극은 당겨요'},
-  {c:'자석', q:'자석에 붙는 물건은?', a:'철못', o:['철못','유리컵','나무젓가락','고무풍선'], s:'철로 만든 물건은 자석에 붙어요'},
-  {c:'자석', q:'자석에 붙지 않는 것은?', a:'플라스틱 자', o:['플라스틱 자','철 클립','쇠못','철 가위'], s:'플라스틱은 자석에 붙지 않아요'},
-  {c:'자석', q:'나침반의 바늘은 보통 어느 쪽을 가리킬까요?', a:'북쪽', o:['북쪽','남쪽','동쪽','서쪽'], s:'지구도 큰 자석이라 나침반 바늘이 북쪽을 가리켜요'},
-  {c:'자석', q:'막대자석을 물에 띄우면 어떻게 될까요?', a:'남북 방향을 가리키며 멈춘다', o:['남북 방향을 가리키며 멈춘다','빙글빙글 계속 돈다','가라앉는다','동서 방향에서 멈춘다'], s:'자석은 항상 남북을 가리키려고 해요'},
-  {c:'물질', q:'물이 얼면 부피는 어떻게 될까요?', a:'늘어난다', o:['늘어난다','줄어든다','그대로다','없어진다'], s:'물은 얼 때 부피가 조금 커져요'},
-  {c:'물질', q:'얼음이 녹으면 무엇이 될까요?', a:'물', o:['물','수증기','김','공기'], s:'얼음이 녹으면 물이 돼요'},
-  {c:'물질', q:'수증기가 차가워지면?', a:'물방울이 된다', o:['물방울이 된다','얼음이 된다','공기가 된다','사라진다'], s:'수증기가 식으면 물방울로 맺혀요'},
-  {c:'물질', q:'빨래가 마르는 까닭은?', a:'물이 증발해서', o:['물이 증발해서','물이 얼어서','바람이 물을 먹어서','햇빛이 물을 태워서'], s:'물이 수증기가 되어 공기 중으로 날아가요'},
-  {c:'물질', q:'모양과 부피가 모두 정해져 있는 것은?', a:'고체', o:['고체','액체','기체','모두 아니에요'], s:'고체는 모양과 부피가 정해져 있어요'},
-  {c:'물질', q:'담는 그릇에 따라 모양은 바뀌지만 부피는 그대로인 것은?', a:'액체', o:['고체','액체','기체','없어요'], s:'액체는 흘러서 모양이 바뀌지만 양은 그대로예요'},
-  {c:'물질', q:'공기에 대한 설명으로 맞는 것은?', a:'공간을 차지하고 무게가 있다', o:['공간을 차지하고 무게가 있다','눈에 보인다','무게가 없다','모양이 정해져 있다'], s:'공기는 보이지 않지만 공간을 차지하고 무게가 있어요'},
-  {c:'물질', q:'물이 수증기가 되어 날아가는 것을 무엇이라고 할까요?', a:'증발', o:['증발','응결','결빙','융해'], s:'물이 수증기로 바뀌어 날아가는 것이 증발이에요'},
-  {c:'물질', q:'같은 양의 물을 넓은 그릇과 좁은 그릇에 나눠 담았어요. 물의 양은?', a:'두 그릇의 물을 합치면 처음과 같아요', o:['넓은 그릇이 더 많아요','좁은 그릇이 더 많아요','두 그릇의 물을 합치면 처음과 같아요','알 수 없어요'], s:'그릇이 달라져도 물의 양은 변하지 않아요'},
-  {c:'동식물', q:'개구리의 한살이 순서로 맞는 것은?', a:'알 → 올챙이 → 뒷다리 올챙이 → 개구리', o:['알 → 올챙이 → 뒷다리 올챙이 → 개구리','알 → 올챙이 → 개구리 → 번데기','알 → 애벌레 → 번데기 → 개구리','올챙이 → 알 → 개구리'], s:'개구리는 올챙이에서 다리가 나며 자라요'},
-  {c:'동식물', q:'배추흰나비의 한살이 순서는?', a:'알 → 애벌레 → 번데기 → 나비', o:['알 → 애벌레 → 번데기 → 나비','알 → 번데기 → 애벌레 → 나비','알 → 애벌레 → 나비 → 번데기','애벌레 → 알 → 번데기 → 나비'], s:'나비는 번데기 단계를 거쳐요'},
-  {c:'동식물', q:'식물이 잘 자라려면 필요한 것은?', a:'물, 햇빛, 공기', o:['물, 햇빛, 공기','물만','햇빛만','돌과 흙만'], s:'식물은 물과 햇빛, 공기가 있어야 잘 자라요'},
-  {c:'동식물', q:'씨앗이 싹트는 데 꼭 필요한 것은?', a:'물, 공기, 알맞은 온도', o:['물, 공기, 알맞은 온도','햇빛','비료','흙'], s:'씨앗은 햇빛이 없어도 싹이 트지만 물·공기·알맞은 온도는 꼭 필요해요'},
-  {c:'동식물', q:'식물의 잎에서 하는 일은?', a:'양분을 만든다', o:['양분을 만든다','물을 빨아들인다','꽃을 피운다','씨를 퍼뜨린다'], s:'잎은 햇빛을 받아 양분을 만들어요'},
-  {c:'동식물', q:'식물의 뿌리가 하는 일은?', a:'물과 양분을 빨아들이고 몸을 지탱한다', o:['물과 양분을 빨아들이고 몸을 지탱한다','꽃을 피운다','양분을 만든다','씨를 퍼뜨린다'], s:'뿌리는 물과 양분을 빨아들이고 식물을 단단히 잡아 줘요'},
-  {c:'동식물', q:'꽃이 지고 나면 무엇이 될까요?', a:'열매', o:['열매','잎','뿌리','줄기'], s:'꽃이 지면 그 자리에 열매가 열려요'},
-  {c:'동식물', q:'번데기 단계가 있는 곤충은?', a:'나비', o:['나비','잠자리','메뚜기','개미'], s:'나비는 알→애벌레→번데기→어른벌레로 자라요'},
-  {c:'동식물', q:'민들레 씨앗이 퍼지는 방법은?', a:'바람', o:['바람','물','동물의 털','스스로 튕겨서'], s:'민들레 씨앗은 솜털을 달고 바람을 타고 날아가요'},
-  {c:'동식물', q:'겨울잠을 자는 동물은?', a:'개구리', o:['개구리','참새','소','닭'], s:'개구리는 추운 겨울을 땅속에서 자며 나요'},
-  {c:'소리', q:'소리는 무엇이 떨려서 날까요?', a:'물체의 떨림', o:['물체의 떨림','공기의 색','빛의 움직임','바람의 방향'], s:'물체가 떨리면서 소리가 나요'},
-  {c:'소리', q:'소리가 전달되지 않는 곳은?', a:'공기가 없는 진공', o:['공기가 없는 진공','물속','나무속','쇠속'], s:'소리는 기체·액체·고체를 지나지만 진공에서는 전달되지 않아요'},
-  {c:'소리', q:'소리의 높낮이는 무엇에 따라 달라질까요?', a:'떨리는 빠르기', o:['떨리는 빠르기','떨리는 크기','소리 내는 거리','공기의 온도'], s:'빠르게 떨수록 높은 소리가 나요'},
-  {c:'소리', q:'북을 세게 치면 소리는?', a:'커지고 떨림도 커진다', o:['커지고 떨림도 커진다','작아지고 떨림도 작아진다','높아지기만 한다','변하지 않는다'], s:'세게 칠수록 떨림이 커져서 큰 소리가 나요'},
-  {c:'소리', q:'기타 줄을 짧게 잡고 튕기면?', a:'더 높은 소리가 난다', o:['더 높은 소리가 난다','더 낮은 소리가 난다','소리가 나지 않는다','같은 소리가 난다'], s:'줄이 짧을수록 빠르게 떨려 높은 소리가 나요'},
-  {c:'빛', q:'빛은 어떻게 나아갈까요?', a:'똑바로 나아간다', o:['똑바로 나아간다','구불구불 나아간다','둥글게 돈다','멈췄다 갔다 한다'], s:'빛은 곧게 나아가요'},
-  {c:'빛', q:'그림자가 생기는 까닭은?', a:'빛이 물체를 통과하지 못해서', o:['빛이 물체를 통과하지 못해서','빛이 물체에 닿아서','물체가 빛을 내서','바람이 불어서'], s:'물체가 빛을 막아 그 뒤에 그림자가 생겨요'},
-  {c:'빛', q:'거울에 비친 내 모습은?', a:'좌우가 바뀌어 보인다', o:['좌우가 바뀌어 보인다','위아래가 바뀐다','그대로 보인다','거꾸로 서 보인다'], s:'거울에서는 왼쪽과 오른쪽이 바뀌어 보여요'},
-  {c:'빛', q:'햇빛이 물방울을 지나며 여러 색으로 나뉘어 보이는 것은?', a:'무지개', o:['무지개','그림자','거울','안개'], s:'햇빛이 물방울에 부딪혀 여러 색으로 나뉘어요'},
-  {c:'빛', q:'빛이 잘 통과하는 물체는?', a:'유리', o:['유리','나무판','벽돌','철판'], s:'유리는 빛을 잘 통과시켜요'},
-  {c:'지구·달', q:'달의 모양이 바뀌어 보이는 까닭은?', a:'달이 지구 둘레를 돌기 때문에', o:['달이 지구 둘레를 돌기 때문에','달이 스스로 빛을 내기 때문에','구름이 가리기 때문에','달의 크기가 변하기 때문에'], s:'달이 지구 둘레를 돌면서 밝게 보이는 부분이 달라져요'},
-  {c:'지구·달', q:'달은 스스로 빛을 낼까요?', a:'아니요, 햇빛을 받아 반사해요', o:['아니요, 햇빛을 받아 반사해요','네, 스스로 빛나요','밤에만 빛나요','별이 달을 밝혀요'], s:'달은 스스로 빛을 내지 않고 햇빛을 받아 밝게 보여요'},
-  {c:'지구·달', q:'낮과 밤이 생기는 까닭은?', a:'지구가 스스로 돌기 때문에', o:['지구가 스스로 돌기 때문에','해가 지구를 돌기 때문에','달이 움직이기 때문에','구름이 움직이기 때문에'], s:'지구가 하루에 한 번씩 돌아 낮과 밤이 생겨요'},
-  {c:'지구·달', q:'지구 표면에서 바다가 차지하는 비율은?', a:'약 70%', o:['약 30%','약 50%','약 70%','약 90%'], s:'지구 표면의 약 70%가 바다예요'},
-  {c:'지구·달', q:'계절이 바뀌는 까닭은?', a:'지구가 기울어진 채 태양 둘레를 돌기 때문에', o:['지구가 기울어진 채 태양 둘레를 돌기 때문에','지구가 스스로 돌기 때문에','달이 태양을 가리기 때문에','태양이 지구를 도는 속도가 달라서'], s:'지구가 기울어져 있어서 계절이 생겨요'},
-  {c:'생활 과학', q:'물이 증발해 구름이 되고 다시 비로 내리는 것을?', a:'물의 순환', o:['물의 순환','물의 증발','물의 결빙','물의 이동'], s:'물은 하늘과 땅을 돌고 돌아요'},
-  {c:'생활 과학', q:'따뜻해진 공기는?', a:'위로 올라간다', o:['위로 올라간다','아래로 내려간다','그대로 있다','사라진다'], s:'따뜻한 공기는 가벼워서 위로 올라가요'},
-  {c:'생활 과학', q:'아침 일찍 그림자가 긴 까닭은?', a:'해가 낮게 떠 있어서', o:['해가 낮게 떠 있어서','해가 높게 떠 있어서','바람이 불어서','구름이 많아서'], s:'해가 낮게 뜨면 그림자가 길어져요'},
-  {c:'생활 과학', q:'전기를 아끼는 방법으로 알맞은 것은?', a:'안 쓰는 전등을 끈다', o:['안 쓰는 전등을 끈다','TV를 켜 둔다','냉장고 문을 자주 연다','안 쓰는 충전기를 꽂아 둔다'], s:'쓰지 않는 전등을 끄면 전기를 아낄 수 있어요'}
+  {lv:1, c:'자석', q:'자석에서 힘이 가장 세게 작용하는 곳은?', a:'극', o:['극','가운데','겉면 전체','손잡이'], s:'N극과 S극에서 힘이 가장 세요'},
+  {lv:1, c:'자석', q:'두 자석의 같은 극을 가까이 하면?', a:'서로 밀어낸다', o:['서로 밀어낸다','서로 당긴다','아무 일도 없다','붙었다 떨어졌다 한다'], s:'같은 극은 밀어내고, 다른 극은 당겨요'},
+  {lv:1, c:'자석', q:'자석에 붙는 물건은?', a:'철못', o:['철못','유리컵','나무젓가락','고무풍선'], s:'철로 만든 물건은 자석에 붙어요'},
+  {lv:1, c:'자석', q:'자석에 붙지 않는 것은?', a:'플라스틱 자', o:['플라스틱 자','철 클립','쇠못','철 가위'], s:'플라스틱은 자석에 붙지 않아요'},
+  {lv:1, c:'자석', q:'나침반의 바늘은 보통 어느 쪽을 가리킬까요?', a:'북쪽', o:['북쪽','남쪽','동쪽','서쪽'], s:'지구도 큰 자석이라 나침반 바늘이 북쪽을 가리켜요'},
+  {lv:2, c:'자석', q:'막대자석을 물에 띄우면 어떻게 될까요?', a:'남북 방향을 가리키며 멈춘다', o:['남북 방향을 가리키며 멈춘다','빙글빙글 계속 돈다','가라앉는다','동서 방향에서 멈춘다'], s:'자석은 항상 남북을 가리키려고 해요'},
+  {lv:2, c:'물질', q:'물이 얼면 부피는 어떻게 될까요?', a:'늘어난다', o:['늘어난다','줄어든다','그대로다','없어진다'], s:'물은 얼 때 부피가 조금 커져요'},
+  {lv:1, c:'물질', q:'얼음이 녹으면 무엇이 될까요?', a:'물', o:['물','수증기','김','공기'], s:'얼음이 녹으면 물이 돼요'},
+  {lv:1, c:'물질', q:'수증기가 차가워지면?', a:'물방울이 된다', o:['물방울이 된다','얼음이 된다','공기가 된다','사라진다'], s:'수증기가 식으면 물방울로 맺혀요'},
+  {lv:1, c:'물질', q:'빨래가 마르는 까닭은?', a:'물이 증발해서', o:['물이 증발해서','물이 얼어서','바람이 물을 먹어서','햇빛이 물을 태워서'], s:'물이 수증기가 되어 공기 중으로 날아가요'},
+  {lv:1, c:'물질', q:'모양과 부피가 모두 정해져 있는 것은?', a:'고체', o:['고체','액체','기체','모두 아니에요'], s:'고체는 모양과 부피가 정해져 있어요'},
+  {lv:1, c:'물질', q:'담는 그릇에 따라 모양은 바뀌지만 부피는 그대로인 것은?', a:'액체', o:['고체','액체','기체','없어요'], s:'액체는 흘러서 모양이 바뀌지만 양은 그대로예요'},
+  {lv:2, c:'물질', q:'공기에 대한 설명으로 맞는 것은?', a:'공간을 차지하고 무게가 있다', o:['공간을 차지하고 무게가 있다','눈에 보인다','무게가 없다','모양이 정해져 있다'], s:'공기는 보이지 않지만 공간을 차지하고 무게가 있어요'},
+  {lv:1, c:'물질', q:'물이 수증기가 되어 날아가는 것을 무엇이라고 할까요?', a:'증발', o:['증발','응결','결빙','융해'], s:'물이 수증기로 바뀌어 날아가는 것이 증발이에요'},
+  {lv:2, c:'물질', q:'같은 양의 물을 넓은 그릇과 좁은 그릇에 나눠 담았어요. 물의 양은?', a:'두 그릇의 물을 합치면 처음과 같아요', o:['넓은 그릇이 더 많아요','좁은 그릇이 더 많아요','두 그릇의 물을 합치면 처음과 같아요','알 수 없어요'], s:'그릇이 달라져도 물의 양은 변하지 않아요'},
+  {lv:1, c:'동식물', q:'개구리의 한살이 순서로 맞는 것은?', a:'알 → 올챙이 → 뒷다리 올챙이 → 개구리', o:['알 → 올챙이 → 뒷다리 올챙이 → 개구리','알 → 올챙이 → 개구리 → 번데기','알 → 애벌레 → 번데기 → 개구리','올챙이 → 알 → 개구리'], s:'개구리는 올챙이에서 다리가 나며 자라요'},
+  {lv:1, c:'동식물', q:'배추흰나비의 한살이 순서는?', a:'알 → 애벌레 → 번데기 → 나비', o:['알 → 애벌레 → 번데기 → 나비','알 → 번데기 → 애벌레 → 나비','알 → 애벌레 → 나비 → 번데기','애벌레 → 알 → 번데기 → 나비'], s:'나비는 번데기 단계를 거쳐요'},
+  {lv:1, c:'동식물', q:'식물이 잘 자라려면 필요한 것은?', a:'물, 햇빛, 공기', o:['물, 햇빛, 공기','물만','햇빛만','돌과 흙만'], s:'식물은 물과 햇빛, 공기가 있어야 잘 자라요'},
+  {lv:2, c:'동식물', q:'씨앗이 싹트는 데 꼭 필요한 것은?', a:'물, 공기, 알맞은 온도', o:['물, 공기, 알맞은 온도','햇빛','비료','흙'], s:'씨앗은 햇빛이 없어도 싹이 트지만 물·공기·알맞은 온도는 꼭 필요해요'},
+  {lv:1, c:'동식물', q:'식물의 잎에서 하는 일은?', a:'양분을 만든다', o:['양분을 만든다','물을 빨아들인다','꽃을 피운다','씨를 퍼뜨린다'], s:'잎은 햇빛을 받아 양분을 만들어요'},
+  {lv:1, c:'동식물', q:'식물의 뿌리가 하는 일은?', a:'물과 양분을 빨아들이고 몸을 지탱한다', o:['물과 양분을 빨아들이고 몸을 지탱한다','꽃을 피운다','양분을 만든다','씨를 퍼뜨린다'], s:'뿌리는 물과 양분을 빨아들이고 식물을 단단히 잡아 줘요'},
+  {lv:1, c:'동식물', q:'꽃이 지고 나면 무엇이 될까요?', a:'열매', o:['열매','잎','뿌리','줄기'], s:'꽃이 지면 그 자리에 열매가 열려요'},
+  {lv:2, c:'동식물', q:'번데기 단계가 있는 곤충은?', a:'나비', o:['나비','잠자리','메뚜기','개미'], s:'나비는 알→애벌레→번데기→어른벌레로 자라요'},
+  {lv:1, c:'동식물', q:'민들레 씨앗이 퍼지는 방법은?', a:'바람', o:['바람','물','동물의 털','스스로 튕겨서'], s:'민들레 씨앗은 솜털을 달고 바람을 타고 날아가요'},
+  {lv:1, c:'동식물', q:'겨울잠을 자는 동물은?', a:'개구리', o:['개구리','참새','소','닭'], s:'개구리는 추운 겨울을 땅속에서 자며 나요'},
+  {lv:1, c:'소리', q:'소리는 무엇이 떨려서 날까요?', a:'물체의 떨림', o:['물체의 떨림','공기의 색','빛의 움직임','바람의 방향'], s:'물체가 떨리면서 소리가 나요'},
+  {lv:2, c:'소리', q:'소리가 전달되지 않는 곳은?', a:'공기가 없는 진공', o:['공기가 없는 진공','물속','나무속','쇠속'], s:'소리는 기체·액체·고체를 지나지만 진공에서는 전달되지 않아요'},
+  {lv:2, c:'소리', q:'소리의 높낮이는 무엇에 따라 달라질까요?', a:'떨리는 빠르기', o:['떨리는 빠르기','떨리는 크기','소리 내는 거리','공기의 온도'], s:'빠르게 떨수록 높은 소리가 나요'},
+  {lv:1, c:'소리', q:'북을 세게 치면 소리는?', a:'커지고 떨림도 커진다', o:['커지고 떨림도 커진다','작아지고 떨림도 작아진다','높아지기만 한다','변하지 않는다'], s:'세게 칠수록 떨림이 커져서 큰 소리가 나요'},
+  {lv:3, c:'소리', q:'기타 줄을 짧게 잡고 튕기면?', a:'더 높은 소리가 난다', o:['더 높은 소리가 난다','더 낮은 소리가 난다','소리가 나지 않는다','같은 소리가 난다'], s:'줄이 짧을수록 빠르게 떨려 높은 소리가 나요'},
+  {lv:1, c:'빛', q:'빛은 어떻게 나아갈까요?', a:'똑바로 나아간다', o:['똑바로 나아간다','구불구불 나아간다','둥글게 돈다','멈췄다 갔다 한다'], s:'빛은 곧게 나아가요'},
+  {lv:1, c:'빛', q:'그림자가 생기는 까닭은?', a:'빛이 물체를 통과하지 못해서', o:['빛이 물체를 통과하지 못해서','빛이 물체에 닿아서','물체가 빛을 내서','바람이 불어서'], s:'물체가 빛을 막아 그 뒤에 그림자가 생겨요'},
+  {lv:2, c:'빛', q:'거울에 비친 내 모습은?', a:'좌우가 바뀌어 보인다', o:['좌우가 바뀌어 보인다','위아래가 바뀐다','그대로 보인다','거꾸로 서 보인다'], s:'거울에서는 왼쪽과 오른쪽이 바뀌어 보여요'},
+  {lv:2, c:'빛', q:'햇빛이 물방울을 지나며 여러 색으로 나뉘어 보이는 것은?', a:'무지개', o:['무지개','그림자','거울','안개'], s:'햇빛이 물방울에 부딪혀 여러 색으로 나뉘어요'},
+  {lv:1, c:'빛', q:'빛이 잘 통과하는 물체는?', a:'유리', o:['유리','나무판','벽돌','철판'], s:'유리는 빛을 잘 통과시켜요'},
+  {lv:2, c:'지구·달', q:'달의 모양이 바뀌어 보이는 까닭은?', a:'달이 지구 둘레를 돌기 때문에', o:['달이 지구 둘레를 돌기 때문에','달이 스스로 빛을 내기 때문에','구름이 가리기 때문에','달의 크기가 변하기 때문에'], s:'달이 지구 둘레를 돌면서 밝게 보이는 부분이 달라져요'},
+  {lv:1, c:'지구·달', q:'달은 스스로 빛을 낼까요?', a:'아니요, 햇빛을 받아 반사해요', o:['아니요, 햇빛을 받아 반사해요','네, 스스로 빛나요','밤에만 빛나요','별이 달을 밝혀요'], s:'달은 스스로 빛을 내지 않고 햇빛을 받아 밝게 보여요'},
+  {lv:1, c:'지구·달', q:'낮과 밤이 생기는 까닭은?', a:'지구가 스스로 돌기 때문에', o:['지구가 스스로 돌기 때문에','해가 지구를 돌기 때문에','달이 움직이기 때문에','구름이 움직이기 때문에'], s:'지구가 하루에 한 번씩 돌아 낮과 밤이 생겨요'},
+  {lv:2, c:'지구·달', q:'지구 표면에서 바다가 차지하는 비율은?', a:'약 70%', o:['약 30%','약 50%','약 70%','약 90%'], s:'지구 표면의 약 70%가 바다예요'},
+  {lv:3, c:'지구·달', q:'계절이 바뀌는 까닭은?', a:'지구가 기울어진 채 태양 둘레를 돌기 때문에', o:['지구가 기울어진 채 태양 둘레를 돌기 때문에','지구가 스스로 돌기 때문에','달이 태양을 가리기 때문에','태양이 지구를 도는 속도가 달라서'], s:'지구가 기울어져 있어서 계절이 생겨요'},
+  {lv:1, c:'생활 과학', q:'물이 증발해 구름이 되고 다시 비로 내리는 것을?', a:'물의 순환', o:['물의 순환','물의 증발','물의 결빙','물의 이동'], s:'물은 하늘과 땅을 돌고 돌아요'},
+  {lv:1, c:'생활 과학', q:'따뜻해진 공기는?', a:'위로 올라간다', o:['위로 올라간다','아래로 내려간다','그대로 있다','사라진다'], s:'따뜻한 공기는 가벼워서 위로 올라가요'},
+  {lv:1, c:'생활 과학', q:'아침 일찍 그림자가 긴 까닭은?', a:'해가 낮게 떠 있어서', o:['해가 낮게 떠 있어서','해가 높게 떠 있어서','바람이 불어서','구름이 많아서'], s:'해가 낮게 뜨면 그림자가 길어져요'},
+  {lv:1, c:'생활 과학', q:'전기를 아끼는 방법으로 알맞은 것은?', a:'안 쓰는 전등을 끈다', o:['안 쓰는 전등을 끈다','TV를 켜 둔다','냉장고 문을 자주 연다','안 쓰는 충전기를 꽂아 둔다'], s:'쓰지 않는 전등을 끄면 전기를 아낄 수 있어요'},
+  {lv:3, c:'물질', q:'물이 든 비커에 설탕을 넣고 저었더니 모두 녹아 보이지 않아요.\n설탕은 어디로 갔을까요?', a:'물에 골고루 퍼져 녹아 있어요', o:['물에 골고루 퍼져 녹아 있어요','완전히 사라졌어요','바닥에 가라앉아 있어요','수증기가 되어 날아갔어요'], s:'녹은 설탕은 물속에 골고루 퍼져 있어요. 물만 증발시키면 다시 나타나요.'},
+  {lv:3, c:'물질', q:'같은 크기 컵에 뜨거운 물과 찬물을 넣고 잉크를 한 방울씩 떨어뜨렸어요.\n잉크가 더 빨리 퍼지는 쪽은?', a:'뜨거운 물', o:['뜨거운 물','찬물','둘이 똑같아요','알 수 없어요'], s:'따뜻할수록 물을 이루는 작은 알갱이가 활발하게 움직여 잉크가 빨리 퍼져요.'},
+  {lv:3, c:'전기', q:'풍선을 털옷에 문지른 뒤 머리카락 가까이 대면 어떻게 될까요?', a:'머리카락이 풍선 쪽으로 달라붙어요', o:['머리카락이 풍선 쪽으로 달라붙어요','풍선이 터져요','아무 일도 일어나지 않아요','머리카락이 젖어요'], s:'문지르면 전기가 생겨 가벼운 머리카락을 끌어당겨요.'},
+  {lv:3, c:'동식물', q:'햇빛이 잘 드는 창가의 식물을 어두운 방에 며칠 두면 어떻게 될까요?', a:'잎이 누렇게 변하고 시들어요', o:['잎이 누렇게 변하고 시들어요','더 빨리 자라요','꽃이 더 많이 펴요','아무 변화가 없어요'], s:'잎은 햇빛을 받아 양분을 만들어요. 빛이 없으면 양분을 만들지 못해 시들어요.'},
+  {lv:3, c:'물질', q:'뜨거운 물을 넣은 컵 위에 차가운 유리판을 덮었더니 유리판 아래에 물방울이 맺혔어요.\n이것은 무엇 때문일까요?', a:'수증기가 차가운 유리판에서 식어 물방울이 되었어요', o:['수증기가 차가운 유리판에서 식어 물방울이 되었어요','물이 유리판을 통과했어요','컵이 새서 물이 넘쳤어요','공기가 물방울로 변했어요'], s:'수증기가 차가워지면 물방울로 맺혀요. 이것을 응결이라고 해요.'},
+  {lv:3, c:'물질', q:'소금물을 햇볕이 잘 드는 곳에 며칠 두었더니 소금이 남았어요.\n왜 소금만 남았을까요?', a:'물만 증발하고 소금은 남았어요', o:['물만 증발하고 소금은 남았어요','소금이 새로 생겼어요','물이 소금을 먹었어요','소금이 물보다 무거워서 가라앉았어요'], s:'물은 수증기가 되어 날아가고, 물에 녹아 있던 소금만 남아요.'},
+  {lv:3, c:'실험 해석', q:'실험 결과: 그늘 18℃, 햇볕을 쬔 곳 24℃.\n이 실험으로 알 수 있는 것은?', a:'햇볕을 받은 곳의 온도가 더 높아요', o:['햇볕을 받은 곳의 온도가 더 높아요','그늘이 더 따뜻해요','온도는 장소와 상관없어요','바람이 불면 더워져요'], s:'두 곳의 온도만 다르고 다른 조건이 같다면, 햇볕이 온도를 높인다고 말할 수 있어요.'},
+  {lv:4, c:'자석', q:'유리판 아래에 자석을 대고 움직였더니 유리판 위의 철클립이 따라 움직였어요.\n이것으로 알 수 있는 것은?', a:'자석의 힘은 유리를 통과해요', o:['자석의 힘은 유리를 통과해요','유리가 자석이 되었어요','철클립이 스스로 움직였어요','자석은 쇠만 통과해요'], s:'자석의 힘은 종이, 유리, 물 같은 것을 통과해서 철클립에 닿아요.'},
+  {lv:4, c:'지구·달', q:'여름에는 낮이 길고 겨울에는 낮이 짧아요.\n그 까닭은?', a:'지구의 자전축이 기울어진 채 태양 둘레를 돌기 때문에', o:['지구의 자전축이 기울어진 채 태양 둘레를 돌기 때문에','지구가 하루에 한 번 돌기 때문에','달이 태양을 가리기 때문에','태양의 크기가 바뀌기 때문에'], s:'지구가 기울어진 채 돌아서 계절마다 햇빛을 받는 시간이 달라져요.'},
+  {lv:4, c:'지구·달', q:'달 표면에는 동그란 구덩이가 많아요.\n이 구덩이는 어떻게 생겼을까요?', a:'운석이 부딪혀서', o:['운석이 부딪혀서','바람이 깎아서','물이 흘러서','달이 스스로 파서'], s:'달에는 공기가 없어 바람이나 비가 없지만, 운석이 부딪힌 자국이 그대로 남아 있어요.'},
+  {lv:4, c:'전기', q:'전구 두 개를 한 줄로 이어(직렬) 켰을 때, 한 전구를 빼면 어떻게 될까요?', a:'두 전구가 모두 꺼져요', o:['두 전구가 모두 꺼져요','나머지 하나만 켜져요','더 밝아져요','그대로예요'], s:'한 줄로 이어진 전기 길이 끊기면 전기가 흐르지 못해 둘 다 꺼져요.'},
+  {lv:4, c:'소리', q:'같은 북을 약하게 칠 때와 세게 칠 때를 비교했어요.\n소리가 커질수록 함께 커지는 것은?', a:'북 가죽이 떨리는 폭', o:['북 가죽이 떨리는 폭','북 가죽이 떨리는 빠르기','북의 크기','공기의 온도'], s:'세게 칠수록 떨리는 폭이 커져 소리가 커지고, 빠르게 떨수록 소리가 높아져요.'},
+  {lv:4, c:'물질', q:'얼음이 든 컵의 겉면에 물방울이 생겼어요.\n왜 생겼을까요?', a:'공기 중의 수증기가 차가운 컵 표면에서 식어서', o:['공기 중의 수증기가 차가운 컵 표면에서 식어서','얼음이 녹아서 컵을 통고 나와서','컵에 금이 가서','물이 증발해서'], s:'물방울은 컵 속이 아니라 컵 밖 공기 중의 수증기가 식어 생긴 것이에요.'},
+  {lv:4, c:'자석', q:'두 자석을 N극끼리 마주 보게 두고 사이에 중이를 넣었어요.\n어떻게 될까요?', a:'중이를 사이에 두고도 서로 밀어내요', o:['중이를 사이에 두고도 서로 밀어내요','중이가 자석을 막아서 힘이 없어요','서로 달라붙어요','중이만 달라붙어요'], s:'자석의 힘은 중이를 통과하기 때문에 그대로 밀어내요.'},
+  {lv:4, c:'동식물', q:'잎이 무성한 식물의 잎을 모두 따라 버리면 어떻게 될까요?', a:'햇빛으로 양분을 만들지 못해 자라기 힘들어요', o:['햇빛으로 양분을 만들지 못해 자라기 힘들어요','물을 더 많이 빨아들여요','뿌리가 없어지지요','꽃이 더 많이 펴요'], s:'잎은 햇빛을 받아 양분을 만드는 곳이라, 잎이 없으면 살아가기 힘들어요.'},
+  {lv:4, c:'지구·달', q:'해가 동쪽에서 떠서 서쪽으로 지는 것처럼 보이는 까닭은?', a:'지구가 서쪽에서 동쪽으로 돌기 때문에', o:['지구가 서쪽에서 동쪽으로 돌기 때문에','해가 지구 둘레를 돌기 때문에','달이 해를 밀어서','구름이 해를 들어 올려서'], s:'지구가 하루에 한 번 서쪽에서 동쪽으로 돌아서 해가 반대로 움직이는 것처럼 보여요.'},
+  {lv:4, c:'실험 해석', q:'같은 온도의 물 100mL와 200mL에 각각 설탕 10숟가락을 넣고 저었어요.\n더 진한 설탕물은?', a:'물이 100mL인 쪽', o:['물이 100mL인 쪽','물이 200mL인 쪽','둘이 똑같아요','알 수 없어요'], s:'녹인 설탕의 양은 같고 물의 양이 적으니 100mL 쪽이 더 진해요.'}
 ];
 
 /* ================= 문제 풀이 엔진 (사고력·과학) ================= */
@@ -1914,7 +2465,14 @@ function QuizGame(cfg) {
   }
 
   function start() {
-    st.list = shuffle(cfg.bank.slice()).slice(0, 10);
+    var L = curLevel();
+    st.list = pickByLevel(cfg.bank, L, 10, function (it) { return it.lv || 1; });
+    if (st.list.length < 10) {
+      var rest = shuffle(cfg.bank.slice());
+      for (var q = 0; q < rest.length && st.list.length < 10; q++) {
+        if (st.list.indexOf(rest[q]) < 0) { st.list.push(rest[q]); }
+      }
+    }
     st.i = 0;
     st.score = 0;
     st.answered = false;
@@ -2009,7 +2567,7 @@ function QuizGame(cfg) {
     refreshBest();
   }
 
-  return { bind: bind, start: start };
+  return { bind: bind, start: start, _st: st };
 }
 
 var thinkGame = QuizGame({ prefix: 'tk', key: 'think', bank: THINK, label: '사고력 수학' });
@@ -2038,8 +2596,29 @@ var CODE_STAGES = [
   { id: 10, name: '큰 미로', w: 7, h: 7, walls: [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [1, 3], [2, 3], [5, 3], [1, 5], [2, 5], [3, 5], [4, 5], [1, 6]], start: { x: 0, y: 6, d: 'N' }, stars: [[0, 0], [6, 0], [6, 6], [3, 3]],
     hint: '바깥을 한 바퀴 돌고 가운데 별까지 가요.' },
   { id: 11, name: '보너스 트랙', w: 6, h: 4, walls: [[2, 1], [3, 1]], start: { x: 0, y: 3, d: 'E' }, stars: [[5, 0], [5, 3]],
-    hint: '반복을 써서 두 별을 한 번에 모아요.' }
+    hint: '반복을 써서 두 별을 한 번에 모아요.' },
+  { id: 12, lv: 2, name: '넓은 마당', w: 7, h: 6, walls: [], start: { x: 0, y: 5, d: 'E' }, stars: [[0, 0], [6, 0], [6, 5]],
+    hint: '먼저 왼쪽으로 돌아 위로 쭉! 그다음 오른쪽, 아래로. 반복을 크게 써 보세요.' },
+  { id: 13, lv: 2, name: '지그재그 길', w: 7, h: 7, walls: [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [2, 3], [3, 3], [4, 3], [5, 3], [1, 5], [2, 5], [3, 5], [4, 5], [5, 5]],
+    start: { x: 0, y: 6, d: 'E' }, stars: [[0, 6], [6, 6], [6, 4], [0, 4], [0, 2], [6, 2], [6, 0]],
+    hint: '벽 사이 긴 통로를 따라 지그재그로 지나가요. 한 방향으로 여러 칸을 갈 땐 반복!' },
+  { id: 14, lv: 3, name: '별 다섯 개', w: 8, h: 6, walls: [[2, 1], [3, 1], [2, 2], [5, 3], [5, 4], [6, 1]],
+    start: { x: 0, y: 0, d: 'E' }, stars: [[0, 5], [3, 5], [7, 5], [7, 0], [4, 2]],
+    hint: '별 다섯 개를 모두 모아야 해요. 빙 돌아 나오는 길까지 생각해요.' },
+  { id: 15, lv: 3, name: '꿁불꿁불 미로', w: 8, h: 8, walls: [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [1, 2], [5, 2], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [1, 5], [5, 5], [6, 5], [3, 6], [4, 6], [5, 6]],
+    start: { x: 0, y: 7, d: 'N' }, stars: [[0, 0], [7, 0], [7, 7], [3, 2]],
+    hint: '바깥쪽 통로를 한 바퀴 돌고, 가운데 별까지 들어갔다 나와요.' },
+  { id: 16, lv: 4, name: '최적 경로', w: 8, h: 8, walls: [[2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6], [3, 7], [4, 7]],
+    start: { x: 0, y: 7, d: 'E' }, stars: [[0, 0], [3, 3], [7, 0], [7, 7], [4, 6]], limit: 30,
+    hint: '명령을 30개까지만 쓸 수 있어요. 같은 방향으로 긴 길은 반복으로 묶어야 해요.' },
+  { id: 17, lv: 4, name: '명령을 아께요', w: 7, h: 7, walls: [[1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4]],
+    start: { x: 0, y: 6, d: 'N' }, stars: [[0, 0], [6, 0], [6, 6], [3, 3]], limit: 24,
+    hint: '명령 24개 안에 끝내야 해요. 직진은 반복으로 묶고, 돌기는 꼭 필요할 때만!' }
 ];
+
+/* 스테이지 난이도: Lv.1 기본 · Lv.2 넓은 격자·별 여러 개 · Lv.3 복잡한 장애물·미로 · Lv.4 최적 경로·명령 제한 */
+var CODE_LV = [1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3];
+CODE_STAGES.forEach(function (st, i) { if (!st.lv) { st.lv = CODE_LV[i] || 1; } });
 
 var CODE_DIRS = { E: { dx: 1, dy: 0, deg: 0 }, S: { dx: 0, dy: 1, deg: 90 }, W: { dx: -1, dy: 0, deg: 180 }, N: { dx: 0, dy: -1, deg: 270 } };
 var CODE_R = { E: 'S', S: 'W', W: 'N', N: 'E' };
@@ -2074,10 +2653,25 @@ function codeStagePill() {
 
 function codeRenderStages() {
   var box = $('cStages');
-  var html = '';
+  var L = curLevel();
+  var rec = -1;
   CODE_STAGES.forEach(function (s, i) {
-    html += '<button type="button" class="chip' + (i === CODE.idx ? ' on' : '') + '" data-st="' + i + '">' +
-      (codeCleared(s.id) ? '✓ ' : '') + s.id + '</button>';
+    if (rec < 0 && s.lv <= L && !codeCleared(s.id)) { rec = i; }
+  });
+  var html = '';
+  [1, 2, 3, 4].forEach(function (lv) {
+    var items = [];
+    CODE_STAGES.forEach(function (s, i) { if (s.lv === lv) { items.push(i); } });
+    if (!items.length) { return; }
+    html += '<div class="stggroup"><span class="stglv">Lv.' + lv + (lv > L ? ' 🔒' : '') + '</span>';
+    items.forEach(function (i) {
+      var s = CODE_STAGES[i];
+      var locked = s.lv > L;
+      var cls = 'chip' + (i === CODE.idx ? ' on' : '') + (locked ? ' lock' : '') + (i === rec ? ' rec' : '');
+      html += '<button type="button" class="' + cls + '" data-st="' + i + '">' +
+        (codeCleared(s.id) ? '✓' : '') + s.id + (i === rec ? ' ★' : '') + '</button>';
+    });
+    html += '</div>';
   });
   box.innerHTML = html;
   $('cClearPill').textContent = '클리어 ' + codeClearCount() + ' / ' + CODE_STAGES.length;
@@ -2133,6 +2727,12 @@ function codeRenderProg() {
 
 function codeLoadStage(i) {
   if (CODE.running) { return; }
+  var target = CODE_STAGES[i];
+  if (target && target.lv > curLevel()) {
+    var need = (target.lv - 1) * LV_STEP - starsTotal;
+    showToast('🔒 Lv.' + target.lv + ' 스테이지예요. 별 ' + Math.max(0, need) + '개를 더 모으면 열려요!');
+    return;
+  }
   CODE.idx = i;
   var st = CODE_STAGES[i];
   CODE.pos = { x: st.start.x, y: st.start.y, d: st.start.d };
@@ -2140,19 +2740,42 @@ function codeLoadStage(i) {
   CODE.prog = [];
   $('cWin').hidden = true;
   $('cPlay').hidden = false;
-  $('cStageName').textContent = '스테이지 ' + st.id + ' · ' + st.name;
+  $('cStageName').textContent = 'Lv.' + st.lv + ' · 스테이지 ' + st.id + ' · ' + st.name;
   $('cHint').textContent = '💡 ' + st.hint;
+  $('cLimitNote').textContent = st.limit
+    ? '명령은 ' + st.limit + '개 안으로! (지금 ' + CODE.prog.length + '개)'
+    : '명령은 24개까지 넣을 수 있어요';
   codeRenderStages();
   codeRenderBoard();
   codeRenderProg();
   codeStagePill();
 }
 
+function codeMaxBlocks() {
+  var st = CODE_STAGES[CODE.idx];
+  return Math.min(24, st.limit || 24);
+}
+
+function codeLimitNote() {
+  var st = CODE_STAGES[CODE.idx];
+  var n = CODE.prog.length;
+  if (!st.limit) { return; }
+  $('cLimitNote').textContent = '명령은 ' + st.limit + '개 안으로! (지금 ' + n + '개)';
+  $('cLimitNote').style.color = n > st.limit ? 'var(--red)' : '';
+}
+
 function codeAdd(tok) {
   if (CODE.running) { return; }
-  if (CODE.prog.length >= 24) { showToast('명령은 24개까지 넣을 수 있어요'); return; }
+  var max = codeMaxBlocks();
+  if (CODE.prog.length >= max) {
+    showToast(CODE_STAGES[CODE.idx].limit
+      ? '이 스테이지는 명령 ' + max + '개까지만 넣을 수 있어요'
+      : '명령은 24개까지 넣을 수 있어요');
+    return;
+  }
   CODE.prog.push(tok);
   codeRenderProg();
+  codeLimitNote();
 }
 
 function codeExpand() {
@@ -2218,6 +2841,10 @@ function codeFinish(success) {
 function codeRun() {
   if (CODE.running) { return; }
   var st = CODE_STAGES[CODE.idx];
+  if (st.limit && CODE.prog.length > st.limit) {
+    showToast('명령이 ' + (CODE.prog.length - st.limit) + '개 넘었어요. ' + st.limit + '개 안으로 맞춰 보세요!');
+    return;
+  }
   var prim = codeExpand();
   if (!prim.length) { showToast('명령 블록을 먼저 넣어 주세요'); return; }
   CODE.running = true;
@@ -2297,16 +2924,19 @@ function codeInit() {
     if (CODE.running || !CODE.prog.length) { return; }
     CODE.prog.pop();
     codeRenderProg();
+    codeLimitNote();
   });
   $('cClear').addEventListener('click', function () {
     if (CODE.running) { return; }
     CODE.prog = [];
     codeRenderProg();
+    codeLimitNote();
   });
   $('cRun').addEventListener('click', codeRun);
   $('cRetry').addEventListener('click', codeRetry);
   $('cNextStage').addEventListener('click', function () {
     var n = CODE.idx + 1;
+    while (n < CODE_STAGES.length && CODE_STAGES[n].lv > curLevel()) { n++; }
     if (n >= CODE_STAGES.length) { n = 0; }
     codeLoadStage(n);
   });
@@ -2354,6 +2984,7 @@ function renderMoney() {
 }
 
 function showCelebrate(ms) {
+  if (!$('lvWrap').hidden) { celQueue.push(ms); return; }
   var top = ms[ms.length - 1];
   $('celBig').textContent = top >= 100 ? '🏆' : '🎉';
   $('celTitle').textContent = '별 ' + top + '개 달성!';
@@ -2445,18 +3076,37 @@ function init() {
   var mb = parseInt(LS.get('st.math.best', '0'), 10) || 0;
   $('mtBest').textContent = mb ? mb + '점' : '아직 없어요';
 
-  /* 독서 */
-  $('bkRating').addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-r]') : null;
+  /* 책 추천 */
+  $('bkFilters').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-field]') : null;
     if (!b) { return; }
-    bkRatingSet(Number(b.getAttribute('data-r')));
+    BK.field = b.getAttribute('data-field');
+    var cs = $('bkFilters').querySelectorAll('.chip');
+    for (var i = 0; i < cs.length; i++) { cs[i].classList.toggle('on', cs[i] === b); }
+    renderBooks();
   });
-  $('bkSave').addEventListener('click', bkSave);
-  $('bkTitle').addEventListener('input', function () {
-    if (this.value.trim()) { $('bkErr').hidden = true; }
+  $('bkModes').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-bm]') : null;
+    if (!b) { return; }
+    BK.mode = b.getAttribute('data-bm');
+    var cs = $('bkModes').querySelectorAll('.chip');
+    for (var i = 0; i < cs.length; i++) { cs[i].classList.toggle('on', cs[i] === b); }
+    renderBooks();
   });
-  $('bkDate').value = todayStr();
+  $('bkList').addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-more],[data-want],[data-read]') : null;
+    if (!t) { return; }
+    if (t.hasAttribute('data-more')) {
+      var id = t.getAttribute('data-more');
+      BK.open[id] = !BK.open[id];
+      renderBooks();
+      return;
+    }
+    if (t.hasAttribute('data-want')) { bkToggleWant(t.getAttribute('data-want')); return; }
+    bkToggleRead(t.getAttribute('data-read'));
+  });
   renderBooks();
+  renderOldBooks();
 
   /* 영어 */
   $('enThemes').addEventListener('click', function (e) {
@@ -2508,10 +3158,17 @@ function init() {
   });
   $('celOk').addEventListener('click', function () { $('celWrap').hidden = true; });
   $('celBack').addEventListener('click', function () { $('celWrap').hidden = true; });
+  $('lvOk').addEventListener('click', closeLevelUp);
+  $('lvBack').addEventListener('click', closeLevelUp);
+  $('lvChip').addEventListener('click', openSheet);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('lvWrap').hidden) { closeLevelUp(); }
+  });
 
   /* stars + tab */
   updateStarUI();
   renderStickers();
+  renderLevelUI();
   var tab = SS.get('s.tab', 'gugudan');
   if (!tab || !document.querySelector('.panel[data-panel="' + tab + '"]')) { tab = 'gugudan'; }
   showTab(tab, true);
